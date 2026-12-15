@@ -466,7 +466,8 @@
     state.view = viewName;
     $$('.lth-view').forEach((v) => v.classList.toggle('is-active', v.id === 'view-' + viewName));
     $$('.lth-nav__link[data-nav]').forEach((b) => b.classList.toggle('is-active', b.dataset.nav === viewName));
-    if ($('#mobileMenu')) $('#mobileMenu').classList.remove('is-open');
+    if (window.__LTH_CLOSE_MOB__) window.__LTH_CLOSE_MOB__();
+    else if ($('#mobileMenu')) $('#mobileMenu').classList.remove('is-open');
     if ($('#searchPanel')) $('#searchPanel').classList.remove('is-open');
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     document.documentElement.scrollTop = 0;
@@ -1608,7 +1609,91 @@
       if (el) el.addEventListener(evt, fn);
     };
 
-    on('#mobileMenuBtn', 'click', () => $('#mobileMenu').classList.toggle('is-open'));
+    const mobDrawer = $('#mobileMenu');
+    const mobBackdrop = $('#mobileMenuBackdrop');
+    const setMobPanel = (name) => {
+      if (!mobDrawer) return;
+      mobDrawer.querySelectorAll('[data-mob-panel]').forEach((p) => {
+        const active = p.dataset.mobPanel === name;
+        p.classList.toggle('is-active', active);
+        p.setAttribute('aria-hidden', active ? 'false' : 'true');
+        if (active) p.scrollTop = 0;
+      });
+    };
+    const openMobileDrawer = () => {
+      if (!mobDrawer) return;
+      setMobPanel('root');
+      mobDrawer.classList.add('is-open');
+      mobDrawer.setAttribute('aria-hidden', 'false');
+      if (mobBackdrop) {
+        mobBackdrop.classList.add('is-open');
+        mobBackdrop.setAttribute('aria-hidden', 'false');
+      }
+      document.body.classList.add('lth-mob-open');
+    };
+    const closeMobileDrawer = () => {
+      if (!mobDrawer) return;
+      mobDrawer.classList.remove('is-open');
+      mobDrawer.setAttribute('aria-hidden', 'true');
+      if (mobBackdrop) {
+        mobBackdrop.classList.remove('is-open');
+        mobBackdrop.setAttribute('aria-hidden', 'true');
+      }
+      document.body.classList.remove('lth-mob-open');
+    };
+    window.__LTH_CLOSE_MOB__ = closeMobileDrawer;
+
+    on('#mobileMenuBtn', 'click', openMobileDrawer);
+    on('#mobileMenuClose', 'click', closeMobileDrawer);
+    on('#mobileMenuBackdrop', 'click', closeMobileDrawer);
+
+    if (mobDrawer) {
+      mobDrawer.addEventListener('click', (e) => {
+        const subBtn = e.target.closest('[data-mob-sub]');
+        if (subBtn) {
+          setMobPanel(subBtn.dataset.mobSub);
+          return;
+        }
+        if (e.target.closest('[data-mob-back]')) {
+          setMobPanel('root');
+          return;
+        }
+        const accBtn = e.target.closest('[data-mob-acc]');
+        if (accBtn) {
+          const wrap = accBtn.closest('.lth-mob-acc');
+          if (wrap) {
+            const open = wrap.classList.toggle('is-open');
+            accBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          }
+          return;
+        }
+        const regBtn = e.target.closest('[data-region]');
+        if (regBtn) {
+          const lbl = $('#regionLabel');
+          const mobLbl = $('#mobileRegionLabel');
+          if (lbl) lbl.textContent = regBtn.dataset.region;
+          if (mobLbl) mobLbl.textContent = regBtn.dataset.regionFull || regBtn.dataset.region;
+          const wrap = regBtn.closest('.lth-mob-acc');
+          if (wrap) {
+            wrap.classList.remove('is-open');
+            const t = wrap.querySelector('[data-mob-acc]');
+            if (t) t.setAttribute('aria-expanded', 'false');
+          }
+          showToast('Currency updated to ' + (regBtn.dataset.regionFull || regBtn.dataset.region));
+          return;
+        }
+        if (e.target.closest('[data-nav], [data-shop-cat], [data-open-pdp]')) {
+          closeMobileDrawer();
+        }
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobDrawer && mobDrawer.classList.contains('is-open')) {
+        closeMobileDrawer();
+      }
+    });
+
     on('#openSearchBtn', 'click', () => {
       const panel = $('#searchPanel');
       if (!panel) return;
@@ -1624,12 +1709,12 @@
     on('#openCartBtn', 'click', () => openOverlay('cartOverlay'));
     on('#openAccountBtn', 'click', () => openOverlay('accountOverlay'));
     on('#mobileAccountBtn', 'click', () => {
-      $('#mobileMenu').classList.remove('is-open');
+      closeMobileDrawer();
       openOverlay('accountOverlay');
     });
     on('#openWishlistBtn', 'click', () => openOverlay('wishlistOverlay'));
     on('#mobileWishBtn', 'click', () => {
-      $('#mobileMenu').classList.remove('is-open');
+      closeMobileDrawer();
       openOverlay('wishlistOverlay');
     });
 

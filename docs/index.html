@@ -5103,6 +5103,234 @@ body{font-size:16px;line-height:1.65}
   }
 }
 
+/* ============================================================================
+   FOLD-INSPIRED LEFT SLIDE-IN MOBILE MENU DRAWER + DRILL-DOWN SUB-PANELS
+   ============================================================================ */
+body.lth-mob-open {
+  overflow: hidden;
+}
+
+.lth-mob-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 14, 16, 0.48);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 98;
+  transition: opacity 280ms var(--lth-ease-out), visibility 280ms var(--lth-ease-out);
+}
+.lth-mob-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.lth-mob-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(85vw, 340px);
+  height: 100dvh;
+  background: #FFFFFF;
+  color: var(--lth-ink-primary);
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 320ms;
+  box-shadow: 12px 0 36px rgba(0, 0, 0, 0.14);
+}
+.lth-mob-drawer.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+/* Fixed 70px Top Bar: Centered Logo + Right Close Button */
+.lth-mob-drawer__head {
+  position: relative;
+  height: 70px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 54px;
+  border-bottom: var(--lth-hairline) solid var(--lth-border-light);
+  background: #FFFFFF;
+}
+.lth-mob-drawer__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.lth-mob-drawer__logo img {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+}
+.lth-mob-drawer__close {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: var(--lth-ink-primary);
+}
+
+/* Horizontal Sliding Stage for Level 0 (Root) & Level 1 (Sub-Panels) */
+.lth-mob-stage {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+.lth-mob-panel {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #FFFFFF;
+  padding: 12px 0 36px;
+  transform: translateX(100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+.lth-mob-panel--root {
+  transform: translateX(-28%);
+}
+.lth-mob-panel.is-active {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Borderless Uppercase Category Rows (~50px pitch, The Fold rhythm) */
+.lth-mob-list {
+  display: flex;
+  flex-direction: column;
+}
+.lth-mob-row {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  font-family: var(--lth-font-sans);
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lth-ink-primary);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+.lth-mob-row:hover,
+.lth-mob-row:active {
+  color: var(--lth-gold-ink);
+  background-color: rgba(250, 248, 243, 0.65);
+}
+
+.lth-mob-chev {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.72;
+}
+
+/* Sub-Panel "< CATEGORY" Back Header */
+.lth-mob-back {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 20px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  font-family: var(--lth-font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--lth-ink-primary);
+  background: #FAF8F3;
+  border-bottom: var(--lth-hairline) solid var(--lth-border-light);
+  cursor: pointer;
+}
+
+/* Bottom Utility Links (Generous 40px top whitespace, sentence-case + thin icons) */
+.lth-mob-utils {
+  margin-top: 38px;
+  padding-top: 22px;
+  border-top: var(--lth-hairline) solid var(--lth-border-light);
+  display: flex;
+  flex-direction: column;
+}
+.lth-mob-util {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  font-family: var(--lth-font-sans);
+  font-size: 13.5px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--lth-ink-primary);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.lth-mob-util:hover { color: var(--lth-gold-ink); }
+.lth-mob-acc__chev {
+  margin-left: auto;
+  transition: transform 220ms var(--lth-ease-out);
+}
+.lth-mob-util[aria-expanded="true"] .lth-mob-acc__chev {
+  transform: rotate(90deg);
+}
+.lth-mob-acc__body {
+  display: none;
+  flex-direction: column;
+  padding: 2px 24px 10px 56px;
+}
+.lth-mob-acc.is-open .lth-mob-acc__body {
+  display: flex;
+}
+.lth-mob-acc__body a,
+.lth-mob-acc__body button {
+  padding: 9px 0;
+  text-align: left;
+  font-family: var(--lth-font-sans);
+  font-size: 13px;
+  color: var(--lth-ink-muted);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.lth-mob-acc__body a:hover,
+.lth-mob-acc__body button:hover {
+  color: var(--lth-ink-primary);
+}
+
 </style>
 </head>
 <body>
@@ -5410,21 +5638,176 @@ body{font-size:16px;line-height:1.65}
     </div>
 
     <!-- Mobile Menu -->
-    <div class="lth-nav__mobile-menu" id="mobileMenu">
-      <div class="lth-nav__mobile-list">
-        <button class="lth-nav__mobile-item" type="button" data-nav="HOME"><span>Home</span><span>&rarr;</span></button>
-        <button class="lth-nav__mobile-item" type="button" data-nav="SHOP"><span>Collection</span><span>&rarr;</span></button>
-        <button class="lth-nav__mobile-item" type="button" data-shop-cat="Abayas"><span>Abayas</span><span>&rarr;</span></button>
-        <button class="lth-nav__mobile-item" type="button" data-shop-cat="Hijabs"><span>Hijabs</span><span>&rarr;</span></button>
-        <button class="lth-nav__mobile-item" type="button" data-shop-cat="Smart Casuals"><span>Smart Casuals (2 for &pound;80)</span><span>&rarr;</span></button>
-        <button class="lth-nav__mobile-item" type="button" data-nav="ATELIER"><span>Bradford Atelier</span><span>&rarr;</span></button>
-        <button class="lth-nav__mobile-item" type="button" data-nav="EDIT"><span>The Edit</span><span>&rarr;</span></button>
-        <button class="lth-nav__mobile-item" type="button" data-nav="ABOUT"><span>Our House</span><span>&rarr;</span></button>
-        <button class="lth-nav__mobile-item" type="button" data-nav="CONTACT"><span>Client Care</span><span>&rarr;</span></button>
-        <button class="lth-nav__mobile-item" type="button" id="mobileWishBtn" style="color:var(--lth-gold-ink);"><span>Saved Wardrobe</span><span>&rarr;</span></button>
-        <button class="lth-nav__mobile-item" type="button" id="mobileAccountBtn" style="color:var(--lth-gold-ink);"><span>Client Account</span><span>&rarr;</span></button>
+    <!-- Mobile Slide-In Drawer (Fold-Inspired Partial Left Drawer + Drill-Down Sub-Panels) -->
+    <div class="lth-mob-backdrop" id="mobileMenuBackdrop" aria-hidden="true"></div>
+    <aside class="lth-mob-drawer" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile Navigation" aria-hidden="true">
+      <div class="lth-mob-drawer__head">
+        <a href="#top" class="lth-mob-drawer__logo" data-nav="HOME" aria-label="Latheevah Home">
+          <img src="https://latheevah.com/wp-content/uploads/2026/03/Latheevahblack_logo.svg" alt="Latheevah" width="138" height="34" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMiIgZGF0YS1uYW1lPSJMYXllciAyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTAuMDUgNjMuODciPgogIDxkZWZzPgogICAgPHN0eWxlPgogICAgICAuY2xzLTEgewogICAgICAgIGZpbGw6ICMxZTFlMWU7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgPC9kZWZzPgogIDxnIGlkPSJMYXllcl8xLTIiIGRhdGEtbmFtZT0iTGF5ZXIgMSI+CiAgICA8Zz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMCw0Mi45OGgyLjM1VjMuNDlIMHYtLjU3aDEwLjQ3di41N2gtMi4zNXYzOS40OWgxMS4yMmMyLjE4LDAsNC4wMy0uNjIsNS41NS0xLjg2LDEuNTMtMS4yNCwyLjQ4LTIuOTMsMi44Ni01LjA3bC4xMS0uNjNoLjU3bC0xLjE0LDguMTNIMHYtLjU3WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0zNS40MywyMC4wOWMuNTctLjM0LDEuMTYtLjUzLDEuNzctLjU3LjYxLS4wNCwxLjE2LjA1LDEuNjYuMjYuNS4yMS45MS41NCwxLjIzLDEsLjMyLjQ2LjQ5LDEuMDMuNDksMS43MiwwLC44NC0uMjUsMS41My0uNzQsMi4wNi0uNS41NC0xLjE2LjgtMiwuOC0uOTksMC0xLjc2LS4zNS0yLjI5LTEuMDZzLS44LTEuNzEtLjgtM2MwLTEuMTguMjQtMi4yMi43MS0zLjEyczEuMTItMS42NSwxLjk1LTIuMjZjLjgyLS42MSwxLjgtMS4wOCwyLjk1LTEuNCwxLjE1LS4zMiwyLjM4LS40OSwzLjcyLS40OSwzLjM2LDAsNS45Ni45LDcuODEsMi42OSwxLjg1LDEuNzksMi43OCw0LjE4LDIuNzgsNy4xNXYxOS4xMmgyLjM1di41N2gtOC4xOHYtNC4yOWMtLjg4LDEuNTMtMi4wNiwyLjcyLTMuNTUsMy41OC0xLjQ5Ljg2LTMuMjMsMS4yOS01LjIxLDEuMjktMi43MSwwLTQuODctLjc4LTYuNS0yLjM1LTEuNjItMS41Ni0yLjQzLTMuNjEtMi40My02LjEyLDAtMS4zMy4yMy0yLjU0LjY5LTMuNjEuNDYtMS4wNywxLjEyLTEuOTgsMS45Ny0yLjc1Ljg2LS43NiwxLjg5LTEuMzUsMy4wOS0xLjc3LDEuMi0uNDIsMi41NS0uNjMsNC4wMy0uNjMsMS44NywwLDMuNDkuMzMsNC44Ny45N3MyLjM4LDEuNTgsMy4wMywyLjh2LTYuNThjMC0yLjY3LS42Mi00LjgzLTEuODYtNi40Ny0xLjI0LTEuNjQtMi45Ny0yLjQ2LTUuMTgtMi40Ni0uNjEsMC0xLjI1LjA4LTEuOTIuMjMtLjY3LjE1LTEuMjkuNDItMS44Ni44LS41Ny4zOC0xLjA5Ljg5LTEuNTQsMS41MnMtLjgsMS40Mi0xLjAzLDIuMzhaTTQyLjY0LDQyLjQxYzEuMjIsMCwyLjM5LS4zOSwzLjUyLTEuMTcsMS4xMi0uNzgsMi4wMS0xLjg0LDIuNjYtMy4xOHYtNS4wNGMtLjExLS43Ni0uMzctMS40OC0uNzctMi4xNXMtLjktMS4yNS0xLjQ5LTEuNzVjLS41OS0uNS0xLjI1LS44OC0xLjk3LTEuMTQtLjcyLS4yNy0xLjQ1LS40LTIuMTctLjQtMS42NCwwLTIuOTcuNjUtMy45OCwxLjk1LTEuMDEsMS4zLTEuNTIsMy4wMy0xLjUyLDUuMjFzLjUzLDQuMDksMS42LDUuNTJjMS4wNywxLjQzLDIuNDQsMi4xNSw0LjEyLDIuMTVaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTEwOS45NSw1MS41MWMtMi40NCwwLTUuMDcuMzQtNy45LDEuMDMtMi44Mi42OS01LjY4LDEuNDQtOC41NiwyLjI2LTIuODguODItNS43MiwxLjU3LTguNTMsMi4yNi0yLjguNjktNS40NSwxLjAzLTcuOTMsMS4wMy0yLjIxLDAtNC4yMy0uMzMtNi4wNC0xLTEuODEtLjY3LTMuMzYtMS42LTQuNjQtMi44cy0yLjI2LTIuNjUtMi45NS00LjM1Yy0uNjktMS43LTEuMDMtMy41OC0xLjAzLTUuNjRWMTUuMTFoLTIuMzV2LS41N2MxLjAzLDAsMi0uMjIsMi45Mi0uNjYuOTItLjQ0LDEuNzItMS4wMywyLjQtMS43Ny42OS0uNzQsMS4yMy0xLjYxLDEuNjMtMi42cy42LTIuMDIuNi0zLjA5aC41N3Y4LjEzaDcuOTZ2LjU3aC03Ljk2djI4LjYyYzAsMi4wMi4yNCwzLjg0LjcyLDUuNDcuNDgsMS42MiwxLjE2LDMsMi4wNiw0LjE1LjksMS4xNCwxLjk3LDIuMDIsMy4yMywyLjYzLDEuMjYuNjEsMi42OS45Miw0LjI5LjkyczMuMTUtLjI4LDQuNzUtLjgzYzEuNi0uNTUsMy4yMi0xLjI0LDQuODYtMi4wNiwxLjY0LS44MiwzLjMxLTEuNzIsNS4wMS0yLjY5LDEuNy0uOTcsMy40MS0xLjg3LDUuMTUtMi42OSwxLjc0LS44MiwzLjUtMS41MSw1LjI5LTIuMDYsMS43OS0uNTUsMy42MS0uODMsNS40NC0uODMsMS42NCwwLDMuMTMuMjQsNC40Ni43MiwxLjM0LjQ4LDIuNDgsMS4xNCwzLjQzLDIsLjk1Ljg2LDEuNywxLjg5LDIuMjMsMy4wOS41MywxLjIuOCwyLjU1LjgsNC4wMywwLDIuNTItLjcyLDQuNTMtMi4xNSw2LjA0LTEuNDMsMS41MS0zLjMzLDIuMjYtNS42OSwyLjI2LTEuNDEsMC0yLjQ4LS4yNy0zLjIxLS44LS43My0uNTQtMS4wOS0xLjMtMS4wOS0yLjI5LDAtLjg0LjI3LTEuNTEuOC0yLC41My0uNSwxLjI0LS43NCwyLjEyLS43NC42OSwwLDEuMjYuMTYsMS43Mi40OS40Ni4zMi43OS43MywxLDEuMjMuMjEuNS4yOSwxLjA1LjIzLDEuNjYtLjA2LjYxLS4yNiwxLjItLjYsMS43Ny44OC0uMDgsMS42OS0uMywyLjQzLS42Ni43NC0uMzYsMS4zOS0uODEsMS45NS0xLjM0LjU1LS41NC45OC0xLjE0LDEuMjktMS44My4zMS0uNjkuNDYtMS40MS40Ni0yLjE4LDAtMS43Mi0uODItMy4wOS0yLjQ2LTQuMTItMS42NC0xLjAzLTMuODktMS41NS02Ljc1LTEuNTVaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTk4LjI3LDIzLjY0YzAtLjk5LS4xMy0xLjk2LS40LTIuODktLjI3LS45My0uNjUtMS43NS0xLjE0LTIuNDYtLjUtLjcxLTEuMTEtMS4yOC0xLjgzLTEuNzItLjczLS40NC0xLjUzLS42Ni0yLjQtLjY2LTEuNjQsMC0zLC43MS00LjA2LDIuMTUtMS4wNywxLjQzLTEuNjYsMy4yOS0xLjc3LDUuNTh2MTkuMzRoMi4zNXYuNTdoLTEwLjQ3di0uNTdoMi4zNVYyLjU4bC0yLjE3Ljc0LS4xNy0uNTEsNy43OC0yLjguMzQuNDZ2MTkuOGMuNjUtMS45NSwxLjczLTMuNDksMy4yMy00LjY0LDEuNTEtMS4xNCwzLjM1LTEuNzIsNS41Mi0xLjcyLDIuNjMsMCw0LjczLjg0LDYuMywyLjUyLDEuNTYsMS42OCwyLjM1LDMuODksMi4zNSw2LjY0djE5LjkyaDIuMzV2LjU3aC0xMC40N3YtLjU3aDIuMzV2LTE5LjM0WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMjMuNTEsMTQuMTRjMS44NywwLDMuNTYuMzIsNS4wNy45NywxLjUxLjY1LDIuNzksMS41NywzLjg2LDIuNzgsMS4wNywxLjIsMS44OSwyLjY1LDIuNDYsNC4zNS41NywxLjcuODYsMy41OC44Niw1LjY0di41N2gtMTkuNGMuMDgsNC4zOS45OCw3LjgxLDIuNzIsMTAuMjcsMS43NCwyLjQ2LDQuMDIsMy42OSw2Ljg0LDMuNjksMS45NSwwLDMuNzItLjU2LDUuMzItMS42OSwxLjYtMS4xMiwyLjc3LTIuNjIsMy40OS00LjQ5bC41Ny4xN2MtMi4xLDUuMTUtNS44OCw3LjczLTExLjMzLDcuNzMtMi4wMiwwLTMuODUtLjM1LTUuNDktMS4wNi0xLjY0LS43MS0zLjA1LTEuNzItNC4yNC0zLjAzLTEuMTgtMS4zMi0yLjA5LTIuODktMi43Mi00LjcyLS42My0xLjgzLS45NC0zLjg5LS45NC02LjE4cy4zMS00LjI5Ljk0LTYuMTIsMS41MS0zLjQxLDIuNjMtNC43MmMxLjEyLTEuMzIsMi40OC0yLjM0LDQuMDYtMy4wNiwxLjU4LS43MiwzLjM1LTEuMDksNS4yOS0xLjA5Wk0xMjkuOTgsMjcuODdjMC0xLjk1LS4xNi0zLjcyLS40OS01LjMyLS4zMy0xLjYtLjc4LTIuOTgtMS4zNy00LjEyLS41OS0xLjE1LTEuMy0yLjAzLTIuMTItMi42Ni0uODItLjYzLTEuNzUtLjk0LTIuNzgtLjk0cy0xLjk3LjMyLTIuOC45NGMtLjg0LjYzLTEuNTUsMS41Mi0yLjE1LDIuNjYtLjU5LDEuMTQtMS4wNiwyLjUyLTEuNCw0LjEyLS4zNCwxLjYtLjUyLDMuMzgtLjUyLDUuMzJoMTMuNjJaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE1My4zOCwxNC4xNGMxLjg3LDAsMy41Ni4zMiw1LjA3Ljk3LDEuNTEuNjUsMi43OSwxLjU3LDMuODYsMi43OCwxLjA3LDEuMiwxLjg5LDIuNjUsMi40Niw0LjM1LjU3LDEuNy44NiwzLjU4Ljg2LDUuNjR2LjU3aC0xOS40Yy4wOCw0LjM5Ljk4LDcuODEsMi43MiwxMC4yNywxLjc0LDIuNDYsNC4wMiwzLjY5LDYuODQsMy42OSwxLjk1LDAsMy43Mi0uNTYsNS4zMi0xLjY5LDEuNi0xLjEyLDIuNzctMi42MiwzLjQ5LTQuNDlsLjU3LjE3Yy0yLjEsNS4xNS01Ljg4LDcuNzMtMTEuMzMsNy43My0yLjAyLDAtMy44NS0uMzUtNS40OS0xLjA2LTEuNjQtLjcxLTMuMDUtMS43Mi00LjI0LTMuMDMtMS4xOC0xLjMyLTIuMDktMi44OS0yLjcyLTQuNzItLjYzLTEuODMtLjk0LTMuODktLjk0LTYuMThzLjMxLTQuMjkuOTQtNi4xMiwxLjUxLTMuNDEsMi42My00LjcyYzEuMTItMS4zMiwyLjQ4LTIuMzQsNC4wNi0zLjA2LDEuNTgtLjcyLDMuMzUtMS4wOSw1LjI5LTEuMDlaTTE1OS44NSwyNy44N2MwLTEuOTUtLjE2LTMuNzItLjQ5LTUuMzItLjMzLTEuNi0uNzgtMi45OC0xLjM3LTQuMTItLjU5LTEuMTUtMS4zLTIuMDMtMi4xMi0yLjY2LS44Mi0uNjMtMS43NS0uOTQtMi43OC0uOTRzLTEuOTcuMzItMi44Ljk0Yy0uODQuNjMtMS41NSwxLjUyLTIuMTUsMi42Ni0uNTksMS4xNC0xLjA2LDIuNTItMS40LDQuMTItLjM0LDEuNi0uNTIsMy4zOC0uNTIsNS4zMmgxMy42MloiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTg2LjU4LDE5LjEyYy4zNC0xLjIyLjI2LTIuMTktLjI2LTIuOTItLjUyLS43Mi0xLjQyLTEuMDktMi43Mi0xLjA5aC0uNjl2LS41N2gxMC40N3YuNTdoLS43NGMtMS4yNiwwLTIuNC4zNi0zLjQzLDEuMDlzLTEuNzIsMS43LTIuMDYsMi45MmwtNy4zOCwyNC40NGgtLjg2bC05LjY3LTI4LjQ1aC0yLjE3di0uNTdoMTAuNDd2LjU3aC0yLjE3bDYuNTIsMTkuNjMsNC42OS0xNS42MloiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTk2Ljk0LDIwLjA5Yy41Ny0uMzQsMS4xNi0uNTMsMS43Ny0uNTcuNjEtLjA0LDEuMTYuMDUsMS42Ni4yNi41LjIxLjkxLjU0LDEuMjMsMSwuMzIuNDYuNDksMS4wMy40OSwxLjcyLDAsLjg0LS4yNSwxLjUzLS43NCwyLjA2LS41LjU0LTEuMTYuOC0yLC44LS45OSwwLTEuNzYtLjM1LTIuMjktMS4wNnMtLjgtMS43MS0uOC0zYzAtMS4xOC4yNC0yLjIyLjcxLTMuMTJzMS4xMi0xLjY1LDEuOTUtMi4yNmMuODItLjYxLDEuOC0xLjA4LDIuOTUtMS40LDEuMTUtLjMyLDIuMzgtLjQ5LDMuNzItLjQ5LDMuMzYsMCw1Ljk2LjksNy44MSwyLjY5LDEuODUsMS43OSwyLjc4LDQuMTgsMi43OCw3LjE1djE5LjEyaDIuMzV2LjU3aC04LjE4di00LjI5Yy0uODgsMS41My0yLjA2LDIuNzItMy41NSwzLjU4LTEuNDkuODYtMy4yMywxLjI5LTUuMjEsMS4yOS0yLjcxLDAtNC44Ny0uNzgtNi41LTIuMzUtMS42Mi0xLjU2LTIuNDMtMy42MS0yLjQzLTYuMTIsMC0xLjMzLjIzLTIuNTQuNjktMy42MS40Ni0xLjA3LDEuMTItMS45OCwxLjk3LTIuNzUuODYtLjc2LDEuODktMS4zNSwzLjA5LTEuNzcsMS4yLS40MiwyLjU1LS42Myw0LjAzLS42MywxLjg3LDAsMy40OS4zMyw0Ljg3Ljk3czIuMzgsMS41OCwzLjAzLDIuOHYtNi41OGMwLTIuNjctLjYyLTQuODMtMS44Ni02LjQ3LTEuMjQtMS42NC0yLjk3LTIuNDYtNS4xOC0yLjQ2LS42MSwwLTEuMjUuMDgtMS45Mi4yMy0uNjcuMTUtMS4yOS40Mi0xLjg2LjgtLjU3LjM4LTEuMDkuODktMS41NCwxLjUycy0uOCwxLjQyLTEuMDMsMi4zOFpNMjA0LjE1LDQyLjQxYzEuMjIsMCwyLjM5LS4zOSwzLjUyLTEuMTcsMS4xMi0uNzgsMi4wMS0xLjg0LDIuNjYtMy4xOHYtNS4wNGMtLjExLS43Ni0uMzctMS40OC0uNzctMi4xNXMtLjktMS4yNS0xLjQ5LTEuNzVjLS41OS0uNS0xLjI1LS44OC0xLjk3LTEuMTQtLjcyLS4yNy0xLjQ1LS40LTIuMTctLjQtMS42NCwwLTIuOTcuNjUtMy45OCwxLjk1LTEuMDEsMS4zLTEuNTIsMy4wMy0xLjUyLDUuMjFzLjUzLDQuMDksMS42LDUuNTJjMS4wNywxLjQzLDIuNDQsMi4xNSw0LjEyLDIuMTVaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTI0MS45MiwyMy42NGMwLS45OS0uMTMtMS45Ni0uNC0yLjg5LS4yNy0uOTMtLjY1LTEuNzUtMS4xNC0yLjQ2LS41LS43MS0xLjExLTEuMjgtMS44My0xLjcyLS43My0uNDQtMS41My0uNjYtMi40LS42Ni0xLjY0LDAtMywuNzEtNC4wNiwyLjE1LTEuMDcsMS40My0xLjY2LDMuMjktMS43Nyw1LjU4djE5LjM0aDIuMzV2LjU3aC0xMC40N3YtLjU3aDIuMzVWMi41OGwtMi4xNy43NC0uMTctLjUxLDcuNzgtMi44LjM0LjQ2djE5LjhjLjY1LTEuOTUsMS43My0zLjQ5LDMuMjMtNC42NCwxLjUxLTEuMTQsMy4zNS0xLjcyLDUuNTItMS43MiwyLjYzLDAsNC43My44NCw2LjMsMi41MiwxLjU2LDEuNjgsMi4zNSwzLjg5LDIuMzUsNi42NHYxOS45MmgyLjM1di41N2gtMTAuNDd2LS41N2gyLjM1di0xOS4zNFoiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPg==" alt="Latheevah" width="138" height="34" style="display:none" />
+        </a>
+        <button class="lth-mob-drawer__close" type="button" id="mobileMenuClose" aria-label="Close navigation menu">
+          <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>
+        </button>
       </div>
-    </div>
+
+      <div class="lth-mob-stage" id="mobileMenuStage">
+        <!-- Level 0: Root Categories + Bottom Utilities -->
+        <div class="lth-mob-panel lth-mob-panel--root is-active" data-mob-panel="root">
+          <nav class="lth-mob-list" aria-label="Primary Categories">
+            <button class="lth-mob-row" type="button" data-mob-sub="new">
+              <span>New In</span>
+              <svg class="lth-mob-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg>
+            </button>
+            <button class="lth-mob-row" type="button" data-mob-sub="collection">
+              <span>Collection</span>
+              <svg class="lth-mob-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg>
+            </button>
+            <button class="lth-mob-row" type="button" data-mob-sub="abayas">
+              <span>Abayas</span>
+              <svg class="lth-mob-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg>
+            </button>
+            <button class="lth-mob-row" type="button" data-shop-cat="Hijabs">
+              <span>Hijabs</span>
+            </button>
+            <button class="lth-mob-row" type="button" data-shop-cat="Smart Casuals">
+              <span>Smart Casuals &middot; 2 for &pound;80</span>
+            </button>
+            <button class="lth-mob-row" type="button" data-mob-sub="atelier">
+              <span>Atelier</span>
+              <svg class="lth-mob-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg>
+            </button>
+            <button class="lth-mob-row" type="button" data-nav="EDIT">
+              <span>The Edit</span>
+            </button>
+            <button class="lth-mob-row" type="button" data-nav="LOOKBOOK">
+              <span>Lookbook</span>
+            </button>
+            <button class="lth-mob-row" type="button" data-mob-sub="inside">
+              <span>Inside Latheevah</span>
+              <svg class="lth-mob-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg>
+            </button>
+          </nav>
+
+          <div class="lth-mob-utils">
+            <button class="lth-mob-util" type="button" data-nav="CONTACT">
+              <svg class="lth-icon lth-icon--sm" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 16s5-4.6 5-8.6A5 5 0 0 0 4 7.4C4 11.4 9 16 9 16zM9 9.3a1.9 1.9 0 1 0 0-3.8 1.9 1.9 0 0 0 0 3.8z"/></svg>
+              <span>Bradford Studio</span>
+            </button>
+            <button class="lth-mob-util" type="button" data-nav="CLIENTCARE">
+              <svg class="lth-icon lth-icon--sm" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7"/><path d="M7.2 7a1.9 1.9 0 0 1 3.6.7c0 1.3-1.8 1.6-1.8 2.8M9 13.3h.01"/></svg>
+              <span>Client Care &amp; FAQs</span>
+            </button>
+            <button class="lth-mob-util" type="button" data-nav="CONTACT">
+              <svg class="lth-icon lth-icon--sm" viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="4" width="13" height="10"/><path d="M2.5 5l6.5 4.8L15.5 5"/></svg>
+              <span>Contact Us</span>
+            </button>
+
+            <div class="lth-mob-acc">
+              <button class="lth-mob-util" type="button" data-mob-acc aria-expanded="false">
+                <svg class="lth-icon lth-icon--sm" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="5.5" r="3"/><path d="M3 15.5c0-3 2.7-4.8 6-4.8s6 1.8 6 4.8"/></svg>
+                <span>Account</span>
+                <svg class="lth-mob-chev lth-mob-acc__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg>
+              </button>
+              <div class="lth-mob-acc__body">
+                <button type="button" id="mobileAccountBtn">Sign In</button>
+                <button type="button" id="mobileWishBtn">Saved Pieces</button>
+              </div>
+            </div>
+
+            <div class="lth-mob-acc">
+              <button class="lth-mob-util" type="button" data-mob-acc aria-expanded="false">
+                <svg class="lth-icon lth-icon--sm" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.8"/><path d="M2.5 9h13M9 2.2c2 2 2.8 4.4 2.8 6.8S11 13.8 9 15.8C7 13.8 6.2 11.4 6.2 9S7 4.2 9 2.2z"/></svg>
+                <span id="mobileRegionLabel">United Kingdom (&pound; GBP)</span>
+                <svg class="lth-mob-chev lth-mob-acc__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg>
+              </button>
+              <div class="lth-mob-acc__body">
+                <button type="button" data-region="UK · £ GBP" data-region-full="United Kingdom (£ GBP)">United Kingdom (&pound; GBP)</button>
+                <button type="button" data-region="US · $ USD" data-region-full="United States ($ USD)">United States ($ USD)</button>
+                <button type="button" data-region="EU · € EUR" data-region-full="Europe (€ EUR)">Europe (&euro; EUR)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Level 1 Sub-Panel: New In -->
+        <div class="lth-mob-panel" data-mob-panel="new" aria-hidden="true">
+          <button class="lth-mob-back" type="button" data-mob-back>
+            <svg class="lth-mob-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5"/></svg>
+            <span>New In</span>
+          </button>
+          <div class="lth-mob-list">
+            <button class="lth-mob-row" type="button" data-nav="SHOP"><span>All New In</span></button>
+            <button class="lth-mob-row" type="button" data-shop-cat="Abayas"><span>New Nida Crepe Abayas</span></button>
+            <button class="lth-mob-row" type="button" data-shop-cat="Hijabs"><span>New Beechwood Modal</span></button>
+            <button class="lth-mob-row" type="button" data-shop-cat="Smart Casuals"><span>New Smart Casuals</span></button>
+            <button class="lth-mob-row" type="button" data-shop-cat="Tailoring"><span>New Ponte Roma Tailoring</span></button>
+            <button class="lth-mob-row" type="button" data-shop-cat="Accessories"><span>New Magnetic Pins</span></button>
+            <button class="lth-mob-row" type="button" data-nav="LOOKBOOK"><span>The Lookbook</span></button>
+          </div>
+        </div>
+
+        <!-- Level 1 Sub-Panel: Collection -->
+        <div class="lth-mob-panel" data-mob-panel="collection" aria-hidden="true">
+          <button class="lth-mob-back" type="button" data-mob-back>
+            <svg class="lth-mob-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5"/></svg>
+            <span>Collection</span>
+          </button>
+          <div class="lth-mob-list">
+            <button class="lth-mob-row" type="button" data-nav="SHOP"><span>All Clothing</span></button>
+            <button class="lth-mob-row" type="button" data-shop-cat="Abayas"><span>Abayas</span></button>
+            <button class="lth-mob-row" type="button" data-shop-cat="Hijabs"><span>Hijabs</span></button>
+            <button class="lth-mob-row" type="button" data-shop-cat="Smart Casuals"><span>Smart Casuals &middot; 2 for &pound;80</span></button>
+            <button class="lth-mob-row" type="button" data-shop-cat="Tailoring"><span>Tailoring &amp; Outerwear</span></button>
+            <button class="lth-mob-row" type="button" data-shop-cat="Accessories"><span>Accessories</span></button>
+          </div>
+        </div>
+
+        <!-- Level 1 Sub-Panel: Abayas -->
+        <div class="lth-mob-panel" data-mob-panel="abayas" aria-hidden="true">
+          <button class="lth-mob-back" type="button" data-mob-back>
+            <svg class="lth-mob-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5"/></svg>
+            <span>Abayas</span>
+          </button>
+          <div class="lth-mob-list">
+            <button class="lth-mob-row" type="button" data-shop-cat="Abayas"><span>All Abayas</span></button>
+            <button class="lth-mob-row" type="button" data-open-pdp="LTH-ABY-001"><span>The Manaal Abaya</span></button>
+            <button class="lth-mob-row" type="button" data-open-pdp="LTH-ABY-002"><span>The Fatimah Abaya</span></button>
+            <button class="lth-mob-row" type="button" data-nav="ATELIER"><span>Custom Length Hemming</span></button>
+          </div>
+        </div>
+
+        <!-- Level 1 Sub-Panel: Atelier -->
+        <div class="lth-mob-panel" data-mob-panel="atelier" aria-hidden="true">
+          <button class="lth-mob-back" type="button" data-mob-back>
+            <svg class="lth-mob-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5"/></svg>
+            <span>Atelier</span>
+          </button>
+          <div class="lth-mob-list">
+            <button class="lth-mob-row" type="button" data-nav="ATELIER"><span>Bradford Atelier Overview</span></button>
+            <button class="lth-mob-row" type="button" data-nav="ATELIER"><span>Alterations &amp; Price Guide</span></button>
+            <button class="lth-mob-row" type="button" data-nav="ATELIER"><span>Bespoke Fittings</span></button>
+            <button class="lth-mob-row" type="button" data-nav="CONTACT"><span>Book an Appointment</span></button>
+          </div>
+        </div>
+
+        <!-- Level 1 Sub-Panel: Inside Latheevah -->
+        <div class="lth-mob-panel" data-mob-panel="inside" aria-hidden="true">
+          <button class="lth-mob-back" type="button" data-mob-back>
+            <svg class="lth-mob-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5"/></svg>
+            <span>Inside Latheevah</span>
+          </button>
+          <div class="lth-mob-list">
+            <button class="lth-mob-row" type="button" data-nav="ABOUT"><span>About Latheevah</span></button>
+            <button class="lth-mob-row" type="button" data-nav="LOOKBOOK"><span>The Lookbook</span></button>
+            <button class="lth-mob-row" type="button" data-nav="EDIT"><span>The Edit Magazine</span></button>
+            <button class="lth-mob-row" type="button" data-nav="ATELIER"><span>Bradford Atelier</span></button>
+            <button class="lth-mob-row" type="button" data-nav="CLIENTCARE"><span>Client Care &amp; Ordering</span></button>
+            <button class="lth-mob-row" type="button" data-nav="CONTACT"><span>Bradford Studio</span></button>
+          </div>
+        </div>
+      </div>
+    </aside>
   </header>
 
   <!-- ===================================================================== -->
@@ -7084,7 +7467,8 @@ document.querySelectorAll('img[data-asset]').forEach(function(i){var u=window.__
     state.view = viewName;
     $$('.lth-view').forEach((v) => v.classList.toggle('is-active', v.id === 'view-' + viewName));
     $$('.lth-nav__link[data-nav]').forEach((b) => b.classList.toggle('is-active', b.dataset.nav === viewName));
-    if ($('#mobileMenu')) $('#mobileMenu').classList.remove('is-open');
+    if (window.__LTH_CLOSE_MOB__) window.__LTH_CLOSE_MOB__();
+    else if ($('#mobileMenu')) $('#mobileMenu').classList.remove('is-open');
     if ($('#searchPanel')) $('#searchPanel').classList.remove('is-open');
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     document.documentElement.scrollTop = 0;
@@ -8226,7 +8610,91 @@ document.querySelectorAll('img[data-asset]').forEach(function(i){var u=window.__
       if (el) el.addEventListener(evt, fn);
     };
 
-    on('#mobileMenuBtn', 'click', () => $('#mobileMenu').classList.toggle('is-open'));
+    const mobDrawer = $('#mobileMenu');
+    const mobBackdrop = $('#mobileMenuBackdrop');
+    const setMobPanel = (name) => {
+      if (!mobDrawer) return;
+      mobDrawer.querySelectorAll('[data-mob-panel]').forEach((p) => {
+        const active = p.dataset.mobPanel === name;
+        p.classList.toggle('is-active', active);
+        p.setAttribute('aria-hidden', active ? 'false' : 'true');
+        if (active) p.scrollTop = 0;
+      });
+    };
+    const openMobileDrawer = () => {
+      if (!mobDrawer) return;
+      setMobPanel('root');
+      mobDrawer.classList.add('is-open');
+      mobDrawer.setAttribute('aria-hidden', 'false');
+      if (mobBackdrop) {
+        mobBackdrop.classList.add('is-open');
+        mobBackdrop.setAttribute('aria-hidden', 'false');
+      }
+      document.body.classList.add('lth-mob-open');
+    };
+    const closeMobileDrawer = () => {
+      if (!mobDrawer) return;
+      mobDrawer.classList.remove('is-open');
+      mobDrawer.setAttribute('aria-hidden', 'true');
+      if (mobBackdrop) {
+        mobBackdrop.classList.remove('is-open');
+        mobBackdrop.setAttribute('aria-hidden', 'true');
+      }
+      document.body.classList.remove('lth-mob-open');
+    };
+    window.__LTH_CLOSE_MOB__ = closeMobileDrawer;
+
+    on('#mobileMenuBtn', 'click', openMobileDrawer);
+    on('#mobileMenuClose', 'click', closeMobileDrawer);
+    on('#mobileMenuBackdrop', 'click', closeMobileDrawer);
+
+    if (mobDrawer) {
+      mobDrawer.addEventListener('click', (e) => {
+        const subBtn = e.target.closest('[data-mob-sub]');
+        if (subBtn) {
+          setMobPanel(subBtn.dataset.mobSub);
+          return;
+        }
+        if (e.target.closest('[data-mob-back]')) {
+          setMobPanel('root');
+          return;
+        }
+        const accBtn = e.target.closest('[data-mob-acc]');
+        if (accBtn) {
+          const wrap = accBtn.closest('.lth-mob-acc');
+          if (wrap) {
+            const open = wrap.classList.toggle('is-open');
+            accBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          }
+          return;
+        }
+        const regBtn = e.target.closest('[data-region]');
+        if (regBtn) {
+          const lbl = $('#regionLabel');
+          const mobLbl = $('#mobileRegionLabel');
+          if (lbl) lbl.textContent = regBtn.dataset.region;
+          if (mobLbl) mobLbl.textContent = regBtn.dataset.regionFull || regBtn.dataset.region;
+          const wrap = regBtn.closest('.lth-mob-acc');
+          if (wrap) {
+            wrap.classList.remove('is-open');
+            const t = wrap.querySelector('[data-mob-acc]');
+            if (t) t.setAttribute('aria-expanded', 'false');
+          }
+          showToast('Currency updated to ' + (regBtn.dataset.regionFull || regBtn.dataset.region));
+          return;
+        }
+        if (e.target.closest('[data-nav], [data-shop-cat], [data-open-pdp]')) {
+          closeMobileDrawer();
+        }
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobDrawer && mobDrawer.classList.contains('is-open')) {
+        closeMobileDrawer();
+      }
+    });
+
     on('#openSearchBtn', 'click', () => {
       const panel = $('#searchPanel');
       if (!panel) return;
@@ -8242,12 +8710,12 @@ document.querySelectorAll('img[data-asset]').forEach(function(i){var u=window.__
     on('#openCartBtn', 'click', () => openOverlay('cartOverlay'));
     on('#openAccountBtn', 'click', () => openOverlay('accountOverlay'));
     on('#mobileAccountBtn', 'click', () => {
-      $('#mobileMenu').classList.remove('is-open');
+      closeMobileDrawer();
       openOverlay('accountOverlay');
     });
     on('#openWishlistBtn', 'click', () => openOverlay('wishlistOverlay'));
     on('#mobileWishBtn', 'click', () => {
-      $('#mobileMenu').classList.remove('is-open');
+      closeMobileDrawer();
       openOverlay('wishlistOverlay');
     });
 
