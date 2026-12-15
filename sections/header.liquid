@@ -69,9 +69,12 @@
     </div>
   </div>
 
-  <!-- Tier 2: Centred Category Navigation Bar with Editorial Mega-Menus -->
+  <!-- Tier 2: Non-Fixed Centred Category Navigation Bar -->
   <nav class="lth-nav__bar" aria-label="Primary Navigation">
     <div class="lth-nav__bar-inner">
+      <div class="lth-nav__item" data-mega-trigger="new">
+        <a href="/collections/all" class="lth-nav__link">New In</a>
+      </div>
       <div class="lth-nav__item" data-mega-trigger="collection">
         <a href="/collections/all" class="lth-nav__link">Collection</a>
       </div>
@@ -90,14 +93,51 @@
       <div class="lth-nav__item">
         <a href="/blogs/the-edit" class="lth-nav__link">The Edit</a>
       </div>
-      <div class="lth-nav__item">
-        <a href="/pages/about" class="lth-nav__link">Our House</a>
+      <div class="lth-nav__item" data-mega-trigger="inside">
+        <a href="/pages/about" class="lth-nav__link">Inside Latheevah</a>
       </div>
     </div>
   </nav>
 
-  <!-- Editorial Mega-Menu Panels -->
+  <!-- Fast Editorial Mega-Menu Panels -->
   <div class="lth-mega" id="megaMenu" aria-hidden="true">
+    <!-- Panel: New In -->
+    <div class="lth-mega__panel" data-mega-panel="new">
+      <div class="lth-container lth-mega__grid">
+        <div class="lth-mega__cols">
+          <div>
+            <p class="lth-mega__heading">New Arrivals</p>
+            <ul class="lth-mega__links">
+              <li><a href="/collections/all">All New In</a></li>
+              <li><a href="/collections/abayas">New Nida Crepe Abayas</a></li>
+              <li><a href="/collections/hijabs">New Beechwood Modal</a></li>
+              <li><a href="/collections/smart-casuals">New Smart Casuals</a></li>
+              <li><a href="/collections/tailoring">New Ponte Roma Tailoring</a></li>
+              <li><a href="/collections/accessories">New Magnetic Pins</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="lth-mega__heading">Featured Edits</p>
+            <ul class="lth-mega__links">
+              <li><a href="/collections/smart-casuals">The Two for &pound;80 Duo</a></li>
+              <li><a href="/pages/lookbook">Seasonal Lookbook</a></li>
+              <li><a href="/blogs/the-edit">The Edit Journal</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="lth-mega__cards">
+          <a href="/collections/abayas" class="lth-mega__card">
+            <div class="lth-mega__card-img lth-mega__card-img--tall"><img src="{{ 'lth-prod-abaya-fatimah.webp' | asset_url }}" alt="New Abayas" loading="lazy"></div>
+            <span class="lth-mega__card-title">New Abayas</span>
+          </a>
+          <a href="/collections/hijabs" class="lth-mega__card">
+            <div class="lth-mega__card-img lth-mega__card-img--tall"><img src="{{ 'lth-prod-hijab-zaytoon.webp' | asset_url }}" alt="New Modal Hijabs" loading="lazy"></div>
+            <span class="lth-mega__card-title">New Modal Hijabs</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
     <!-- Panel: Collection -->
     <div class="lth-mega__panel" data-mega-panel="collection">
       <div class="lth-container lth-mega__grid">
@@ -125,14 +165,12 @@
         </div>
         <div class="lth-mega__cards">
           <a href="/collections/abayas" class="lth-mega__card">
-            <div class="lth-mega__card-img"><img src="{{ 'lth-prod-abaya-manaal.webp' | asset_url }}" alt="Signature Nida Abayas" loading="lazy"></div>
+            <div class="lth-mega__card-img lth-mega__card-img--tall"><img src="{{ 'lth-prod-abaya-manaal.webp' | asset_url }}" alt="Signature Abayas" loading="lazy"></div>
             <span class="lth-mega__card-title">Signature Abayas</span>
-            <span class="lth-mega__card-sub">Korean Matte Nida Crepe &rarr;</span>
           </a>
           <a href="/collections/smart-casuals" class="lth-mega__card">
-            <div class="lth-mega__card-img"><img src="{{ 'lth-prod-trouser-crimson.webp' | asset_url }}" alt="Smart Casuals Duo" loading="lazy"></div>
+            <div class="lth-mega__card-img lth-mega__card-img--tall"><img src="{{ 'lth-prod-trouser-crimson.webp' | asset_url }}" alt="Smart Casuals Duo" loading="lazy"></div>
             <span class="lth-mega__card-title">Smart Casuals Duo</span>
-            <span class="lth-mega__card-sub">Any Two for &pound;80 &rarr;</span>
           </a>
         </div>
       </div>
@@ -155,21 +193,19 @@
             <p class="lth-mega__heading">Fabric &amp; Fit</p>
             <ul class="lth-mega__links">
               <li><a href="/pages/about">Matte Korean Nida Crepe</a></li>
-              <li><a href="/pages/size-guide">Length &amp; Height Guide</a></li>
+              <li><a href="/pages/client-care">Length &amp; Height Guide</a></li>
               <li><a href="/pages/atelier">Bespoke Hemming (5&ndash;7 Days)</a></li>
             </ul>
           </div>
         </div>
         <div class="lth-mega__cards">
           <a href="/collections/abayas" class="lth-mega__card">
-            <div class="lth-mega__card-img"><img src="{{ 'lth-prod-abaya-manaal.webp' | asset_url }}" alt="Manaal Obsidian Abaya" loading="lazy"></div>
+            <div class="lth-mega__card-img lth-mega__card-img--tall"><img src="{{ 'lth-prod-abaya-manaal.webp' | asset_url }}" alt="The Manaal Abaya" loading="lazy"></div>
             <span class="lth-mega__card-title">The Manaal Abaya</span>
-            <span class="lth-mega__card-sub">Obsidian Nida &middot; &pound;85 &rarr;</span>
           </a>
           <a href="/collections/abayas" class="lth-mega__card">
-            <div class="lth-mega__card-img"><img src="{{ 'lth-prod-abaya-fatimah.webp' | asset_url }}" alt="Fatimah Champagne Abaya" loading="lazy"></div>
+            <div class="lth-mega__card-img lth-mega__card-img--tall"><img src="{{ 'lth-prod-abaya-fatimah.webp' | asset_url }}" alt="The Fatimah Abaya" loading="lazy"></div>
             <span class="lth-mega__card-title">The Fatimah Abaya</span>
-            <span class="lth-mega__card-sub">Champagne Silk-Touch &middot; &pound;95 &rarr;</span>
           </a>
         </div>
       </div>
@@ -195,14 +231,42 @@
         </div>
         <div class="lth-mega__cards">
           <a href="/pages/atelier" class="lth-mega__card">
-            <div class="lth-mega__card-img"><img src="{{ 'lth-atelier-workroom.webp' | asset_url }}" alt="Bradford Atelier Workroom" loading="lazy"></div>
+            <div class="lth-mega__card-img lth-mega__card-img--tall"><img src="{{ 'lth-atelier-workroom.webp' | asset_url }}" alt="Bradford Atelier Workroom" loading="lazy"></div>
             <span class="lth-mega__card-title">Bespoke Alterations</span>
-            <span class="lth-mega__card-sub">Abayas, Trousers &amp; Blazers &rarr;</span>
           </a>
           <a href="/pages/atelier#atelierBook" class="lth-mega__card">
-            <div class="lth-mega__card-img"><img src="{{ 'lth-interior-salon.jpg' | asset_url }}" alt="54 Darley Street Salon" loading="lazy"></div>
+            <div class="lth-mega__card-img lth-mega__card-img--tall"><img src="{{ 'lth-interior-salon.jpg' | asset_url }}" alt="Darley Street Studio" loading="lazy"></div>
             <span class="lth-mega__card-title">Darley Street Studio</span>
-            <span class="lth-mega__card-sub">Book a Commission &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel: Inside Latheevah (1 Link Column + 3 Tall Portrait Cards like Image 4) -->
+    <div class="lth-mega__panel" data-mega-panel="inside">
+      <div class="lth-container lth-mega__grid lth-mega__grid--inside">
+        <div>
+          <ul class="lth-mega__links lth-mega__links--editorial">
+            <li><a href="/pages/about">About Latheevah</a></li>
+            <li><a href="/pages/lookbook">The Lookbook</a></li>
+            <li><a href="/blogs/the-edit">The Edit Journal</a></li>
+            <li><a href="/pages/atelier">Bradford Atelier</a></li>
+            <li><a href="/pages/contact">Darley Street Studio</a></li>
+            <li><a href="/pages/client-care">Client Care &amp; Ordering</a></li>
+          </ul>
+        </div>
+        <div class="lth-mega__cards lth-mega__cards--3">
+          <a href="/pages/lookbook" class="lth-mega__card">
+            <div class="lth-mega__card-img lth-mega__card-img--tall"><img src="{{ 'lth-editorial-confidence.webp' | asset_url }}" alt="The Lookbook" loading="lazy"></div>
+            <span class="lth-mega__card-title">The Lookbook</span>
+          </a>
+          <a href="/pages/atelier" class="lth-mega__card">
+            <div class="lth-mega__card-img lth-mega__card-img--tall"><img src="{{ 'lth-atelier-workroom.webp' | asset_url }}" alt="Bradford Atelier" loading="lazy"></div>
+            <span class="lth-mega__card-title">Bradford Atelier</span>
+          </a>
+          <a href="/pages/about" class="lth-mega__card">
+            <div class="lth-mega__card-img lth-mega__card-img--tall"><img src="{{ 'lth-interior-salon.jpg' | asset_url }}" alt="Our House" loading="lazy"></div>
+            <span class="lth-mega__card-title">Our House</span>
           </a>
         </div>
       </div>
@@ -227,13 +291,14 @@
   <!-- Mobile Navigation Drawer -->
   <div class="lth-nav__mobile-menu" id="mobileMenu">
     <div class="lth-nav__mobile-list">
+      <a class="lth-nav__mobile-item" href="/collections/all"><span>New In</span><span>&rarr;</span></a>
       <a class="lth-nav__mobile-item" href="/collections/all"><span>Collection</span><span>&rarr;</span></a>
       <a class="lth-nav__mobile-item" href="/collections/abayas"><span>Abayas</span><span>&rarr;</span></a>
       <a class="lth-nav__mobile-item" href="/collections/hijabs"><span>Hijabs</span><span>&rarr;</span></a>
       <a class="lth-nav__mobile-item" href="/collections/smart-casuals"><span>Smart Casuals (2 for &pound;80)</span><span>&rarr;</span></a>
       <a class="lth-nav__mobile-item" href="/pages/atelier"><span>Bradford Atelier</span><span>&rarr;</span></a>
       <a class="lth-nav__mobile-item" href="/blogs/the-edit"><span>The Edit</span><span>&rarr;</span></a>
-      <a class="lth-nav__mobile-item" href="/pages/about"><span>Our House</span><span>&rarr;</span></a>
+      <a class="lth-nav__mobile-item" href="/pages/about"><span>Inside Latheevah</span><span>&rarr;</span></a>
       <a class="lth-nav__mobile-item" href="/pages/contact"><span>Client Care</span><span>&rarr;</span></a>
     </div>
   </div>

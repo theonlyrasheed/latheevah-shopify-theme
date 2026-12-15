@@ -2,73 +2,100 @@
   "sections": {
     "hero": {
       "type": "hero-engraved",
-      "blocks": {
-        "fact_1": {
-          "type": "fact",
-          "settings": { "eyebrow": "Duo Deal", "value": "2 for £80", "subtext": "Mix & Match Smart Casuals" }
-        },
-        "fact_2": {
-          "type": "fact",
-          "settings": { "eyebrow": "UK Delivery", "value": "Free £50+", "subtext": "Tracked Royal Mail" }
-        },
-        "fact_3": {
-          "type": "fact",
-          "settings": { "eyebrow": "Atelier", "value": "5–7 Days", "subtext": "In-House Bradford Tailoring" }
-        },
-        "fact_4": {
-          "type": "fact",
-          "settings": { "eyebrow": "Signature", "value": "Est. 2025", "subtext": "Independent UK Studio" }
-        }
-      },
-      "block_order": ["fact_1", "fact_2", "fact_3", "fact_4"],
       "settings": {
-        "show_engraving": true,
-        "engraving_plate": "palace",
-        "engraving_opacity": 34
+        "use_demo_video": true,
+        "eyebrow": "Bradford · Autumn Winter",
+        "heading": "REFINED MODESTY",
+        "subtitle": "Tailored for everyday confidence.",
+        "primary_label": "Shop Collection",
+        "primary_link": "/collections/all",
+        "secondary_label": "Bradford Atelier",
+        "secondary_link": "/pages/atelier"
       }
     },
-    "philosophy": {
-      "type": "philosophy-split",
+    "category_trio": {
+      "type": "category-trio",
       "blocks": {
-        "p1": {
-          "type": "pillar",
+        "t1": {
+          "type": "category",
           "settings": {
-            "eyebrow": "I · Intentional Craft",
-            "title": "Selected, Never Merely Sourced",
-            "text": "Every textile — from matte Korean Nida Crepe to structured Ponte Roma and Lenzing Modal — is assessed for drape, opacity, and wash longevity before entering our Bradford studio."
+            "label": "NEW IN",
+            "caption": "Shop New Arrivals",
+            "fallback_asset": "lth-prod-abaya-fatimah.webp",
+            "link": "/collections/all"
           }
         },
-        "p2": {
-          "type": "pillar",
+        "t2": {
+          "type": "category",
           "settings": {
-            "eyebrow": "II · Quiet Confidence",
-            "title": "Structure Meets Fluidity",
-            "text": "Designed for the woman whose standard does not shift between the boardroom and family gatherings. Earthy neutrals, deep obsidian, and considered tailoring built to endure."
+            "label": "ABAYAS",
+            "caption": "Shop Korean Nida",
+            "fallback_asset": "lth-prod-abaya-manaal.webp",
+            "link": "/collections/abayas"
+          }
+        },
+        "t3": {
+          "type": "category",
+          "settings": {
+            "label": "HIJABS",
+            "caption": "Shop Beechwood Modal",
+            "fallback_asset": "lth-prod-hijab-zaytoon.webp",
+            "link": "/collections/hijabs"
           }
         }
       },
-      "block_order": ["p1", "p2"],
+      "block_order": ["t1", "t2", "t3"],
       "settings": {}
     },
-    "nameband": {
-      "type": "monumental-nameband",
+    "editorial_duo": {
+      "type": "editorial-duo-media",
       "blocks": {
-        "c1": { "type": "category_cell", "settings": { "subtitle": "Korean Nida Crepe", "label": "Abayas", "link": "/collections/abayas" } },
-        "c2": { "type": "category_cell", "settings": { "subtitle": "Lenzing Beechwood Modal", "label": "Hijabs", "link": "/collections/hijabs" } },
-        "c3": { "type": "category_cell", "settings": { "subtitle": "Two for £80 Duo", "label": "Smart Casuals", "link": "/collections/smart-casuals" } },
-        "c4": { "type": "category_cell", "settings": { "subtitle": "Darley Street · Bradford", "label": "Bespoke Atelier", "link": "/pages/atelier" } }
+        "d1": {
+          "type": "tile",
+          "settings": {
+            "label": "SMART CASUALS",
+            "caption": "Two for £80 Duo",
+            "fallback_asset": "lth-prod-trouser-crimson.webp",
+            "link": "/collections/smart-casuals"
+          }
+        },
+        "d2": {
+          "type": "tile",
+          "settings": {
+            "label": "BOOK BRADFORD ATELIER",
+            "caption": "In-House Alterations · 5–7 Days",
+            "demo_video_asset": "lth-atelier-demo.mp4",
+            "fallback_asset": "lth-atelier-workroom.webp",
+            "link": "/pages/atelier"
+          }
+        }
       },
-      "block_order": ["c1", "c2", "c3", "c4"],
+      "block_order": ["d1", "d2"],
       "settings": {}
     },
     "lookbook": {
       "type": "editorial-lookbook",
-      "settings": { "eyebrow": "The Collection", "heading": "Signature Pieces" }
+      "settings": {
+        "eyebrow": "The Collection",
+        "heading": "Signature Pieces"
+      }
+    },
+    "offer_banner": {
+      "type": "offer-banner",
+      "settings": {
+        "kicker": "SMART CASUALS DUO",
+        "heading": "ANY TWO FOR £80",
+        "subtext": "Mix & match tailored trousers and everyday separates — applied automatically in your bag.",
+        "cta_label": "Shop Offer",
+        "link": "/collections/smart-casuals"
+      }
     },
     "discover_more": {
       "type": "discover-more",
-      "settings": { "heading": "Discover More" }
+      "settings": {
+        "heading": "Discover More"
+      }
     }
   },
-  "order": ["hero", "philosophy", "nameband", "lookbook", "discover_more"]
+  "order": ["hero", "category_trio", "editorial_duo", "lookbook", "offer_banner", "discover_more"]
 }

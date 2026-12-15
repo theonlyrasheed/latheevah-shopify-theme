@@ -66,7 +66,7 @@ def build():
     )
     js_bundle = "\n;\n".join(
         open(os.path.join(ASSETS_DIR, j), encoding="utf-8").read()
-        for j in ["gsap.min.js", "ScrollTrigger.min.js", "lenis.min.js", "lth-storefront.js"]
+        for j in ["gsap.min.js", "ScrollTrigger.min.js", "lth-storefront.js"]
     )
     html = open(PREVIEW_HTML, encoding="utf-8").read()
 
@@ -96,17 +96,29 @@ def build():
         html,
     )
     assets_json = json.dumps(inline_assets)
-    sync_hydrate = "document.querySelectorAll('img[data-asset]').forEach(function(i){var u=window.__LTH_INLINE_ASSETS__[i.dataset.asset];if(u)i.src=u;});"
+    sync_hydrate = "document.querySelectorAll('img[data-asset]').forEach(function(i){var u=window.__LTH_INLINE_ASSETS__[i.dataset.asset];if(u)i.src=u;});document.querySelectorAll('video[data-poster-asset]').forEach(function(v){var u=window.__LTH_INLINE_ASSETS__[v.dataset.posterAsset];if(u)v.poster=u;});"
     script_block = f"<script>\nwindow.__LTH_INLINE_ASSETS__ = {assets_json};\n{sync_hydrate}\n{js_bundle}\n</script>\n</body>"
     html = html.replace("</body>", script_block, 1)
 
+    # Standalone artifact uses poster fallback for video tags if MP4 is external; GitHub Pages docs/ serves real MP4s
     with open(ARTIFACT_HTML, "w", encoding="utf-8") as f:
         f.write(html)
 
-    docs = os.path.join(os.path.dirname(ASSETS_DIR), "docs"); os.makedirs(docs, exist_ok=True)
-    import shutil; shutil.copyfile(ARTIFACT_HTML, os.path.join(docs, "index.html"))
+    import shutil
+    docs = os.path.join(os.path.dirname(ASSETS_DIR), "docs")
+    docs_assets = os.path.join(docs, "assets")
+    os.makedirs(docs_assets, exist_ok=True)
+    docs_html = html
+    for mp4 in ("lth-hero-demo.mp4", "lth-atelier-demo.mp4"):
+        src_mp4 = os.path.join(ASSETS_DIR, mp4)
+        if os.path.exists(src_mp4):
+            shutil.copyfile(src_mp4, os.path.join(docs_assets, mp4))
+            docs_html = docs_html.replace(f"../assets/{mp4}", f"assets/{mp4}")
+    with open(os.path.join(docs, "index.html"), "w", encoding="utf-8") as f:
+        f.write(docs_html)
+
     size_mb = os.path.getsize(ARTIFACT_HTML) / (1024 * 1024)
-    print(f"Compiled self-contained CSP-safe artifact -> {ARTIFACT_HTML} ({size_mb:.2f} MB)")
+    print(f"Compiled self-contained artifact -> {ARTIFACT_HTML} ({size_mb:.2f} MB) + docs/ with MP4 assets")
 
 
 if __name__ == "__main__":

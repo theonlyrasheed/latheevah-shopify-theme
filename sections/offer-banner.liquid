@@ -1,0 +1,39 @@
+<!-- Full-Width Horizontal Editorial Offer Banner (2.4:1) -->
+<section class="lth-offer-banner">
+  <a href="{{ section.settings.link | default: '/collections/smart-casuals' }}" class="lth-offer-banner__wrap">
+    {% if section.settings.image != blank %}
+      <img src="{{ section.settings.image | image_url: width: 2000 }}" alt="{{ section.settings.heading | escape }}" loading="lazy">
+    {% else %}
+      <img src="{{ 'lth-atelier-wide.webp' | asset_url }}" alt="{{ section.settings.heading | escape }}" loading="lazy">
+    {% endif %}
+    <div class="lth-offer-banner__veil" aria-hidden="true"></div>
+    <div class="lth-container lth-offer-banner__inner">
+      <div class="lth-offer-banner__copy">
+        <span class="lth-offer-banner__kicker">{{ section.settings.kicker | default: 'SMART CASUALS DUO' }}</span>
+        <h2 class="lth-offer-banner__title t-display">{{ section.settings.heading | default: 'ANY TWO FOR £80' }}</h2>
+        <p class="lth-offer-banner__sub">{{ section.settings.subtext | default: 'Mix & match tailored trousers and everyday separates — applied automatically in your bag.' }}</p>
+      </div>
+      <span class="lth-offer-banner__cta">
+        <span>{{ section.settings.cta_label | default: 'Shop Offer' }}</span>
+        <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg>
+      </span>
+    </div>
+  </a>
+</section>
+
+{% schema %}
+{
+  "name": "Full-Width Offer Banner",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Wide Banner Image (2.4:1)" },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "SMART CASUALS DUO" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "ANY TWO FOR £80" },
+    { "type": "text", "id": "subtext", "label": "Subtext", "default": "Mix & match tailored trousers and everyday separates — applied automatically in your bag." },
+    { "type": "text", "id": "cta_label", "label": "CTA Label", "default": "Shop Offer" },
+    { "type": "url", "id": "link", "label": "Destination Link" }
+  ],
+  "presets": [
+    { "name": "Full-Width Offer Banner" }
+  ]
+}
+{% endschema %}

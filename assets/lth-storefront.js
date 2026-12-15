@@ -1591,34 +1591,12 @@
     })(el);
   }
   function init() {
-    // Scroll progress hairline
-    const bar = document.createElement('div'); bar.className = 'lth-progress'; document.body.appendChild(bar);
-    const tick = () => {
-      const h = document.documentElement.scrollHeight - innerHeight;
-      bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
-      $$('[data-parallax]').forEach((el) => {
-        if (!el.offsetParent || reduce) return;
-        const r = el.parentElement.getBoundingClientRect();
-        if (r.bottom < -100 || r.top > innerHeight + 100) return;
-        const d = (r.top + r.height / 2 - innerHeight / 2) * parseFloat(el.dataset.parallax);
-        el.style.transform = 'translate3d(0,' + (-d).toFixed(1) + 'px,0)';
-      });
-      $$('[data-lineprog]').forEach((el) => {
-        const rail = el.closest('.lth-at-steps'); if (!rail || !rail.offsetParent) return;
-        const r = rail.getBoundingClientRect();
-        const p = Math.min(1, Math.max(0, (innerHeight * 0.6 - r.top) / r.height));
-        el.style.transform = 'scaleY(' + p + ')';
-      });
-    };
-    let raf = 0;
-    addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }, { passive: true });
-    tick();
     if (reduce) { $$('[data-count]').forEach((e) => (e.textContent = e.dataset.count)); return; }
 
     document.documentElement.classList.add('has-motion');
     $$('[data-split]').forEach(splitWords);
     const countUp = (el) => {
-      const to = parseFloat(el.dataset.count), t0 = performance.now(), dur = 1600;
+      const to = parseFloat(el.dataset.count), t0 = performance.now(), dur = 1400;
       (function f(t) {
         const p = Math.min(1, (t - t0) / dur);
         el.textContent = Math.round(to * (1 - Math.pow(1 - p, 4)));
@@ -1630,55 +1608,51 @@
       e.target.classList.add('is-in');
       if (e.target.dataset.count) countUp(e.target);
       io.unobserve(e.target);
-    }), { threshold: 0.18 });
+    }), { threshold: 0.14 });
     $$('[data-split],[data-clip],[data-count],[data-wordmark]').forEach((el) => io.observe(el));
-
-    // Soft magnetic pull on primary buttons (desktop pointers only)
-    if (matchMedia('(hover:hover)').matches) {
-      document.addEventListener('pointermove', (ev) => {
-        const b = ev.target.closest && ev.target.closest('.lth-btn');
-        $$('.lth-btn').forEach((x) => { if (x !== b) x.style.transform = ''; });
-        if (!b) return;
-        const r = b.getBoundingClientRect();
-        b.style.transform = 'translate(' + ((ev.clientX - r.left - r.width / 2) * 0.12).toFixed(1) + 'px,' + ((ev.clientY - r.top - r.height / 2) * 0.2).toFixed(1) + 'px)';
-      });
-    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
 /* ==========================================================================
-   v7 CONTROLLERS — Mega-Menu · Region · Grid Density · Sticky PDP Bar ·
-                    Welcome Modal · Desktop Lenis + GSAP Sync
+   v8 CONTROLLERS — Fast Mega-Menu · Region · Grid Density · Sticky PDP Bar ·
+                    Welcome Modal (100% Native Browser Scrolling — Zero Lag)
    ========================================================================== */
 (function () {
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 
   function initV7() {
-    // 1. Editorial Mega-Menu
+    // 1. Fast Editorial Mega-Menu with active underline
     const nav = $('.lth-nav--tiered');
     const mega = $('#megaMenu');
     if (nav && mega) {
       let closeTimer = null;
+      const triggers = $$('[data-mega-trigger]', nav);
       const openPanel = (key) => {
         clearTimeout(closeTimer);
+        triggers.forEach((t) => t.classList.toggle('is-mega-active', t.dataset.megaTrigger === key));
         $$('.lth-mega__panel', mega).forEach((p) => p.classList.toggle('is-active', p.dataset.megaPanel === key));
         mega.classList.add('is-open');
         mega.setAttribute('aria-hidden', 'false');
       };
       const closeMega = () => {
+        triggers.forEach((t) => t.classList.remove('is-mega-active'));
         mega.classList.remove('is-open');
         mega.setAttribute('aria-hidden', 'true');
       };
 
-      $$('[data-mega-trigger]', nav).forEach((item) => {
+      triggers.forEach((item) => {
         item.addEventListener('mouseenter', () => openPanel(item.dataset.megaTrigger));
         item.addEventListener('focusin', () => openPanel(item.dataset.megaTrigger));
       });
+      // Non-mega nav items close any open mega panel immediately for crisp feel
+      $$('.lth-nav__item:not([data-mega-trigger])', nav).forEach((item) => {
+        item.addEventListener('mouseenter', closeMega);
+      });
       mega.addEventListener('mouseenter', () => clearTimeout(closeTimer));
       nav.addEventListener('mouseleave', () => {
-        closeTimer = setTimeout(closeMega, 140);
+        closeTimer = setTimeout(closeMega, 90);
       });
       mega.addEventListener('click', (e) => {
         const pdpBtn = e.target.closest('[data-open-pdp]');
@@ -1733,7 +1707,9 @@
     const stickyBar = $('#stickyPdpBar');
     const stickyBtn = $('#stickyPdpAddBtn');
     if (stickyBar) {
+      let ticking = false;
       const updateSticky = () => {
+        ticking = false;
         const pdpView = $('#view-PRODUCT');
         const onPdp = !pdpView || pdpView.classList.contains('is-active');
         const mainBtn = $('#mainPdpAddBtn');
@@ -1747,7 +1723,12 @@
         stickyBar.classList.toggle('is-visible', show);
         stickyBar.setAttribute('aria-hidden', String(!show));
       };
-      window.addEventListener('scroll', updateSticky, { passive: true });
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateSticky);
+        }
+      }, { passive: true });
       document.addEventListener('click', () => setTimeout(updateSticky, 80));
       if (stickyBtn) {
         stickyBtn.addEventListener('click', () => {
@@ -1814,38 +1795,6 @@
           }
         });
       }
-    }
-
-    // 6. Subtle Desktop Lenis Smooth Scroll synced with GSAP ScrollTrigger
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isDesktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (!reduce && isDesktopPointer && typeof window.Lenis === 'function') {
-      const lenis = new window.Lenis({
-        duration: 1.05,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-        touchMultiplier: 1
-      });
-      window.__LTH_LENIS__ = lenis;
-
-      if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
-        lenis.on('scroll', window.ScrollTrigger.update);
-        window.gsap.ticker.add((time) => lenis.raf(time * 1000));
-        window.gsap.ticker.lagSmoothing(0);
-      } else {
-        const raf = (time) => {
-          lenis.raf(time);
-          requestAnimationFrame(raf);
-        };
-        requestAnimationFrame(raf);
-      }
-
-      // Pause Lenis automatically when any drawer or modal locks body scroll
-      const mo = new MutationObserver(() => {
-        if (document.body.classList.contains('is-locked')) lenis.stop();
-        else lenis.start();
-      });
-      mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
     }
   }
 
