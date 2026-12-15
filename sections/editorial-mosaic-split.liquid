@@ -1,0 +1,160 @@
+{%- comment -%}
+  ============================================================================
+  Latheevah · Editorial Mosaic Split (Standalone OS 2.0 Building Block)
+  ----------------------------------------------------------------------------
+  6-photo 3x2 mosaic paired with an editorial text panel. Supports flipping
+  the mosaic left or right, surface colour selection, and up to 6 photo blocks.
+  ============================================================================
+{%- endcomment -%}
+
+{%- liquid
+  assign surface = section.settings.surface | default: 'stone'
+  assign media_side = section.settings.media_position | default: 'left'
+-%}
+
+<section
+  {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %}
+  class="lth-mod lth-about__split lth-surface--{{ surface }}{% if media_side == 'right' %} lth-about__split--rev{% endif %}"
+>
+  <div class="lth-about__mosaic">
+    {%- if section.blocks.size > 0 -%}
+      {%- for block in section.blocks -%}
+        {%- if block.settings.image != blank -%}
+          <img
+            src="{{ block.settings.image | image_url: width: 700 }}"
+            alt="{{ block.settings.image.alt | default: block.settings.alt_text | escape }}"
+            loading="lazy"
+            {{ block.shopify_attributes }}
+          >
+        {%- elsif block.settings.fallback_asset != blank -%}
+          <img
+            src="{{ block.settings.fallback_asset | asset_url }}"
+            alt="{{ block.settings.alt_text | default: 'Latheevah Workroom' | escape }}"
+            loading="lazy"
+            {{ block.shopify_attributes }}
+          >
+        {%- else -%}
+          <img src="{{ 'lth-atelier-workroom.webp' | asset_url }}" alt="Latheevah Workroom" loading="lazy" {{ block.shopify_attributes }}>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- else -%}
+      <img src="{{ 'lth-atelier-workroom.webp' | asset_url }}" alt="Bradford Atelier Workroom" loading="lazy">
+      <img src="{{ 'lth-interior-salon.jpg' | asset_url }}" alt="Darley Street Salon" loading="lazy">
+      <img src="{{ 'lth-prod-pins-cloud.webp' | asset_url }}" alt="Magnetic Hijab Hardware" loading="lazy">
+      <img src="{{ 'lth-prod-trouser-palazzo.webp' | asset_url }}" alt="Tailored Palazzo" loading="lazy">
+      <img src="{{ 'lth-atelier-wide.webp' | asset_url }}" alt="Cutting Table" loading="lazy">
+      <img src="{{ 'lth-hero-campaign.webp' | asset_url }}" alt="Latheevah Campaign" loading="lazy">
+    {%- endif -%}
+  </div>
+
+  <div class="lth-about__panel">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="t-eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="lth-about__h2">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    {%- if section.settings.body != blank -%}
+      <p class="lth-about__body">{{ section.settings.body }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.cta_label != blank and section.settings.cta_url != blank -%}
+      <a href="{{ section.settings.cta_url }}" class="lth-about__link">{{ section.settings.cta_label }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Latheevah · Mosaic Split",
+  "tag": "div",
+  "class": "lth-section-editorial-mosaic",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "select",
+      "id": "media_position",
+      "label": "Mosaic Position",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "Mosaic Left, Copy Right" },
+        { "value": "right", "label": "Copy Left, Mosaic Right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "surface",
+      "label": "Background Surface",
+      "default": "stone",
+      "options": [
+        { "value": "white", "label": "Pure White (#FFFFFF)" },
+        { "value": "linen", "label": "Warm Linen (#FAF8F3)" },
+        { "value": "stone", "label": "Warm Stone (#F5F3EE)" },
+        { "value": "obsidian", "label": "Obsidian (#16161A)" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Optional Section Anchor ID"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "54 Darley Street · Bradford"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "CRAFTED IN OUR WORKROOM"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body Copy",
+      "default": "Our in-house Bradford Atelier is open to every client — whether adjusting the length of a new Latheevah abaya or tailoring a cherished piece from your existing wardrobe in 5–7 working days."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Link Label",
+      "default": "Explore Bradford Atelier"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Link URL",
+      "default": "/pages/atelier"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Mosaic Photo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "fallback_asset", "label": "Fallback Theme Asset Filename" },
+        { "type": "text", "id": "alt_text", "label": "Alt Text" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Latheevah · Mosaic Split",
+      "category": "Latheevah Editorial",
+      "blocks": [
+        { "type": "photo", "settings": { "fallback_asset": "lth-atelier-workroom.webp", "alt_text": "Bradford Atelier Workroom" } },
+        { "type": "photo", "settings": { "fallback_asset": "lth-interior-salon.jpg", "alt_text": "Darley Street Salon" } },
+        { "type": "photo", "settings": { "fallback_asset": "lth-prod-pins-cloud.webp", "alt_text": "Magnetic Hijab Hardware" } },
+        { "type": "photo", "settings": { "fallback_asset": "lth-prod-trouser-palazzo.webp", "alt_text": "Tailored Palazzo" } },
+        { "type": "photo", "settings": { "fallback_asset": "lth-atelier-wide.webp", "alt_text": "Cutting Table" } },
+        { "type": "photo", "settings": { "fallback_asset": "lth-hero-campaign.webp", "alt_text": "Latheevah Campaign" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

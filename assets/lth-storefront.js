@@ -2174,13 +2174,35 @@
   else initV9();
 })();
 
-/* YouTube Facade click-to-play on About page */
-document.addEventListener('click', (e) => {
-  const play = e.target.closest('#aboutYtPlay');
-  if (!play) return;
-  const wrap = document.getElementById('aboutYtWrap');
+/* Campaign Film / YouTube & Vimeo Facade click-to-play (Zero initial iframe weight) */
+function activateFilmFacade(triggerEl) {
+  if (!triggerEl) return;
+  const wrap = triggerEl.closest('[data-yt-wrap]') || document.getElementById('aboutYtWrap');
   if (!wrap) return;
+  const videoId = (wrap.dataset.ytId || '').trim();
+  const provider = (wrap.dataset.ytProvider || 'youtube').toLowerCase();
+  if (videoId) {
+    const src = provider === 'vimeo'
+      ? 'https://player.vimeo.com/video/' + encodeURIComponent(videoId) + '?autoplay=1&title=0&byline=0&portrait=0'
+      : 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0&modestbranding=1';
+    wrap.innerHTML = '<iframe src="' + src + '" title="Latheevah Campaign Film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;border:0;display:block;"></iframe>';
+    return;
+  }
   wrap.innerHTML = '<video autoplay controls playsinline style="width:100%;height:100%;object-fit:cover;display:block;"><source src="' + (window.__LTH_INLINE_ASSETS__ ? 'assets/lth-hero-demo.mp4' : '../assets/lth-hero-demo.mp4') + '" type="video/mp4"></video>';
+}
+
+document.addEventListener('click', (e) => {
+  const play = e.target.closest('#aboutYtPlay, [data-yt-wrap] .lth-yt-facade');
+  if (play) activateFilmFacade(play);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const play = e.target.closest('#aboutYtPlay, [data-yt-wrap] .lth-yt-facade');
+  if (play) {
+    e.preventDefault();
+    activateFilmFacade(play);
+  }
 });
 
 /* Full-Screen Lightbox Controls (Prev/Next, Thumbs, Zoom, Arrow Keys) */

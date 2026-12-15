@@ -4532,3 +4532,40 @@ body{font-size:16px;line-height:1.65}
 }
 .lth-lightbox__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .lth-lightbox__thumb.is-active { opacity: 1; border-color: var(--lth-ink-primary); }
+
+/* ============================================================================
+   MODULAR OS 2.0 BUILDING-BLOCK UTILITIES (Surfaces, Spacing, Flips, Film)
+   ============================================================================ */
+.lth-surface--white { background: #FFFFFF; color: var(--lth-ink-primary); }
+.lth-surface--linen { background: #FAF8F3; color: var(--lth-ink-primary); }
+.lth-surface--stone { background: #F5F3EE; color: var(--lth-ink-primary); }
+.lth-surface--obsidian { background: #16161A; color: #FFFFFF; }
+.lth-surface--obsidian .t-eyebrow { color: var(--lth-gold); }
+.lth-surface--obsidian .lth-about__body,
+.lth-surface--obsidian .lth-about__sig { color: rgba(255, 255, 255, 0.78); }
+.lth-surface--obsidian .lth-about__link { color: #FFFFFF; border-bottom-color: rgba(255, 255, 255, 0.55); }
+.lth-surface--obsidian .lth-about__link:hover { color: var(--lth-gold); border-bottom-color: var(--lth-gold); }
+
+.lth-space--none { padding-top: 0 !important; padding-bottom: 0 !important; }
+.lth-space--compact { padding-top: clamp(32px, 4vw, 56px); padding-bottom: clamp(32px, 4vw, 56px); }
+.lth-space--standard { padding-top: clamp(56px, 6.5vw, 96px); padding-bottom: clamp(56px, 6.5vw, 96px); }
+.lth-space--editorial { padding-top: clamp(76px, 8.5vw, 128px); padding-bottom: clamp(76px, 8.5vw, 128px); }
+
+@media (min-width: 900px) {
+  .lth-about__split--rev .lth-about__media,
+  .lth-about__split--rev .lth-about__mosaic { order: 2; }
+  .lth-about__split--rev .lth-about__panel { order: 1; }
+}
+
+.lth-about__yt--21_9 { aspect-ratio: 21 / 9; }
+.lth-yt-native { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lth-film-head { text-align: center; margin-bottom: clamp(24px, 3vw, 40px); }
+.lth-film-caption {
+  margin: 14px auto 0;
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--lth-ink-muted);
+  max-width: 60ch;
+}
+.lth-surface--obsidian .lth-film-caption { color: rgba(255, 255, 255, 0.65); }

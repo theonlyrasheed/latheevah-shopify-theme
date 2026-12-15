@@ -1,0 +1,35 @@
+{%- comment -%}
+  ============================================================================
+  Latheevah · Full-Viewport Editorial PDP Lightbox Gallery
+  ----------------------------------------------------------------------------
+  Rendered once in layout/theme.liquid and triggered by [data-pdp-expand]
+  on sections/main-product.liquid. Supports zoom toggle (1.65x), prev/next
+  navigation, keyboard arrow keys, image counter, and thumbnail rail.
+  ============================================================================
+{%- endcomment -%}
+
+<div class="lth-overlay lth-lightbox-overlay" id="lightboxOverlay" aria-hidden="true">
+  <div class="lth-lightbox" role="dialog" aria-modal="true" aria-label="Full-Screen Product Gallery">
+    <div class="lth-lightbox__bar">
+      <span class="lth-lightbox__count" id="lightboxCount">1 / 1</span>
+      <div class="lth-lightbox__tools">
+        <button type="button" class="lth-lightbox__tool" id="lightboxZoomBtn" aria-label="Toggle zoom">Zoom</button>
+        <button type="button" class="lth-lightbox__close" data-close="lightboxOverlay" aria-label="Close lightbox">
+          <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="lth-lightbox__stage" id="lightboxStage">
+      <button type="button" class="lth-lightbox__arrow lth-lightbox__arrow--prev" id="lightboxPrev" aria-label="Previous image">
+        <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3.5L6 9l5.5 5.5"/></svg>
+      </button>
+      <img id="lightboxImg" src="" alt="Expanded garment view">
+      <button type="button" class="lth-lightbox__arrow lth-lightbox__arrow--next" id="lightboxNext" aria-label="Next image">
+        <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 3.5L12 9l-5.5 5.5"/></svg>
+      </button>
+    </div>
+
+    <div class="lth-lightbox__thumbs" id="lightboxThumbs"></div>
+  </div>
+</div>

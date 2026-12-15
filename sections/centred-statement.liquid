@@ -1,0 +1,172 @@
+{%- comment -%}
+  ============================================================================
+  Latheevah · Centred Statement / Page Header (Standalone OS 2.0 Building Block)
+  ----------------------------------------------------------------------------
+  Versatile centred editorial band. Works as:
+    - A page manifesto / philosophy statement (e.g., About "In Good Company")
+    - A clean campaign or Lookbook page header with breadcrumb + anchor links
+    - A Client Care / Press / Sustainability intro header
+  ============================================================================
+{%- endcomment -%}
+
+{%- liquid
+  assign surface = section.settings.surface | default: 'white'
+  assign heading_tag = section.settings.heading_tag | default: 'h2'
+-%}
+
+<section
+  {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %}
+  class="lth-mod lth-about__band lth-about__center lth-surface--{{ surface }} lth-space--{{ section.settings.spacing | default: 'standard' }}"
+>
+  <div class="lth-container">
+    {%- if section.settings.show_breadcrumb -%}
+      <nav class="lth-crumb lth-crumb--center" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url | default: '/' }}">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ section.settings.breadcrumb_label | default: page.title | default: section.settings.heading }}</span>
+      </nav>
+    {%- endif -%}
+
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="t-eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <{{ heading_tag }} class="{% if heading_tag == 'h1' %}lth-plp-head__title t-display{% else %}lth-about__h2{% endif %}">
+        {{ section.settings.heading }}
+      </{{ heading_tag }}>
+    {%- endif -%}
+
+    {%- if section.settings.body != blank -%}
+      <p class="{% if section.settings.use_serif_lede %}lth-plp-head__lede t-serif{% else %}lth-about__body lth-about__body--center{% endif %}">
+        {{ section.settings.body }}
+      </p>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="lth-lb-chapters">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.label != blank -%}
+            <a href="{{ block.settings.url | default: '#' }}" {{ block.shopify_attributes }}>
+              {{ block.settings.label }}
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.cta_label != blank and section.settings.cta_url != blank -%}
+      <a href="{{ section.settings.cta_url }}" class="lth-about__link">{{ section.settings.cta_label }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Latheevah · Centred Statement",
+  "tag": "div",
+  "class": "lth-section-centred-statement",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "select",
+      "id": "surface",
+      "label": "Background Surface",
+      "default": "white",
+      "options": [
+        { "value": "white", "label": "Pure White (#FFFFFF)" },
+        { "value": "linen", "label": "Warm Linen (#FAF8F3)" },
+        { "value": "stone", "label": "Warm Stone (#F5F3EE)" },
+        { "value": "obsidian", "label": "Obsidian (#16161A)" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Vertical Padding",
+      "default": "standard",
+      "options": [
+        { "value": "compact", "label": "Compact" },
+        { "value": "standard", "label": "Standard" },
+        { "value": "editorial", "label": "Editorial (Generous)" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Optional Section Anchor ID"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "Show Breadcrumb (Home / Page)",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_label",
+      "label": "Custom Breadcrumb Label"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Our Standard"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading Style",
+      "default": "h2",
+      "options": [
+        { "value": "h1", "label": "H1 · Page Display Title" },
+        { "value": "h2", "label": "H2 · Editorial Section Heading" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "IN GOOD COMPANY"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body Copy",
+      "default": "We build for the next twenty years, not disposable micro-seasons. Every seam is finished to be worn, altered, and treasured — backed by our own Darley Street workroom."
+    },
+    {
+      "type": "checkbox",
+      "id": "use_serif_lede",
+      "label": "Style body copy as large editorial serif lede",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Link Label"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Link URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "jump_link",
+      "name": "Chapter / Jump Link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "[01] Chapter Title" },
+        { "type": "text", "id": "url", "label": "Anchor or URL", "default": "#lb-ch1" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Latheevah · Centred Statement",
+      "category": "Latheevah Editorial"
+    }
+  ]
+}
+{% endschema %}

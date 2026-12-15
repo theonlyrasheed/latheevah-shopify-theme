@@ -1,0 +1,185 @@
+{%- comment -%}
+  ============================================================================
+  Latheevah · Editorial Moments (Standalone OS 2.0 Building Block)
+  ----------------------------------------------------------------------------
+  Large hero portrait on the left + editorial copy and 2 inset portraits on
+  the right. Ideal for campaign narratives, Ramadan/Eid stories, and lookbooks.
+  ============================================================================
+{%- endcomment -%}
+
+{%- assign surface = section.settings.surface | default: 'white' -%}
+
+<section
+  {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %}
+  class="lth-mod lth-about__band lth-surface--{{ surface }} lth-space--{{ section.settings.spacing | default: 'standard' }}"
+>
+  <div class="lth-container lth-about__moments">
+    <div class="lth-about__moments-main">
+      {%- if section.settings.main_image != blank -%}
+        <img
+          src="{{ section.settings.main_image | image_url: width: 1200 }}"
+          alt="{{ section.settings.main_image.alt | default: section.settings.heading | escape }}"
+          loading="lazy"
+        >
+      {%- elsif section.settings.fallback_main_asset != blank -%}
+        <img
+          src="{{ section.settings.fallback_main_asset | asset_url }}"
+          alt="{{ section.settings.heading | escape }}"
+          loading="lazy"
+        >
+      {%- else -%}
+        <img src="{{ 'lth-prod-abaya-fatimah.webp' | asset_url }}" alt="{{ section.settings.heading | escape }}" loading="lazy">
+      {%- endif -%}
+    </div>
+
+    <div class="lth-about__moments-right">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="t-eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 class="lth-about__h2">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.body != blank -%}
+          <p class="lth-about__body">{{ section.settings.body }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.cta_label != blank and section.settings.cta_url != blank -%}
+          <a href="{{ section.settings.cta_url }}" class="lth-about__link">{{ section.settings.cta_label }}</a>
+        {%- endif -%}
+      </div>
+
+      <div class="lth-about__insets">
+        {%- if section.settings.inset_1 != blank -%}
+          <img src="{{ section.settings.inset_1 | image_url: width: 700 }}" alt="{{ section.settings.inset_1.alt | default: 'Detail 1' | escape }}" loading="lazy">
+        {%- elsif section.settings.fallback_inset_1 != blank -%}
+          <img src="{{ section.settings.fallback_inset_1 | asset_url }}" alt="Latheevah Editorial Detail" loading="lazy">
+        {%- else -%}
+          <img src="{{ 'lth-prod-trouser-crimson.webp' | asset_url }}" alt="Crimson Dusk Tailored Trouser" loading="lazy">
+        {%- endif -%}
+
+        {%- if section.settings.inset_2 != blank -%}
+          <img src="{{ section.settings.inset_2 | image_url: width: 700 }}" alt="{{ section.settings.inset_2.alt | default: 'Detail 2' | escape }}" loading="lazy">
+        {%- elsif section.settings.fallback_inset_2 != blank -%}
+          <img src="{{ section.settings.fallback_inset_2 | asset_url }}" alt="Latheevah Editorial Detail" loading="lazy">
+        {%- else -%}
+          <img src="{{ 'lth-prod-trouser-navy.webp' | asset_url }}" alt="Midnight Slate Trouser" loading="lazy">
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Latheevah · Editorial Moments",
+  "tag": "div",
+  "class": "lth-section-editorial-moments",
+  "settings": [
+    {
+      "type": "select",
+      "id": "surface",
+      "label": "Background Surface",
+      "default": "white",
+      "options": [
+        { "value": "white", "label": "Pure White (#FFFFFF)" },
+        { "value": "linen", "label": "Warm Linen (#FAF8F3)" },
+        { "value": "stone", "label": "Warm Stone (#F5F3EE)" },
+        { "value": "obsidian", "label": "Obsidian (#16161A)" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Vertical Padding",
+      "default": "standard",
+      "options": [
+        { "value": "compact", "label": "Compact" },
+        { "value": "standard", "label": "Standard" },
+        { "value": "editorial", "label": "Editorial (Generous)" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Optional Section Anchor ID"
+    },
+    {
+      "type": "header",
+      "content": "Imagery"
+    },
+    {
+      "type": "image_picker",
+      "id": "main_image",
+      "label": "Main Left Portrait"
+    },
+    {
+      "type": "text",
+      "id": "fallback_main_asset",
+      "label": "Fallback Main Asset Filename"
+    },
+    {
+      "type": "image_picker",
+      "id": "inset_1",
+      "label": "Inset Portrait 1 (Left)"
+    },
+    {
+      "type": "text",
+      "id": "fallback_inset_1",
+      "label": "Fallback Inset 1 Filename"
+    },
+    {
+      "type": "image_picker",
+      "id": "inset_2",
+      "label": "Inset Portrait 2 (Right)"
+    },
+    {
+      "type": "text",
+      "id": "fallback_inset_2",
+      "label": "Fallback Inset 2 Filename"
+    },
+    {
+      "type": "header",
+      "content": "Copy"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Proportion & Presence"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "THE MOMENTS THAT MATTER"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body Copy",
+      "default": "Whether stepping into a morning boardroom, travelling across time zones, or gathering with family at dusk, our silhouettes move with quiet composure — never clinging, never shouting."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Link Label",
+      "default": "View the Lookbook"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Link URL",
+      "default": "/pages/lookbook"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Latheevah · Editorial Moments",
+      "category": "Latheevah Editorial"
+    }
+  ]
+}
+{% endschema %}

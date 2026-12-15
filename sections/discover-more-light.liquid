@@ -1,0 +1,180 @@
+{%- comment -%}
+  ============================================================================
+  Latheevah · Discover More Strip (Standalone OS 2.0 Building Block)
+  ----------------------------------------------------------------------------
+  Balanced 4-column light/warm-stone editorial discovery grid (Image-1
+  proportion). Supports optional top-left badge or centred 2-line campaign
+  overlay with veil, plus crisp triangle-arrow CTAs below each tile.
+  ============================================================================
+{%- endcomment -%}
+
+{%- assign surface = section.settings.surface | default: 'stone' -%}
+
+<section
+  {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %}
+  class="lth-mod lth-about__band lth-about__discover-band lth-surface--{{ surface }} lth-space--{{ section.settings.spacing | default: 'standard' }}"
+>
+  <div class="lth-about__discover-inner">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="lth-about__discover-title t-display">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    <div class="lth-about__discover-grid lth-about__discover-grid--tight">
+      {%- for block in section.blocks -%}
+        <a href="{{ block.settings.url | default: '#' }}" class="lth-about__dcard" {{ block.shopify_attributes }}>
+          <div class="lth-about__dcard-img">
+            {%- if block.settings.image != blank -%}
+              <img
+                src="{{ block.settings.image | image_url: width: 800 }}"
+                alt="{{ block.settings.image.alt | default: block.settings.cta_label | escape }}"
+                loading="lazy"
+              >
+            {%- elsif block.settings.fallback_asset != blank -%}
+              <img
+                src="{{ block.settings.fallback_asset | asset_url }}"
+                alt="{{ block.settings.cta_label | escape }}"
+                loading="lazy"
+              >
+            {%- else -%}
+              <img src="{{ 'lth-atelier-workroom.webp' | asset_url }}" alt="{{ block.settings.cta_label | escape }}" loading="lazy">
+            {%- endif -%}
+
+            {%- if block.settings.overlay_style == 'top_left' and block.settings.overlay_primary != blank -%}
+              <span class="lth-about__dcard-tl">{{ block.settings.overlay_primary }}</span>
+            {%- elsif block.settings.overlay_style == 'centre_badge' and block.settings.overlay_primary != blank -%}
+              <div class="lth-about__dcard-veil"></div>
+              <div class="lth-about__dcard-mid">
+                {%- if block.settings.overlay_eyebrow != blank -%}<span>{{ block.settings.overlay_eyebrow }}</span>{%- endif -%}
+                <strong>{{ block.settings.overlay_primary }}</strong>
+              </div>
+            {%- endif -%}
+          </div>
+
+          {%- if block.settings.cta_label != blank -%}
+            <span class="lth-about__dcard-cta">
+              {{ block.settings.cta_label }}
+              <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg>
+            </span>
+          {%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Latheevah · Discover Strip",
+  "tag": "div",
+  "class": "lth-section-discover-light",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "select",
+      "id": "surface",
+      "label": "Background Surface",
+      "default": "stone",
+      "options": [
+        { "value": "white", "label": "Pure White (#FFFFFF)" },
+        { "value": "linen", "label": "Warm Linen (#FAF8F3)" },
+        { "value": "stone", "label": "Warm Stone (#F5F3EE)" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Vertical Padding",
+      "default": "standard",
+      "options": [
+        { "value": "compact", "label": "Compact" },
+        { "value": "standard", "label": "Standard" },
+        { "value": "editorial", "label": "Editorial (Generous)" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Optional Section Anchor ID"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Discover More"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Discovery Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Card Image" },
+        { "type": "text", "id": "fallback_asset", "label": "Fallback Theme Asset Filename" },
+        {
+          "type": "select",
+          "id": "overlay_style",
+          "label": "Image Overlay Text",
+          "default": "none",
+          "options": [
+            { "value": "none", "label": "None (Clean Photo)" },
+            { "value": "top_left", "label": "Top-Left Editorial Label" },
+            { "value": "centre_badge", "label": "Centred Two-Line Campaign Badge" }
+          ]
+        },
+        { "type": "text", "id": "overlay_eyebrow", "label": "Centre Badge Top Line (Optional)", "info": "Used with Centred Two-Line Campaign Badge (e.g. TWO FOR)." },
+        { "type": "text", "id": "overlay_primary", "label": "Overlay Main Label", "info": "e.g. ATELIER, CONTACT US, or £80 DUO" },
+        { "type": "text", "id": "cta_label", "label": "Bottom Link Label", "default": "Explore" },
+        { "type": "url", "id": "url", "label": "Destination Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Latheevah · Discover Strip",
+      "category": "Latheevah Editorial",
+      "blocks": [
+        {
+          "type": "tile",
+          "settings": {
+            "fallback_asset": "lth-atelier-workroom.webp",
+            "overlay_style": "top_left",
+            "overlay_primary": "ATELIER",
+            "cta_label": "Book Atelier",
+            "url": "/pages/atelier"
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "fallback_asset": "lth-interior-salon.jpg",
+            "overlay_style": "top_left",
+            "overlay_primary": "CONTACT US",
+            "cta_label": "Get In Touch",
+            "url": "/pages/contact"
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "fallback_asset": "lth-prod-trouser-crimson.webp",
+            "overlay_style": "centre_badge",
+            "overlay_eyebrow": "TWO FOR",
+            "overlay_primary": "£80 DUO",
+            "cta_label": "Shop Offer",
+            "url": "/collections/smart-casuals"
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "fallback_asset": "lth-prod-abaya-manaal.webp",
+            "overlay_style": "none",
+            "cta_label": "Sign Up To Our Newsletter",
+            "url": "#newsletterForm"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

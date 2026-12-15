@@ -1,6 +1,191 @@
 {
   "sections": {
-    "main": { "type": "main-about", "settings": {} }
+    "about_hero": {
+      "type": "editorial-split",
+      "settings": {
+        "layout_style": "full_bleed",
+        "media_position": "left",
+        "surface": "white",
+        "spacing": "none",
+        "fallback_asset": "lth-editorial-confidence.webp",
+        "eyebrow": "Welcome to Latheevah",
+        "heading_tag": "h1",
+        "heading": "REFINED. MODEST. ENDURING.",
+        "body_1": "Founded in Bradford in 2025, Latheevah was created for the woman whose standard of dress never compromises between modesty, structure, and modern authority.",
+        "body_2": "From matte Korean Nida abayas and beechwood modal hijabs to architectural Ponte Roma tailoring, every piece is cut in West Yorkshire for opacity, ease, and multi-year longevity."
+      }
+    },
+    "material_triptych": {
+      "type": "editorial-triptych",
+      "blocks": {
+        "frame_1": {
+          "type": "frame",
+          "settings": {
+            "fallback_asset": "lth-prod-abaya-manaal.webp",
+            "caption": "Matte Korean Nida Crepe"
+          }
+        },
+        "frame_2": {
+          "type": "frame",
+          "settings": {
+            "fallback_asset": "lth-prod-hijab-zaytoon.webp",
+            "caption": "Beechwood Modal Hijab"
+          }
+        },
+        "frame_3": {
+          "type": "frame",
+          "settings": {
+            "fallback_asset": "lth-prod-blazer-ponte.webp",
+            "caption": "Ponte Roma Tailoring"
+          }
+        }
+      },
+      "block_order": ["frame_1", "frame_2", "frame_3"],
+      "settings": {
+        "surface": "stone",
+        "spacing": "standard",
+        "eyebrow": "Material Discipline",
+        "heading": "MODERN MODESTY EVERY DAY",
+        "body": "Every bolt in our textile library — Korean Nida crepe, Lenzing beechwood modal, structured cotton twill, and compact Ponte Roma — is daylight-tested for opacity, cool hand-feel, and natural crease recovery.",
+        "cta_label": "Explore the Collection",
+        "cta_url": "/collections/all"
+      }
+    },
+    "moments_band": {
+      "type": "editorial-moments",
+      "settings": {
+        "surface": "white",
+        "spacing": "standard",
+        "fallback_main_asset": "lth-prod-abaya-fatimah.webp",
+        "fallback_inset_1": "lth-prod-trouser-crimson.webp",
+        "fallback_inset_2": "lth-prod-trouser-navy.webp",
+        "eyebrow": "Proportion & Presence",
+        "heading": "THE MOMENTS THAT MATTER",
+        "body": "Whether stepping into a morning boardroom, travelling across time zones, or gathering with family at dusk, our silhouettes move with quiet composure — never clinging, never shouting.",
+        "cta_label": "View the Lookbook",
+        "cta_url": "/pages/lookbook"
+      }
+    },
+    "house_film": {
+      "type": "youtube-film-band",
+      "settings": {
+        "surface": "stone",
+        "spacing": "standard",
+        "aspect_ratio": "16_9",
+        "video_title": "Latheevah | Refined Modesty — The House Film"
+      }
+    },
+    "quiet_confidence": {
+      "type": "centred-statement",
+      "settings": {
+        "surface": "white",
+        "spacing": "standard",
+        "eyebrow": "Our Standard",
+        "heading_tag": "h2",
+        "heading": "IN GOOD COMPANY",
+        "body": "We build for the next twenty years, not disposable micro-seasons. Every seam is finished to be worn, altered, and treasured — backed by our own Darley Street workroom.",
+        "cta_label": "Read The Edit Magazine",
+        "cta_url": "/blogs/the-edit"
+      }
+    },
+    "workroom_mosaic": {
+      "type": "editorial-mosaic-split",
+      "blocks": {
+        "photo_1": { "type": "photo", "settings": { "fallback_asset": "lth-atelier-workroom.webp", "alt_text": "Bradford Atelier Workroom" } },
+        "photo_2": { "type": "photo", "settings": { "fallback_asset": "lth-interior-salon.jpg", "alt_text": "Darley Street Salon" } },
+        "photo_3": { "type": "photo", "settings": { "fallback_asset": "lth-prod-pins-cloud.webp", "alt_text": "Magnetic Hijab Hardware" } },
+        "photo_4": { "type": "photo", "settings": { "fallback_asset": "lth-prod-trouser-palazzo.webp", "alt_text": "Tailored Palazzo" } },
+        "photo_5": { "type": "photo", "settings": { "fallback_asset": "lth-atelier-wide.webp", "alt_text": "Cutting Table" } },
+        "photo_6": { "type": "photo", "settings": { "fallback_asset": "lth-hero-campaign.webp", "alt_text": "Latheevah Campaign" } }
+      },
+      "block_order": ["photo_1", "photo_2", "photo_3", "photo_4", "photo_5", "photo_6"],
+      "settings": {
+        "media_position": "left",
+        "surface": "stone",
+        "eyebrow": "54 Darley Street · Bradford",
+        "heading": "CRAFTED IN OUR WORKROOM",
+        "body": "Our in-house Bradford Atelier is open to every client — whether adjusting the length of a new Latheevah abaya or tailoring a cherished piece from your existing wardrobe in 5–7 working days.",
+        "cta_label": "Explore Bradford Atelier",
+        "cta_url": "/pages/atelier"
+      }
+    },
+    "our_founder": {
+      "type": "editorial-split",
+      "settings": {
+        "layout_style": "full_bleed",
+        "media_position": "right",
+        "surface": "white",
+        "spacing": "none",
+        "fallback_asset": "lth-interior-salon.jpg",
+        "eyebrow": "",
+        "heading_tag": "h2",
+        "heading": "OUR FOUNDER",
+        "body_1": "Latheevah began in West Yorkshire with a clear conviction: women who dress modestly should never have to choose between coverage, sharp tailoring, and lasting cloth.",
+        "body_2": "By pairing a ready-to-wear house with an operational Bradford alterations workroom, every garment is conceived from the inside out — tested for daylight opacity, movement, and five-year wear.",
+        "quote": "“We’re dressing women for every room they step into — with calm authority and zero compromise.”",
+        "signature": "– Founder & Creative Director, Latheevah"
+      }
+    },
+    "discover_strip": {
+      "type": "discover-more-light",
+      "blocks": {
+        "tile_1": {
+          "type": "tile",
+          "settings": {
+            "fallback_asset": "lth-atelier-workroom.webp",
+            "overlay_style": "top_left",
+            "overlay_primary": "ATELIER",
+            "cta_label": "Book Atelier",
+            "url": "/pages/atelier"
+          }
+        },
+        "tile_2": {
+          "type": "tile",
+          "settings": {
+            "fallback_asset": "lth-interior-salon.jpg",
+            "overlay_style": "top_left",
+            "overlay_primary": "CONTACT US",
+            "cta_label": "Get In Touch",
+            "url": "/pages/contact"
+          }
+        },
+        "tile_3": {
+          "type": "tile",
+          "settings": {
+            "fallback_asset": "lth-prod-trouser-crimson.webp",
+            "overlay_style": "centre_badge",
+            "overlay_eyebrow": "TWO FOR",
+            "overlay_primary": "£80 DUO",
+            "cta_label": "Shop Offer",
+            "url": "/collections/smart-casuals"
+          }
+        },
+        "tile_4": {
+          "type": "tile",
+          "settings": {
+            "fallback_asset": "lth-prod-abaya-manaal.webp",
+            "overlay_style": "none",
+            "cta_label": "Sign Up To Our Newsletter",
+            "url": "#newsletterForm"
+          }
+        }
+      },
+      "block_order": ["tile_1", "tile_2", "tile_3", "tile_4"],
+      "settings": {
+        "surface": "stone",
+        "spacing": "standard",
+        "heading": "Discover More"
+      }
+    }
   },
-  "order": ["main"]
+  "order": [
+    "about_hero",
+    "material_triptych",
+    "moments_band",
+    "house_film",
+    "quiet_confidence",
+    "workroom_mosaic",
+    "our_founder",
+    "discover_strip"
+  ]
 }

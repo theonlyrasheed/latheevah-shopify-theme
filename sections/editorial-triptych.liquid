@@ -1,0 +1,166 @@
+{%- comment -%}
+  ============================================================================
+  Latheevah · Editorial Triptych (Standalone OS 2.0 Building Block)
+  ----------------------------------------------------------------------------
+  Asymmetric editorial copy on the left + 3-frame vertical portrait triptych
+  on the right. Ideal for textile studies, craft stories, and seasonal edits.
+  ============================================================================
+{%- endcomment -%}
+
+{%- assign surface = section.settings.surface | default: 'stone' -%}
+
+<section
+  {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %}
+  class="lth-mod lth-about__band lth-surface--{{ surface }} lth-space--{{ section.settings.spacing | default: 'standard' }}"
+>
+  <div class="lth-container lth-about__asym">
+    <div class="lth-about__copy">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="t-eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="lth-about__h2">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.body != blank -%}
+        <p class="lth-about__body">{{ section.settings.body }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.cta_label != blank and section.settings.cta_url != blank -%}
+        <a href="{{ section.settings.cta_url }}" class="lth-about__link">{{ section.settings.cta_label }}</a>
+      {%- endif -%}
+    </div>
+
+    <div class="lth-about__triptych">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          <div {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              <img
+                src="{{ block.settings.image | image_url: width: 900 }}"
+                alt="{{ block.settings.image.alt | default: block.settings.caption | escape }}"
+                loading="lazy"
+              >
+            {%- elsif block.settings.fallback_asset != blank -%}
+              <img
+                src="{{ block.settings.fallback_asset | asset_url }}"
+                alt="{{ block.settings.caption | default: 'Latheevah Editorial' | escape }}"
+                loading="lazy"
+              >
+            {%- else -%}
+              <img src="{{ 'lth-prod-abaya-manaal.webp' | asset_url }}" alt="Latheevah Editorial" loading="lazy">
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        <img src="{{ 'lth-prod-abaya-manaal.webp' | asset_url }}" alt="Matte Korean Nida Crepe" loading="lazy">
+        <img src="{{ 'lth-prod-hijab-zaytoon.webp' | asset_url }}" alt="Beechwood Modal Hijab" loading="lazy">
+        <img src="{{ 'lth-prod-blazer-ponte.webp' | asset_url }}" alt="Ponte Roma Tailoring" loading="lazy">
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Latheevah · Editorial Triptych",
+  "tag": "div",
+  "class": "lth-section-editorial-triptych",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "select",
+      "id": "surface",
+      "label": "Background Surface",
+      "default": "stone",
+      "options": [
+        { "value": "white", "label": "Pure White (#FFFFFF)" },
+        { "value": "linen", "label": "Warm Linen (#FAF8F3)" },
+        { "value": "stone", "label": "Warm Stone (#F5F3EE)" },
+        { "value": "obsidian", "label": "Obsidian (#16161A)" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Vertical Padding",
+      "default": "standard",
+      "options": [
+        { "value": "compact", "label": "Compact" },
+        { "value": "standard", "label": "Standard" },
+        { "value": "editorial", "label": "Editorial (Generous)" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Optional Section Anchor ID"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Material Discipline"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "MODERN MODESTY EVERY DAY"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body Copy",
+      "default": "Every bolt in our textile library — Korean Nida crepe, Lenzing beechwood modal, structured cotton twill, and compact Ponte Roma — is daylight-tested for opacity, cool hand-feel, and natural crease recovery."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Link Label",
+      "default": "Explore the Collection"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Link URL",
+      "default": "/collections/all"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "frame",
+      "name": "Portrait Frame",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Portrait Image"
+        },
+        {
+          "type": "text",
+          "id": "fallback_asset",
+          "label": "Fallback Theme Asset Filename"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Alt Text / Caption"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Latheevah · Editorial Triptych",
+      "category": "Latheevah Editorial",
+      "blocks": [
+        { "type": "frame", "settings": { "fallback_asset": "lth-prod-abaya-manaal.webp", "caption": "Matte Korean Nida Crepe" } },
+        { "type": "frame", "settings": { "fallback_asset": "lth-prod-hijab-zaytoon.webp", "caption": "Beechwood Modal Hijab" } },
+        { "type": "frame", "settings": { "fallback_asset": "lth-prod-blazer-ponte.webp", "caption": "Ponte Roma Tailoring" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

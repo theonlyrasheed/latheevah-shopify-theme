@@ -1,6 +1,96 @@
 {
   "sections": {
-    "main": { "type": "main-lookbook", "settings": {} }
+    "lookbook_header": {
+      "type": "centred-statement",
+      "blocks": {
+        "ch1": { "type": "jump_link", "settings": { "label": "[01] Architectural Nida", "url": "#lb-ch1" } },
+        "ch2": { "type": "jump_link", "settings": { "label": "[02] Smart Casuals Duo", "url": "#lb-ch2" } },
+        "ch3": { "type": "jump_link", "settings": { "label": "[03] Behind the Atelier", "url": "#lb-ch3" } }
+      },
+      "block_order": ["ch1", "ch2", "ch3"],
+      "settings": {
+        "surface": "white",
+        "spacing": "compact",
+        "show_breadcrumb": true,
+        "breadcrumb_label": "The Lookbook",
+        "eyebrow": "",
+        "heading_tag": "h1",
+        "heading": "The Lookbook",
+        "body": ""
+      }
+    },
+    "chapter_1": {
+      "type": "editorial-split",
+      "settings": {
+        "layout_style": "contained",
+        "media_position": "left",
+        "surface": "white",
+        "spacing": "standard",
+        "anchor_id": "lb-ch1",
+        "fallback_asset": "lth-prod-abaya-manaal.webp",
+        "eyebrow": "[01] Autumn / Winter",
+        "heading_tag": "h2",
+        "heading": "ARCHITECTURAL NIDA",
+        "body_1": "Cut from high-density Korean matte Nida crepe that glides in motion without static or cling. Designed to anchor your wardrobe from morning departures to evening gatherings.",
+        "cta_label": "Shop Abayas",
+        "cta_url": "/collections/abayas"
+      }
+    },
+    "chapter_2": {
+      "type": "editorial-split",
+      "settings": {
+        "layout_style": "contained",
+        "media_position": "right",
+        "surface": "stone",
+        "spacing": "standard",
+        "anchor_id": "lb-ch2",
+        "fallback_asset": "lth-prod-trouser-crimson.webp",
+        "eyebrow": "[02] Everyday Separates",
+        "heading_tag": "h2",
+        "heading": "THE ART OF LAYERING",
+        "body_1": "Structured cotton-twill wide-leg trousers and compact Ponte Roma longline blazers engineered to pair effortlessly — any two Smart Casuals for £80 automatically in your bag.",
+        "cta_label": "Shop Smart Casuals Duo",
+        "cta_url": "/collections/smart-casuals"
+      }
+    },
+    "chapter_3": {
+      "type": "editorial-split",
+      "settings": {
+        "layout_style": "contained",
+        "media_position": "left",
+        "surface": "white",
+        "spacing": "standard",
+        "anchor_id": "lb-ch3",
+        "fallback_asset": "lth-atelier-workroom.webp",
+        "eyebrow": "[03] 54 Darley Street",
+        "heading_tag": "h2",
+        "heading": "BEHIND THE ATELIER",
+        "body_1": "Every hem, cuff, and shoulder line can be refined in-house by our Bradford seamstresses. Quoted openly before we begin, pressed and returned in 5–7 working days.",
+        "cta_label": "Explore Bradford Atelier",
+        "cta_url": "/pages/atelier"
+      }
+    },
+    "discover_strip": {
+      "type": "discover-more-light",
+      "blocks": {
+        "tile_1": { "type": "tile", "settings": { "fallback_asset": "lth-atelier-workroom.webp", "overlay_style": "top_left", "overlay_primary": "ATELIER", "cta_label": "Book Atelier", "url": "/pages/atelier" } },
+        "tile_2": { "type": "tile", "settings": { "fallback_asset": "lth-interior-salon.jpg", "overlay_style": "top_left", "overlay_primary": "CONTACT US", "cta_label": "Get In Touch", "url": "/pages/contact" } },
+        "tile_3": { "type": "tile", "settings": { "fallback_asset": "lth-prod-trouser-crimson.webp", "overlay_style": "centre_badge", "overlay_eyebrow": "TWO FOR", "overlay_primary": "£80 DUO", "cta_label": "Shop Offer", "url": "/collections/smart-casuals" } },
+        "tile_4": { "type": "tile", "settings": { "fallback_asset": "lth-prod-abaya-manaal.webp", "overlay_style": "none", "cta_label": "Read The Edit", "url": "/blogs/the-edit" } }
+      },
+      "block_order": ["tile_1", "tile_2", "tile_3", "tile_4"],
+      "settings": {
+        "surface": "stone",
+        "spacing": "standard",
+        "heading": "Discover More"
+      }
+    }
   },
-  "order": ["main"]
+  "order": [
+    "lookbook_header",
+    "chapter_1",
+    "chapter_2",
+    "chapter_3",
+    "discover_strip"
+  ]
 }

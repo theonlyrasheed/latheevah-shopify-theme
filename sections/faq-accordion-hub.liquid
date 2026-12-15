@@ -1,0 +1,247 @@
+{%- comment -%}
+  ============================================================================
+  Latheevah · FAQ & Client Care Hub (Standalone OS 2.0 Building Block)
+  ----------------------------------------------------------------------------
+  Two-column sticky quick-navigation sidebar + editable content blocks:
+    - Delivery / Tariff Table (up to 6 rows)
+    - FAQ Accordion Group (up to 4 Q&A pairs per group, add as many groups as needed)
+    - Policy / Sizing Editorial Block with optional CTA link
+  Powers Client Care, Atelier Policies, Sizing Guides, and International Shipping.
+  ============================================================================
+{%- endcomment -%}
+
+{%- assign surface = section.settings.surface | default: 'white' -%}
+
+<section class="lth-mod lth-care lth-surface--{{ surface }}">
+  <div class="lth-container lth-care__wrap">
+    <div class="lth-care__grid">
+      <aside class="lth-care__nav">
+        {%- if section.settings.nav_eyebrow != blank -%}
+          <p class="t-eyebrow">{{ section.settings.nav_eyebrow }}</p>
+        {%- endif -%}
+
+        <ul>
+          {%- for block in section.blocks -%}
+            {%- if block.settings.nav_label != blank or block.settings.heading != blank -%}
+              <li>
+                <a href="#care-{{ block.id }}">
+                  {{ block.settings.nav_label | default: block.settings.heading }}
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+
+        {%- if section.settings.show_studio_desk -%}
+          <div class="lth-care__desk">
+            <p class="t-eyebrow">{{ section.settings.desk_eyebrow | default: 'Direct Studio Desk' }}</p>
+            {%- if section.settings.desk_address != blank -%}
+              <p>{{ section.settings.desk_address | newline_to_br }}</p>
+            {%- endif -%}
+            <p>
+              {%- if section.settings.desk_email != blank -%}
+                <a href="mailto:{{ section.settings.desk_email }}">{{ section.settings.desk_email }}</a><br>
+              {%- endif -%}
+              {{ section.settings.desk_phone }}
+            </p>
+            {%- if section.settings.desk_hours != blank -%}
+              <p class="lth-care__hours">{{ section.settings.desk_hours }}</p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </aside>
+
+      <div class="lth-care__content">
+        {%- for block in section.blocks -%}
+          <div class="lth-care__block" id="care-{{ block.id }}" {{ block.shopify_attributes }}>
+            {%- if block.settings.heading != blank -%}
+              <h2 class="lth-about__h2">{{ block.settings.heading }}</h2>
+            {%- endif -%}
+
+            {%- case block.type -%}
+              {%- when 'delivery_table' -%}
+                <table class="lth-size-table">
+                  <thead>
+                    <tr>
+                      <th>{{ block.settings.col_1 | default: 'Destination' }}</th>
+                      <th>{{ block.settings.col_2 | default: 'Service' }}</th>
+                      <th>{{ block.settings.col_3 | default: 'Timeframe' }}</th>
+                      <th>{{ block.settings.col_4 | default: 'Cost' }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {%- for i in (1..6) -%}
+                      {%- assign row_key = 'row_' | append: i -%}
+                      {%- assign row_val = block.settings[row_key] -%}
+                      {%- if row_val != blank -%}
+                        {%- assign cells = row_val | split: '|' -%}
+                        <tr>
+                          <td>{{ cells[0] | strip }}</td>
+                          <td>{{ cells[1] | strip }}</td>
+                          <td>{{ cells[2] | strip }}</td>
+                          <td>{{ cells[3] | strip }}</td>
+                        </tr>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </tbody>
+                </table>
+
+              {%- when 'faq_group' -%}
+                <div class="lth-accordion">
+                  {%- for i in (1..4) -%}
+                    {%- assign q_key = 'q_' | append: i -%}
+                    {%- assign a_key = 'a_' | append: i -%}
+                    {%- if block.settings[q_key] != blank -%}
+                      <details{% if i == 1 and block.settings.open_first %} open{% endif %}>
+                        <summary>
+                          <span>{{ block.settings[q_key] }}</span>
+                          <svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg>
+                        </summary>
+                        <div class="lth-accordion__body">
+                          <p>{{ block.settings[a_key] }}</p>
+                        </div>
+                      </details>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+
+              {%- when 'policy_note' -%}
+                {%- if block.settings.body != blank -%}
+                  <p class="lth-about__body">{{ block.settings.body }}</p>
+                {%- endif -%}
+                {%- if block.settings.cta_label != blank and block.settings.cta_url != blank -%}
+                  <a href="{{ block.settings.cta_url }}" class="lth-about__link">{{ block.settings.cta_label }}</a>
+                {%- endif -%}
+            {%- endcase -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Latheevah · FAQ & Care Hub",
+  "tag": "div",
+  "class": "lth-section-faq-hub",
+  "settings": [
+    {
+      "type": "select",
+      "id": "surface",
+      "label": "Background Surface",
+      "default": "white",
+      "options": [
+        { "value": "white", "label": "Pure White (#FFFFFF)" },
+        { "value": "linen", "label": "Warm Linen (#FAF8F3)" },
+        { "value": "stone", "label": "Warm Stone (#F5F3EE)" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "nav_eyebrow",
+      "label": "Sidebar Heading",
+      "default": "Quick Sections"
+    },
+    {
+      "type": "header",
+      "content": "Direct Studio Desk Card"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_studio_desk",
+      "label": "Show Studio Contact Card",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "desk_eyebrow",
+      "label": "Desk Heading",
+      "default": "Direct Studio Desk"
+    },
+    {
+      "type": "textarea",
+      "id": "desk_address",
+      "label": "Studio Address",
+      "default": "54 Darley Street, Suite E\nBradford, BD1 3HN"
+    },
+    {
+      "type": "text",
+      "id": "desk_email",
+      "label": "Email Address",
+      "default": "hello@latheevah.com"
+    },
+    {
+      "type": "text",
+      "id": "desk_phone",
+      "label": "Telephone",
+      "default": "0333 220 2440"
+    },
+    {
+      "type": "text",
+      "id": "desk_hours",
+      "label": "Opening Hours",
+      "default": "Mon – Fri · 09:00 – 17:00 GMT"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "delivery_table",
+      "name": "4-Column Table",
+      "settings": [
+        { "type": "text", "id": "nav_label", "label": "Sidebar Link Label", "default": "UK & International Delivery" },
+        { "type": "text", "id": "heading", "label": "Block Heading", "default": "DELIVERY TIMES & COSTS" },
+        { "type": "text", "id": "col_1", "label": "Column 1 Header", "default": "Destination" },
+        { "type": "text", "id": "col_2", "label": "Column 2 Header", "default": "Service" },
+        { "type": "text", "id": "col_3", "label": "Column 3 Header", "default": "Timeframe" },
+        { "type": "text", "id": "col_4", "label": "Column 4 Header", "default": "Cost" },
+        { "type": "text", "id": "row_1", "label": "Row 1 (separate columns with |)", "default": "United Kingdom (£50+) | Tracked Royal Mail 48 | 2 – 4 working days | Complimentary" },
+        { "type": "text", "id": "row_2", "label": "Row 2 (separate columns with |)", "default": "United Kingdom (Under £50) | Tracked Royal Mail 48 | 2 – 4 working days | £3.95" },
+        { "type": "text", "id": "row_3", "label": "Row 3 (separate columns with |)", "default": "United Kingdom Express | Tracked Royal Mail 24 | 1 – 2 working days | £6.95" },
+        { "type": "text", "id": "row_4", "label": "Row 4 (separate columns with |)", "default": "Europe & International | Tracked Courier (DDP) | 4 – 7 working days | Calculated at checkout" },
+        { "type": "text", "id": "row_5", "label": "Row 5 (optional)" },
+        { "type": "text", "id": "row_6", "label": "Row 6 (optional)" }
+      ]
+    },
+    {
+      "type": "faq_group",
+      "name": "FAQ Accordion Group",
+      "settings": [
+        { "type": "text", "id": "nav_label", "label": "Sidebar Link Label", "default": "30-Day Returns & Refunds" },
+        { "type": "text", "id": "heading", "label": "Block Heading", "default": "RETURNS & REFUNDS" },
+        { "type": "checkbox", "id": "open_first", "label": "Expand first question by default", "default": true },
+        { "type": "text", "id": "q_1", "label": "Question 1", "default": "How long do I have to return a piece?" },
+        { "type": "textarea", "id": "a_1", "label": "Answer 1", "default": "Unworn pieces in original packaging with tags attached may be returned within 30 days of delivery for a full refund. Custom-altered Atelier commissions are non-returnable once tailored to your specification." },
+        { "type": "text", "id": "q_2", "label": "Question 2", "default": "How do I start a return?" },
+        { "type": "textarea", "id": "a_2", "label": "Answer 2", "default": "Email hello@latheevah.com with your order number and we will issue your tracked Royal Mail return label within one working day." },
+        { "type": "text", "id": "q_3", "label": "Question 3 (optional)" },
+        { "type": "textarea", "id": "a_3", "label": "Answer 3 (optional)" },
+        { "type": "text", "id": "q_4", "label": "Question 4 (optional)" },
+        { "type": "textarea", "id": "a_4", "label": "Answer 4 (optional)" }
+      ]
+    },
+    {
+      "type": "policy_note",
+      "name": "Editorial Policy Block",
+      "settings": [
+        { "type": "text", "id": "nav_label", "label": "Sidebar Link Label", "default": "UK Sizing & Abaya Lengths" },
+        { "type": "text", "id": "heading", "label": "Block Heading", "default": "UK SIZING & ABAYA LENGTHS" },
+        { "type": "textarea", "id": "body", "label": "Body Copy", "default": "Our ready-to-wear runs true to UK sizing from XS (UK 6–8) to XL (UK 18–20). Signature abayas are offered in standard lengths 52\", 54\", 56\", 58\", and 60\", and can be custom-hemmed to the exact inch at our Bradford Atelier." },
+        { "type": "text", "id": "cta_label", "label": "Optional Link Label" },
+        { "type": "url", "id": "cta_url", "label": "Optional Link URL" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Latheevah · FAQ & Care Hub",
+      "category": "Latheevah Editorial",
+      "blocks": [
+        { "type": "delivery_table" },
+        { "type": "faq_group" },
+        { "type": "policy_note" }
+      ]
+    }
+  ]
+}
+{% endschema %}

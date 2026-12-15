@@ -1,0 +1,67 @@
+{
+  "sections": {
+    "campaign_hero": {
+      "type": "hero-engraved",
+      "settings": {
+        "eyebrow": "Seasonal Edit · Bradford House",
+        "heading": "THE CAMPAIGN EDIT",
+        "cta_label": "Shop the Edit",
+        "cta_url": "/collections/all"
+      }
+    },
+    "campaign_intro": {
+      "type": "centred-statement",
+      "settings": {
+        "surface": "white",
+        "spacing": "standard",
+        "eyebrow": "Editorial Note",
+        "heading_tag": "h2",
+        "heading": "QUIET PRESENCE FOR EVERY OCCASION",
+        "body": "Duplicate this template in Shopify Admin to launch Ramadan, Eid, Press, or Private Capsule pages in minutes — add, reorder, or hide any Latheevah section with zero code."
+      }
+    },
+    "campaign_film": {
+      "type": "youtube-film-band",
+      "settings": {
+        "surface": "stone",
+        "spacing": "standard",
+        "aspect_ratio": "16_9",
+        "video_title": "Latheevah · Seasonal Campaign Film"
+      }
+    },
+    "campaign_story": {
+      "type": "editorial-moments",
+      "settings": {
+        "surface": "white",
+        "spacing": "standard",
+        "eyebrow": "Key Silhouettes",
+        "heading": "DESIGNED TO MOVE WITH YOU",
+        "body": "Pair daylight-opaque Korean Nida abayas with beechwood modal hijabs and tailored Ponte Roma outerwear.",
+        "cta_label": "Explore Collection",
+        "cta_url": "/collections/all"
+      }
+    },
+    "discover_strip": {
+      "type": "discover-more-light",
+      "blocks": {
+        "tile_1": { "type": "tile", "settings": { "fallback_asset": "lth-atelier-workroom.webp", "overlay_style": "top_left", "overlay_primary": "ATELIER", "cta_label": "Book Atelier", "url": "/pages/atelier" } },
+        "tile_2": { "type": "tile", "settings": { "fallback_asset": "lth-interior-salon.jpg", "overlay_style": "top_left", "overlay_primary": "CONTACT US", "cta_label": "Get In Touch", "url": "/pages/contact" } },
+        "tile_3": { "type": "tile", "settings": { "fallback_asset": "lth-prod-trouser-crimson.webp", "overlay_style": "centre_badge", "overlay_eyebrow": "TWO FOR", "overlay_primary": "£80 DUO", "cta_label": "Shop Offer", "url": "/collections/smart-casuals" } },
+        "tile_4": { "type": "tile", "settings": { "fallback_asset": "lth-prod-abaya-manaal.webp", "overlay_style": "none", "cta_label": "Read The Edit", "url": "/blogs/the-edit" } }
+      },
+      "block_order": ["tile_1", "tile_2", "tile_3", "tile_4"],
+      "settings": {
+        "surface": "stone",
+        "spacing": "standard",
+        "heading": "Discover More"
+      }
+    }
+  },
+  "order": [
+    "campaign_hero",
+    "campaign_intro",
+    "campaign_film",
+    "campaign_story",
+    "discover_strip"
+  ]
+}

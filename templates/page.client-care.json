@@ -1,6 +1,99 @@
 {
   "sections": {
-    "main": { "type": "main-client-care", "settings": {} }
+    "care_header": {
+      "type": "centred-statement",
+      "settings": {
+        "surface": "white",
+        "spacing": "compact",
+        "show_breadcrumb": true,
+        "breadcrumb_label": "Client Care & Ordering",
+        "eyebrow": "",
+        "heading_tag": "h1",
+        "heading": "Ordering with Latheevah",
+        "body": "Everything you need to know about UK & international delivery, 30-day returns, UK sizing, and Bradford Atelier alterations — in one calm place.",
+        "use_serif_lede": true
+      }
+    },
+    "care_hub": {
+      "type": "faq-accordion-hub",
+      "blocks": {
+        "delivery": {
+          "type": "delivery_table",
+          "settings": {
+            "nav_label": "UK & International Delivery",
+            "heading": "DELIVERY TIMES & COSTS",
+            "col_1": "Destination",
+            "col_2": "Service",
+            "col_3": "Timeframe",
+            "col_4": "Cost",
+            "row_1": "United Kingdom (£50+) | Tracked Royal Mail 48 | 2 – 4 working days | Complimentary",
+            "row_2": "United Kingdom (Under £50) | Tracked Royal Mail 48 | 2 – 4 working days | £3.95",
+            "row_3": "United Kingdom Express | Tracked Royal Mail 24 | 1 – 2 working days | £6.95",
+            "row_4": "Europe & International | Tracked Courier (DDP) | 4 – 7 working days | Calculated at checkout"
+          }
+        },
+        "returns": {
+          "type": "faq_group",
+          "settings": {
+            "nav_label": "30-Day Returns & Refunds",
+            "heading": "RETURNS & REFUNDS",
+            "open_first": true,
+            "q_1": "How long do I have to return a piece?",
+            "a_1": "Unworn pieces in original packaging with tags attached may be returned within 30 days of delivery for a full refund. Custom-altered Atelier commissions are non-returnable once tailored to your specification.",
+            "q_2": "How do I start a return?",
+            "a_2": "Email hello@latheevah.com with your order number and we will issue your tracked Royal Mail return label within one working day."
+          }
+        },
+        "sizing": {
+          "type": "policy_note",
+          "settings": {
+            "nav_label": "UK Sizing & Abaya Lengths",
+            "heading": "UK SIZING & ABAYA LENGTHS",
+            "body": "Our ready-to-wear runs true to UK sizing from XS (UK 6–8) to XL (UK 18–20). Signature abayas are offered in standard lengths 52\", 54\", 56\", 58\", and 60\", and can be custom-hemmed to the exact inch at our Bradford Atelier."
+          }
+        },
+        "atelier": {
+          "type": "policy_note",
+          "settings": {
+            "nav_label": "Bradford Atelier Alterations",
+            "heading": "BRADFORD ATELIER ALTERATIONS",
+            "body": "Open to all clients for Latheevah garments and pieces from your existing wardrobe. Quoted transparently before work begins, finished in 5–7 working days.",
+            "cta_label": "View Workroom Price List",
+            "cta_url": "/pages/atelier"
+          }
+        }
+      },
+      "block_order": ["delivery", "returns", "sizing", "atelier"],
+      "settings": {
+        "surface": "white",
+        "nav_eyebrow": "Quick Sections",
+        "show_studio_desk": true,
+        "desk_eyebrow": "Direct Studio Desk",
+        "desk_address": "54 Darley Street, Suite E\nBradford, BD1 3HN",
+        "desk_email": "hello@latheevah.com",
+        "desk_phone": "0333 220 2440",
+        "desk_hours": "Mon – Fri · 09:00 – 17:00 GMT"
+      }
+    },
+    "discover_strip": {
+      "type": "discover-more-light",
+      "blocks": {
+        "tile_1": { "type": "tile", "settings": { "fallback_asset": "lth-atelier-workroom.webp", "overlay_style": "top_left", "overlay_primary": "ATELIER", "cta_label": "Book Atelier", "url": "/pages/atelier" } },
+        "tile_2": { "type": "tile", "settings": { "fallback_asset": "lth-interior-salon.jpg", "overlay_style": "top_left", "overlay_primary": "CONTACT US", "cta_label": "Get In Touch", "url": "/pages/contact" } },
+        "tile_3": { "type": "tile", "settings": { "fallback_asset": "lth-prod-trouser-crimson.webp", "overlay_style": "centre_badge", "overlay_eyebrow": "TWO FOR", "overlay_primary": "£80 DUO", "cta_label": "Shop Offer", "url": "/collections/smart-casuals" } },
+        "tile_4": { "type": "tile", "settings": { "fallback_asset": "lth-prod-abaya-manaal.webp", "overlay_style": "none", "cta_label": "Explore About Us", "url": "/pages/about" } }
+      },
+      "block_order": ["tile_1", "tile_2", "tile_3", "tile_4"],
+      "settings": {
+        "surface": "stone",
+        "spacing": "standard",
+        "heading": "Discover More"
+      }
+    }
   },
-  "order": ["main"]
+  "order": [
+    "care_header",
+    "care_hub",
+    "discover_strip"
+  ]
 }

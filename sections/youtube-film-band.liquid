@@ -1,0 +1,197 @@
+{%- comment -%}
+  ============================================================================
+  Latheevah · Campaign Film / YouTube Band (Standalone OS 2.0 Building Block)
+  ----------------------------------------------------------------------------
+  Supports BOTH:
+    1. Shopify-hosted MP4 video (recommended for short luxury campaign films:
+       zero YouTube branding, clean native playback, instant poster).
+    2. YouTube or Vimeo URL (recommended for longer 2+ minute house films:
+       uses a custom luxury poster facade first with zero iframe page-load
+       weight, swapping cleanly to privacy-enhanced youtube-nocookie / vimeo
+       embed only when the visitor clicks Play).
+  ============================================================================
+{%- endcomment -%}
+
+{%- liquid
+  assign surface = section.settings.surface | default: 'stone'
+  assign aspect = section.settings.aspect_ratio | default: '16_9'
+  assign video_title = section.settings.video_title | default: 'Latheevah | Refined Modesty — The House Film'
+-%}
+
+<section
+  {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %}
+  class="lth-mod lth-about__band lth-surface--{{ surface }} lth-space--{{ section.settings.spacing | default: 'standard' }}"
+>
+  <div class="lth-container">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
+      <div class="lth-film-head">
+        {%- if section.settings.eyebrow != blank -%}<p class="t-eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="lth-about__h2">{{ section.settings.heading }}</h2>{%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div
+      class="lth-about__yt lth-about__yt--{{ aspect }}"
+      {% if section.settings.shopify_video == blank %}
+        data-yt-wrap
+        data-yt-provider="{{ section.settings.video_url.type | default: 'youtube' }}"
+        data-yt-id="{{ section.settings.video_url.id }}"
+      {% endif %}
+    >
+      {%- if section.settings.shopify_video != blank -%}
+        {{ section.settings.shopify_video | video_tag:
+          image_size: '1600x',
+          autoplay: section.settings.autoplay_mp4,
+          loop: section.settings.loop_mp4,
+          muted: section.settings.autoplay_mp4,
+          controls: true,
+          playsinline: true,
+          class: 'lth-yt-native'
+        }}
+      {%- else -%}
+        <div
+          class="lth-yt-facade"
+          role="button"
+          tabindex="0"
+          aria-label="Play {{ video_title | escape }}"
+        >
+          {%- if section.settings.poster_image != blank -%}
+            <img
+              src="{{ section.settings.poster_image | image_url: width: 1600 }}"
+              alt="{{ video_title | escape }}"
+              loading="lazy"
+            >
+          {%- else -%}
+            <img src="{{ 'lth-hero-campaign.webp' | asset_url }}" alt="{{ video_title | escape }}" loading="lazy">
+          {%- endif -%}
+          <div class="lth-yt-facade__veil"></div>
+          <span class="lth-yt-facade__bar">{{ video_title }}</span>
+          <span class="lth-yt-facade__play" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.caption != blank -%}
+      <p class="lth-film-caption">{{ section.settings.caption }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Latheevah · Campaign Film",
+  "tag": "div",
+  "class": "lth-section-youtube-film",
+  "settings": [
+    {
+      "type": "select",
+      "id": "surface",
+      "label": "Background Surface",
+      "default": "stone",
+      "options": [
+        { "value": "white", "label": "Pure White (#FFFFFF)" },
+        { "value": "linen", "label": "Warm Linen (#FAF8F3)" },
+        { "value": "stone", "label": "Warm Stone (#F5F3EE)" },
+        { "value": "obsidian", "label": "Obsidian (#16161A)" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Vertical Padding",
+      "default": "standard",
+      "options": [
+        { "value": "compact", "label": "Compact" },
+        { "value": "standard", "label": "Standard" },
+        { "value": "editorial", "label": "Editorial (Generous)" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Frame Aspect Ratio",
+      "default": "16_9",
+      "options": [
+        { "value": "16_9", "label": "16:9 Widescreen (Standard)" },
+        { "value": "21_9", "label": "21:9 Cinema" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Optional Section Anchor ID"
+    },
+    {
+      "type": "header",
+      "content": "Option A · Shopify-Hosted MP4 (Cleanest Luxury Player)"
+    },
+    {
+      "type": "video",
+      "id": "shopify_video",
+      "label": "Shopify Video (MP4)",
+      "info": "If selected, plays natively with zero YouTube branding or related videos."
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay_mp4",
+      "label": "Autoplay muted (MP4 only)",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "loop_mp4",
+      "label": "Loop continuously (MP4 only)",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Option B · YouTube or Vimeo (Custom Poster Facade)"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "label": "YouTube or Vimeo URL",
+      "accept": ["youtube", "vimeo"],
+      "info": "Used when no Shopify MP4 is uploaded. Shows your custom poster until clicked."
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_image",
+      "label": "Custom Cover Poster Image"
+    },
+    {
+      "type": "text",
+      "id": "video_title",
+      "label": "Film Title Overlay",
+      "default": "Latheevah | Refined Modesty — The House Film"
+    },
+    {
+      "type": "header",
+      "content": "Optional Framing Copy"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Optional Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Optional Heading"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Optional Caption Below Film"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Latheevah · Campaign Film",
+      "category": "Latheevah Editorial"
+    }
+  ]
+}
+{% endschema %}
