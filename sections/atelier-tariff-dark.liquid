@@ -15,10 +15,21 @@
   </div>
 
   <div class="lth-container">
-    <div class="lth-tariff-band__header" data-reveal>
-      <span class="t-eyebrow t-eyebrow--on-dark">{{ section.settings.eyebrow }}</span>
-      <span class="t-label" style="color: var(--lth-ink-muted-dark);">{{ section.settings.turnaround }}</span>
-    </div>
+    <div class="lth-tariff-band__intro">
+          <div>
+            <span class="t-eyebrow t-eyebrow--on-dark">{{ section.settings.eyebrow }}</span>
+            <h2 class="lth-tariff-band__title" data-split>Tailoring that <em>finishes the story.</em></h2>
+          </div>
+          <div class="lth-tariff-band__aside">
+            <p>The same hands that finish our abayas will fit the pieces already in your wardrobe &mdash; any label, any silhouette.</p>
+            <ul class="lth-tariff-band__pledges">
+              <li><svg class="lth-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15L15 3l6 6L9 21zM7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span>Quoted before we begin</span></li>
+              <li><svg class="lth-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5.2l3.4 2"/></svg><span>{{ section.settings.turnaround }}</span></li>
+              <li><svg class="lth-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3L8 15M5 14l5 5M4 20l4-1M14 8l2 2"/></svg><span>Finished by hand in Bradford</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="lth-tariff-band__listhead" data-reveal><span>Alteration</span><span>From</span></p>
 
     <div class="lth-tariff-band__list" id="homeTariffList">
       {% for block in section.blocks %}

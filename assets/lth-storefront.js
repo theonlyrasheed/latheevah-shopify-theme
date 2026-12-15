@@ -501,7 +501,7 @@
         <img src="${assetUrl(p.asset)}" alt="${p.name}" />
         <div>
           <p style="font-family:var(--lth-font-serif); font-size:16px; line-height:1.25;">${p.name}</p>
-          <p style="font-size:11.5px; color:var(--lth-ink-muted); margin-top:2px;">${p.fabric} &middot; ${fmtGBP(p.price)}</p>
+          <p style="font-size:13px; color:var(--lth-ink-muted); margin-top:2px;">${p.fabric} &middot; ${fmtGBP(p.price)}</p>
         </div>
       </div>
     `
@@ -543,7 +543,7 @@
       const ratio = max > 0 ? track.scrollLeft / max : 0;
       const idx = Math.min(items.length, Math.max(1, Math.round(ratio * (items.length - 1)) + 1));
       if ($('#lookbookCounter')) {
-        $('#lookbookCounter').textContent = `${String(idx).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+        $('#lookbookCounter').innerHTML = `<b>${String(idx).padStart(2, '0')}</b><i>/ ${String(items.length).padStart(2, '0')}</i>`;
       }
       if ($('#lookbookFill')) {
         $('#lookbookFill').style.width = `${Math.max(16.6, ratio * 100)}%`;
@@ -721,7 +721,7 @@
         <div class="lth-journal-card__body">
           <span class="t-eyebrow">${a.cat}</span>
           <h3 class="t-serif" style="font-size: 24px; line-height: 1.28;">${a.title}</h3>
-          <p style="font-size: 14px; color: var(--lth-ink-muted); line-height: 1.75;">${a.excerpt}</p>
+          <p style="font-size: 15.5px; color: var(--lth-ink-muted); line-height: 1.75;">${a.excerpt}</p>
           <span class="t-label" style="margin-top: 6px; color: var(--lth-ink-primary);">Read Dispatch &rarr;</span>
         </div>
       </article>
@@ -747,7 +747,7 @@
       <div style="display:flex; align-items:center; justify-content:space-between; padding:18px 0; border-bottom:var(--lth-hairline) solid var(--lth-border-light); gap:16px;">
         <span class="t-serif" style="font-size:19px;">${item.name}</span>
         <div style="display:flex; align-items:center; gap:18px; flex-shrink:0;">
-          <span style="font-size:13px; font-weight:500; font-variant-numeric:tabular-nums;">${fmtGBP(item.price)}</span>
+          <span style="font-size:14.5px; font-weight:500; font-variant-numeric:tabular-nums;">${fmtGBP(item.price)}</span>
           <button type="button" class="lth-filter-tab" style="border-color:var(--lth-border-light);" data-at-pick="${state.atelierTab}:${idx}">Select</button>
         </div>
       </div>
@@ -850,7 +850,7 @@
       cartItems.innerHTML = `
         <div style="padding: 64px 0; text-align:center;">
           <p class="t-serif" style="font-size:20px; color: var(--lth-ink-primary); margin-bottom:8px;">Your shopping bag is empty</p>
-          <p style="font-size:13px; color: var(--lth-ink-muted); margin-bottom:24px;">Explore our Bradford studio collection and bespoke tailoring.</p>
+          <p style="font-size:14.5px; color: var(--lth-ink-muted); margin-bottom:24px;">Explore our Bradford studio collection and bespoke tailoring.</p>
           <button type="button" class="lth-btn lth-btn--secondary" data-close="cartOverlay" data-nav="SHOP">Explore Collection</button>
         </div>`;
       if (cartFoot) cartFoot.style.display = 'none';
@@ -937,7 +937,7 @@
               <p class="lth-cart-item__meta">${p.fabric} &middot; ${sw.name}</p>
             </div>
             <div class="lth-cart-item__actions">
-              <button type="button" class="lth-filter-tab is-active" style="padding:5px 12px; font-size:10px;" data-quick-add="${p.id}" data-size="${p.sizes[0]}">Move to Bag</button>
+              <button type="button" class="lth-filter-tab is-active" style="padding:5px 12px; font-size:12px;" data-quick-add="${p.id}" data-size="${p.sizes[0]}">Move to Bag</button>
               <button type="button" class="lth-cart-item__remove" data-wish="${p.id}">Remove</button>
             </div>
           </div>
@@ -987,11 +987,11 @@
             <span class="t-eyebrow">${p.category}${p.duoDeal ? ' &middot; 2 for £80 Duo Eligible' : ''}</span>
             <h2 class="t-serif" style="font-size: clamp(26px, 3vw, 34px); margin-top: 6px; line-height: 1.2;">${p.name}</h2>
             <p style="font-size: 16px; font-weight: 500; margin-top: 8px; font-variant-numeric: tabular-nums;">
-              ${fmtGBP(p.price)} <span style="font-size:11.5px; font-weight:400; color:var(--lth-ink-muted); margin-left:6px;">UK VAT included</span>
+              ${fmtGBP(p.price)} <span style="font-size:13px; font-weight:400; color:var(--lth-ink-muted); margin-left:6px;">UK VAT included</span>
             </p>
           </div>
 
-          <p style="font-size: 14px; color: var(--lth-ink-muted); line-height: 1.8;">${p.desc}</p>
+          <p style="font-size: 15.5px; color: var(--lth-ink-muted); line-height: 1.8;">${p.desc}</p>
 
           <div style="border-top: var(--lth-hairline) solid var(--lth-border-light); padding-top: 16px;">
             <span class="t-label" style="display:block; margin-bottom:10px; color:var(--lth-ink-muted);">
@@ -1011,7 +1011,7 @@
             ${ICONS.arrowRight}
           </button>
 
-          <div style="font-size: 12px; color: var(--lth-ink-muted); border-top: var(--lth-hairline) solid var(--lth-border-light); padding-top: 14px; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-size: 13.5px; color: var(--lth-ink-muted); border-top: var(--lth-hairline) solid var(--lth-border-light); padding-top: 14px; display:flex; flex-direction:column; gap:6px;">
             <span>&bull; Textile: ${p.fabric} (${p.subtitle})</span>
             <span>&bull; Complimentary UK Tracked Royal Mail delivery over £50</span>
             <span>&bull; Optional Bradford Atelier hemming available (5–7 working days)</span>

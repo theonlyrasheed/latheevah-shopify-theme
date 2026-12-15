@@ -176,11 +176,11 @@
           </p>
 
           <div class="lth-hero__actions" data-hero>
-            <button class="lth-btn lth-btn--primary" type="button" data-nav="SHOP">
+            <button class="lth-btn lth-btn--gold" type="button" data-nav="SHOP">
               <span>Explore Collection</span>
               <svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
             </button>
-            <button class="lth-editorial-link" type="button" data-nav="ABOUT">
+            <button class="lth-editorial-link lth-editorial-link--light" type="button" data-nav="ABOUT">
               <span>The Bradford House</span>
               <svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg>
             </button>
@@ -329,14 +329,9 @@
 
       <div class="lth-container">
         <div class="lth-lookbook__rail">
-          <span class="lth-lookbook__counter" id="lookbookCounter">01 / 06</span>
-          <div class="lth-lookbook__bar">
-            <div class="lth-lookbook__bar-fill" id="lookbookFill"></div>
-          </div>
-          <button class="lth-editorial-link" type="button" data-nav="SHOP" style="height:auto; padding:4px 0;">
-            <span>View All Pieces</span>
-            <svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
-          </button>
+          <span class="lth-lookbook__counter" id="lookbookCounter"><b>01</b><i>/ 06</i></span>
+          <div class="lth-lookbook__bar"><div class="lth-lookbook__bar-fill" id="lookbookFill"></div></div>
+          <button class="lth-btn lth-btn--secondary lth-lookbook__all" type="button" data-nav="SHOP"><span>View all pieces</span><svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg></button>
         </div>
       </div>
     </section>
@@ -356,10 +351,21 @@
       </div>
 
       <div class="lth-container">
-        <div class="lth-tariff-band__header" data-reveal>
-          <span class="t-eyebrow t-eyebrow--on-dark">Atelier by Latheevah &middot; Bradford</span>
-          <span class="t-label" style="color: var(--lth-ink-muted-dark);">5–7 Working Day Turnaround</span>
+        <div class="lth-tariff-band__intro">
+          <div>
+            <span class="t-eyebrow t-eyebrow--on-dark">Atelier by Latheevah &middot; Bradford</span>
+            <h2 class="lth-tariff-band__title" data-split>Tailoring that <em>finishes the story.</em></h2>
+          </div>
+          <div class="lth-tariff-band__aside">
+            <p>The same hands that finish our abayas will fit the pieces already in your wardrobe &mdash; any label, any silhouette.</p>
+            <ul class="lth-tariff-band__pledges">
+              <li><svg class="lth-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15L15 3l6 6L9 21zM7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span>Quoted before we begin</span></li>
+              <li><svg class="lth-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5.2l3.4 2"/></svg><span>5–7 working day turnaround</span></li>
+              <li><svg class="lth-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3L8 15M5 14l5 5M4 20l4-1M14 8l2 2"/></svg><span>Finished by hand in Bradford</span></li>
+            </ul>
+          </div>
         </div>
+        <p class="lth-tariff-band__listhead" data-reveal><span>Alteration</span><span>From</span></p>
 
         <div class="lth-tariff-band__list" id="homeTariffList"></div>
 
@@ -397,7 +403,7 @@
             <p class="lth-studio__prose t-serif">
               Founded in West Yorkshire in 2025, Latheevah operates as an independent house building for the next twenty years — never chasing disposable micro-seasons.
             </p>
-            <p class="lth-studio__prose" style="font-size: 14px; line-height: 1.8;">
+            <p class="lth-studio__prose" style="font-size: 15.5px; line-height: 1.8;">
               Every textile in our library is selected for how it drapes in motion, breathes against the skin, and retains its line wash after wash.
             </p>
             <div style="margin-top: 28px;">
@@ -546,7 +552,7 @@
             <p class="lth-studio__prose t-serif">
               We established Latheevah in 2025 around a straightforward conviction: modest dressing deserves the exact standard of pattern-cutting, cloth selection, and interior finishing that any heritage luxury house gives its work.
             </p>
-            <p class="lth-studio__prose" style="font-size: 14px; line-height: 1.85;">
+            <p class="lth-studio__prose" style="font-size: 15.5px; line-height: 1.85;">
               Working from Darley Street in Bradford, every garment is conceived alongside an operational alterations workroom — ensuring proportion is never left to chance.
             </p>
           </div>
@@ -859,7 +865,7 @@
 
       <div class="lth-drawer__foot" id="cartFoot">
         <div style="margin-bottom: 14px;">
-          <button type="button" class="lth-cart-item__remove" id="toggleOrderNoteBtn" style="text-decoration:none; font-size:11.5px;">
+          <button type="button" class="lth-cart-item__remove" id="toggleOrderNoteBtn" style="text-decoration:none; font-size:13px;">
             + Add Atelier tailoring or gift note
           </button>
           <div id="orderNoteWrap" style="display:none; margin-top:8px;">
@@ -935,7 +941,7 @@
         </form>
       </div>
       <div class="lth-drawer__foot">
-        <p style="font-size: 11.5px; color: var(--lth-ink-muted);">Access order history, saved measurements, and Bradford Atelier commissions.</p>
+        <p style="font-size: 13px; color: var(--lth-ink-muted);">Access order history, saved measurements, and Bradford Atelier commissions.</p>
       </div>
     </div>
   </div>
