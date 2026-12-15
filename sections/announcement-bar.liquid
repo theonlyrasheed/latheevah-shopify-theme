@@ -1,9 +1,14 @@
 {% if section.settings.enable_bar %}
-<div class="lth-announcement" role="region" aria-label="Announcement">
+<div class="lth-announcement{% if section.settings.hide_cta_mobile %} lth-announcement--hide-cta-sm{% endif %}" role="region" aria-label="Announcement">
   <div class="lth-announcement__inner">
-    <p class="lth-announcement__text">{{ section.settings.message }}</p>
+    <a href="{{ section.settings.cta_link | default: '/collections/smart-casuals' }}" class="lth-announcement__text lth-announcement__text--desktop">
+      {{ section.settings.message }}
+    </a>
+    <a href="{{ section.settings.cta_link | default: '/collections/smart-casuals' }}" class="lth-announcement__text lth-announcement__text--mobile">
+      {{ section.settings.mobile_message | default: section.settings.message }}
+    </a>
     {% if section.settings.cta_label != blank %}
-      <a href="{{ section.settings.cta_link | default: '/collections/all' }}" class="lth-announcement__cta">
+      <a href="{{ section.settings.cta_link | default: '/collections/smart-casuals' }}" class="lth-announcement__cta">
         {{ section.settings.cta_label }}
       </a>
     {% endif %}
@@ -24,8 +29,15 @@
     {
       "type": "text",
       "id": "message",
-      "label": "Announcement message",
-      "default": "Duo Deal: 2 Smart Casuals for £80 · Complimentary UK Tracked Delivery £50+"
+      "label": "Desktop announcement message",
+      "default": "Smart Casuals Duo: Two for £80 · Complimentary UK Tracked Delivery £50+"
+    },
+    {
+      "type": "text",
+      "id": "mobile_message",
+      "label": "Mobile short message (single line)",
+      "default": "Smart Casuals Duo: 2 for £80 · Free UK Delivery £50+",
+      "info": "Kept concise so it always stays on one clean line on mobile phones."
     },
     {
       "type": "text",
@@ -36,7 +48,13 @@
     {
       "type": "url",
       "id": "cta_link",
-      "label": "Button link"
+      "label": "Announcement & button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_cta_mobile",
+      "label": "Hide button on mobile (entire bar stays tappable)",
+      "default": true
     }
   ]
 }
