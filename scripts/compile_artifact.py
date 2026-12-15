@@ -101,6 +101,8 @@ def build():
     with open(ARTIFACT_HTML, "w", encoding="utf-8") as f:
         f.write(html)
 
+    docs = os.path.join(os.path.dirname(ASSETS_DIR), "docs"); os.makedirs(docs, exist_ok=True)
+    import shutil; shutil.copyfile(ARTIFACT_HTML, os.path.join(docs, "index.html"))
     size_mb = os.path.getsize(ARTIFACT_HTML) / (1024 * 1024)
     print(f"Compiled self-contained CSP-safe artifact -> {ARTIFACT_HTML} ({size_mb:.2f} MB)")
 
