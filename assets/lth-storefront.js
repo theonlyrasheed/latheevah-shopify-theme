@@ -468,8 +468,13 @@
     $$('.lth-nav__link[data-nav]').forEach((b) => b.classList.toggle('is-active', b.dataset.nav === viewName));
     if ($('#mobileMenu')) $('#mobileMenu').classList.remove('is-open');
     if ($('#searchPanel')) $('#searchPanel').classList.remove('is-open');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    setTimeout(initMotion, 50);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      initMotion();
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -2095,8 +2100,25 @@
       if (e.target.closest('[data-pdp-expand]') || e.target === mainImg) {
         const lb = $('#lightboxOverlay');
         const lbImg = $('#lightboxImg');
+        const lbCount = $('#lightboxCount');
+        const lbThumbs = $('#lightboxThumbs');
+        const lbStage = $('#lightboxStage');
         if (lb && lbImg) {
-          lbImg.src = mainImg.src;
+          const srcs = thumbs.map((b) => b.dataset.pdpSrc || (b.querySelector('img') && b.querySelector('img').src)).filter(Boolean);
+          let cur = Math.max(0, thumbs.findIndex((b) => b.classList.contains('is-active')));
+          const renderLb = (idx) => {
+            cur = ((idx % srcs.length) + srcs.length) % srcs.length;
+            lbImg.src = srcs[cur];
+            if (lbCount) lbCount.textContent = `${cur + 1} / ${srcs.length}`;
+            if (lbStage) lbStage.classList.remove('is-zoomed');
+            if (lbThumbs) {
+              lbThumbs.innerHTML = srcs.map((u, i) => `<button type="button" class="lth-lightbox__thumb ${i === cur ? 'is-active' : ''}" data-lb-idx="${i}"><img src="${u}" alt="" /></button>`).join('');
+            }
+          };
+          renderLb(cur);
+          lb.dataset.lbTotal = String(srcs.length);
+          lb._renderLb = renderLb;
+          lb._getCur = () => cur;
           lb.classList.add('is-open');
           lb.setAttribute('aria-hidden', 'false');
           document.body.classList.add('is-locked');
@@ -2160,3 +2182,25 @@ document.addEventListener('click', (e) => {
   if (!wrap) return;
   wrap.innerHTML = '<video autoplay controls playsinline style="width:100%;height:100%;object-fit:cover;display:block;"><source src="' + (window.__LTH_INLINE_ASSETS__ ? 'assets/lth-hero-demo.mp4' : '../assets/lth-hero-demo.mp4') + '" type="video/mp4"></video>';
 });
+
+/* Full-Screen Lightbox Controls (Prev/Next, Thumbs, Zoom, Arrow Keys) */
+(function () {
+  const lb = document.getElementById('lightboxOverlay');
+  if (!lb) return;
+  lb.addEventListener('click', (e) => {
+    if (!lb._renderLb) return;
+    if (e.target.closest('#lightboxPrev')) { lb._renderLb(lb._getCur() - 1); return; }
+    if (e.target.closest('#lightboxNext')) { lb._renderLb(lb._getCur() + 1); return; }
+    const th = e.target.closest('[data-lb-idx]');
+    if (th) { lb._renderLb(Number(th.dataset.lbIdx)); return; }
+    if (e.target.closest('#lightboxZoomBtn') || e.target.id === 'lightboxImg') {
+      const st = document.getElementById('lightboxStage');
+      if (st) st.classList.toggle('is-zoomed');
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('is-open') || !lb._renderLb) return;
+    if (e.key === 'ArrowLeft') lb._renderLb(lb._getCur() - 1);
+    if (e.key === 'ArrowRight') lb._renderLb(lb._getCur() + 1);
+  });
+})();
