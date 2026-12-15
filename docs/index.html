@@ -4040,6 +4040,647 @@ body{font-size:16px;line-height:1.65}
   }
 }
 
+/* ==========================================================================
+   v9 — MINIMAL LISTING BAR · REFINED FILTER DRAWER · HOVER MEDIA SWAP ·
+        PDP THUMBNAIL PREVIEWER & LIGHTBOX · 8-BAND ABOUT · LOOKBOOK ·
+        CLIENT CARE HUB · THE EDIT MAGAZINE
+   ========================================================================== */
+
+/* 1. Minimal Listing Header & Single-Row Utility Bar (Image 1 Style) */
+.lth-plp-head {
+  padding: clamp(32px, 4vw, 56px) 0 clamp(20px, 2.5vw, 32px);
+  text-align: center;
+  background: var(--lth-canvas-light);
+}
+.lth-crumb--center {
+  justify-content: center;
+}
+.lth-plp-head__title {
+  font-size: clamp(30px, 3.8vw, 48px);
+  margin: 0 0 12px;
+}
+.lth-plp-head__lede {
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 16.5px;
+  color: var(--lth-ink-muted);
+}
+
+.lth-plp-bar {
+  background: var(--lth-canvas-light);
+  border-top: var(--lth-hairline) solid var(--lth-border-light);
+  border-bottom: var(--lth-hairline) solid var(--lth-border-light);
+}
+.lth-plp-bar__inner {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.lth-plp-bar__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lth-plp-bar__label {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--lth-ink-muted);
+}
+.lth-density--bare {
+  border: 0;
+  background: transparent;
+  gap: 4px;
+}
+.lth-density--bare .lth-density__btn {
+  width: 30px;
+  height: 30px;
+  color: rgba(26, 25, 23, 0.35);
+}
+.lth-density--bare .lth-density__btn.is-active {
+  background: transparent;
+  color: var(--lth-ink-primary);
+}
+.lth-plp-bar__filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--lth-ink-primary);
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--lth-ink-primary);
+}
+.lth-plp-bar__filter:hover {
+  color: var(--lth-gold-ink);
+  border-bottom-color: var(--lth-gold-ink);
+}
+.lth-filter-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--lth-ink-primary);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+.lth-infinite-sentinel {
+  height: 60px;
+  width: 100%;
+}
+
+/* 2. Hover Secondary Image / Video Swap on Product Cards */
+.lth-product-cell__media--swap {
+  position: relative;
+  overflow: hidden;
+  background: #EDEAE2;
+}
+.lth-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+}
+.lth-card-img--secondary {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  pointer-events: none;
+}
+.lth-product-cell__media--swap:hover .lth-card-img--secondary {
+  opacity: 1;
+}
+
+/* 3. Refined Editorial Sort & Filter Slide-Over Drawer */
+.lth-filter-drawer__body {
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.lth-filter-section {
+  padding: 20px 0;
+  border-bottom: var(--lth-hairline) solid var(--lth-border-light);
+}
+.lth-filter-section:last-child { border-bottom: 0; }
+.lth-filter-section__title {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lth-ink-muted);
+  margin: 0 0 14px;
+}
+.lth-sort-list {
+  display: grid;
+  gap: 8px;
+}
+.lth-sort-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border: var(--lth-hairline) solid var(--lth-border-light);
+  font-size: 14px;
+  color: var(--lth-ink-primary);
+  transition: border-color 180ms, background 180ms;
+}
+.lth-sort-opt__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--lth-border-strong);
+}
+.lth-sort-opt.is-active {
+  border-color: var(--lth-ink-primary);
+  background: var(--lth-canvas-light);
+  font-weight: 500;
+}
+.lth-sort-opt.is-active .lth-sort-opt__dot {
+  border-color: var(--lth-ink-primary);
+  background: var(--lth-ink-primary);
+}
+.lth-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lth-chip {
+  padding: 9px 14px;
+  border: var(--lth-hairline) solid var(--lth-border-light);
+  font-size: 13px;
+  color: var(--lth-ink-primary);
+  background: #fff;
+  transition: all 180ms;
+}
+.lth-chip:hover { border-color: var(--lth-ink-primary); }
+.lth-chip.is-active {
+  background: var(--lth-ink-primary);
+  border-color: var(--lth-ink-primary);
+  color: #fff;
+}
+.lth-colour-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.lth-colour-opt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border: var(--lth-hairline) solid var(--lth-border-light);
+  font-size: 13px;
+  color: var(--lth-ink-primary);
+  transition: border-color 180ms;
+}
+.lth-colour-opt.is-active {
+  border-color: var(--lth-ink-primary);
+  background: var(--lth-canvas-light);
+  font-weight: 500;
+}
+.lth-colour-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex: none;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+}
+.lth-colour-dot--all {
+  background: conic-gradient(#16161A 0 25%, #D9C9AE 25% 50%, #545E4A 50% 75%, #6E262E 75% 100%);
+}
+.lth-size-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.lth-filter-drawer__foot {
+  display: grid;
+  grid-template-columns: 0.42fr 1fr;
+  gap: 10px;
+}
+
+/* 4. PDP Left-Thumbnail Gallery Previewer + Lightbox (Image 2 Style) */
+.lth-pdp-page__grid--previewer {
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: clamp(28px, 4.5vw, 68px);
+}
+.lth-pdp-viewer {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 16px;
+  align-items: start;
+  position: sticky;
+  top: 28px;
+}
+.lth-pdp-thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lth-pdp-thumb {
+  width: 92px;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 1px solid transparent;
+  overflow: hidden;
+  background: #EDEAE2;
+  opacity: 0.72;
+  transition: opacity 180ms, border-color 180ms;
+  cursor: pointer;
+}
+.lth-pdp-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+}
+.lth-pdp-thumb:hover { opacity: 1; }
+.lth-pdp-thumb.is-active {
+  opacity: 1;
+  border-color: var(--lth-ink-primary);
+}
+.lth-pdp-stage__frame {
+  position: relative;
+  aspect-ratio: 3 / 3.9;
+  overflow: hidden;
+  background: #EDEAE2;
+}
+.lth-pdp-stage__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+  cursor: zoom-in;
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lth-pdp-stage__frame:hover .lth-pdp-stage__img {
+  transform: scale(1.03);
+}
+.lth-pdp-stage__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--lth-ink-primary);
+  opacity: 0;
+  transition: opacity 200ms, background 200ms;
+}
+.lth-pdp-stage__frame:hover .lth-pdp-stage__arrow { opacity: 1; }
+.lth-pdp-stage__arrow:hover { background: #fff; }
+.lth-pdp-stage__arrow--prev { left: 12px; }
+.lth-pdp-stage__arrow--next { right: 12px; }
+.lth-pdp-stage__expand {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: var(--lth-ink-primary);
+  border: var(--lth-hairline) solid var(--lth-border-light);
+}
+.lth-pdp-stage__expand:hover { background: var(--lth-ink-primary); color: #fff; }
+.lth-pdp-stage__dots {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+.lth-pdp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+.lth-pdp-dot.is-active {
+  background: #fff;
+  transform: scale(1.2);
+}
+
+/* Full-Screen Lightbox */
+.lth-lightbox-overlay { background: rgba(12, 12, 14, 0.88); }
+.lth-lightbox {
+  position: relative;
+  max-width: 92vw;
+  max-height: 90vh;
+}
+.lth-lightbox img {
+  max-width: 92vw;
+  max-height: 88vh;
+  display: block;
+  object-fit: contain;
+}
+.lth-lightbox__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: var(--lth-ink-primary);
+}
+
+@media (max-width: 900px) {
+  .lth-pdp-page__grid--previewer { grid-template-columns: 1fr; }
+  .lth-pdp-viewer { position: static; grid-template-columns: 1fr; }
+  .lth-pdp-thumbs { flex-direction: row; order: 2; overflow-x: auto; }
+  .lth-pdp-thumb { width: 68px; flex: none; }
+}
+
+/* 5. Magazine-Style 8-Band About Page */
+.lth-about { background: #fff; color: var(--lth-ink-primary); }
+.lth-about__split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: var(--lth-hairline) solid var(--lth-border-light);
+}
+.lth-about__media {
+  min-height: clamp(420px, 52vw, 680px);
+  overflow: hidden;
+  background: #EAE5DC;
+}
+.lth-about__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+.lth-about__panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(40px, 6vw, 96px) clamp(28px, 6vw, 88px);
+}
+.lth-about__display {
+  font-family: var(--lth-font-display);
+  font-weight: 400;
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.06;
+  letter-spacing: 0.04em;
+  margin: 14px 0 22px;
+}
+.lth-about__h2 {
+  font-family: var(--lth-font-display);
+  font-weight: 400;
+  font-size: clamp(24px, 2.8vw, 38px);
+  line-height: 1.12;
+  letter-spacing: 0.05em;
+  margin: 12px 0 18px;
+}
+.lth-about__body {
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: var(--lth-ink-muted);
+  margin: 0 0 16px;
+  max-width: 48ch;
+}
+.lth-about__body--center { margin: 0 auto 24px; max-width: 58ch; }
+.lth-about__link {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lth-ink-primary);
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--lth-ink-primary);
+}
+.lth-about__link:hover { color: var(--lth-gold-ink); border-bottom-color: var(--lth-gold-ink); }
+.lth-about__band {
+  padding: clamp(56px, 6.5vw, 96px) 0;
+  border-bottom: var(--lth-hairline) solid var(--lth-border-light);
+}
+.lth-about__band--tint { background: #F5F3EE; }
+.lth-about__asym {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+.lth-about__triptych {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.lth-about__triptych img {
+  width: 100%;
+  aspect-ratio: 3 / 4.4;
+  object-fit: cover;
+  object-position: center 20%;
+}
+.lth-about__moments {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+.lth-about__moments-main img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 15%;
+}
+.lth-about__moments-right {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.lth-about__insets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.lth-about__insets img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.lth-about__film {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #141417;
+}
+.lth-about__film video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.lth-about__center { text-align: center; }
+.lth-about__center .lth-about__link { align-self: center; }
+.lth-about__mosaic {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  background: #EAE5DC;
+}
+.lth-about__mosaic img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
+.lth-about__quote {
+  font-family: var(--lth-font-serif);
+  font-style: italic;
+  font-size: clamp(22px, 2.4vw, 32px);
+  line-height: 1.35;
+  margin: 0 0 12px;
+  color: var(--lth-ink-primary);
+}
+.lth-about__sig {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lth-gold-ink);
+  margin: 0 0 22px;
+}
+.lth-about__discover-title {
+  text-align: center;
+  font-size: clamp(22px, 2.4vw, 30px);
+  margin: 0 0 32px;
+}
+.lth-about__discover-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.lth-about__dcard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.lth-about__dcard-img {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #E8E3D9;
+}
+.lth-about__dcard-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms ease;
+}
+.lth-about__dcard:hover img { transform: scale(1.05); }
+.lth-about__dcard span {
+  font-family: var(--lth-font-serif);
+  font-size: 17px;
+  color: var(--lth-ink-primary);
+}
+
+/* 6. Shoppable Lookbook, Client Care Hub & The Edit Magazine */
+.lth-lb-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 22px;
+  font-size: 12.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lth-ink-muted);
+}
+.lth-lb-chapters a:hover { color: var(--lth-ink-primary); }
+.lth-lb-chapter { padding: clamp(48px, 6vw, 88px) 0; border-top: var(--lth-hairline) solid var(--lth-border-light); }
+.lth-lb-chapter__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+.lth-lb-chapter__grid--rev .lth-lb-chapter__media { order: 2; }
+.lth-lb-chapter__media {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #EAE5DC;
+}
+.lth-lb-chapter__media img { width: 100%; height: 100%; object-fit: cover; }
+
+.lth-care__wrap { padding: clamp(40px, 5vw, 72px) var(--lth-gutter) clamp(64px, 7vw, 100px); }
+.lth-care__grid {
+  display: grid;
+  grid-template-columns: 0.34fr 0.66fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+.lth-care__nav { position: sticky; top: 28px; }
+.lth-care__nav ul { list-style: none; margin: 14px 0 32px; padding: 0; display: grid; gap: 12px; }
+.lth-care__nav a { font-size: 14.5px; color: var(--lth-ink-primary); }
+.lth-care__nav a:hover { color: var(--lth-gold-ink); }
+.lth-care__desk {
+  padding-top: 24px;
+  border-top: var(--lth-hairline) solid var(--lth-border-light);
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--lth-ink-muted);
+}
+.lth-care__desk a { color: var(--lth-ink-primary); text-decoration: underline; }
+.lth-care__block { padding-bottom: 44px; margin-bottom: 44px; border-bottom: var(--lth-hairline) solid var(--lth-border-light); }
+.lth-care__block:last-child { border-bottom: 0; margin-bottom: 0; }
+
+.lth-edit-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+.lth-edit-tag {
+  padding: 9px 18px;
+  border: var(--lth-hairline) solid var(--lth-border-light);
+  font-size: 12.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lth-ink-muted);
+  background: #fff;
+  transition: all 180ms;
+}
+.lth-edit-tag:hover { border-color: var(--lth-ink-primary); color: var(--lth-ink-primary); }
+.lth-edit-tag.is-active {
+  background: var(--lth-ink-primary);
+  border-color: var(--lth-ink-primary);
+  color: #fff;
+}
+.lth-journal-grid--mag { padding-top: 32px; }
+
+@media (max-width: 900px) {
+  .lth-about__split,
+  .lth-about__asym,
+  .lth-about__moments,
+  .lth-lb-chapter__grid,
+  .lth-care__grid { grid-template-columns: 1fr; }
+  .lth-lb-chapter__grid--rev .lth-lb-chapter__media { order: 0; }
+  .lth-about__discover-grid { grid-template-columns: repeat(2, 1fr); }
+  .lth-care__nav { position: static; }
+}
+
 </style>
 </head>
 <body>
@@ -4303,14 +4944,15 @@ body{font-size:16px;line-height:1.65}
           <div>
             <ul class="lth-mega__links lth-mega__links--editorial">
               <li><button type="button" data-nav="ABOUT">About Latheevah</button></li>
-              <li><button type="button" data-nav="EDIT">The Lookbook &amp; Edit</button></li>
+              <li><button type="button" data-nav="LOOKBOOK">The Lookbook</button></li>
+              <li><button type="button" data-nav="EDIT">The Edit Magazine</button></li>
               <li><button type="button" data-nav="ATELIER">Bradford Atelier</button></li>
               <li><button type="button" data-nav="CONTACT">Darley Street Studio</button></li>
-              <li><button type="button" data-toast="Complimentary UK Tracked Royal Mail £50+ · 30-day returns">Client Care &amp; Ordering</button></li>
+              <li><button type="button" data-nav="CLIENTCARE">Client Care &amp; Ordering</button></li>
             </ul>
           </div>
           <div class="lth-mega__cards lth-mega__cards--3">
-            <button type="button" class="lth-mega__card" data-nav="EDIT">
+            <button type="button" class="lth-mega__card" data-nav="LOOKBOOK">
               <div class="lth-mega__card-img lth-mega__card-img--tall"><img data-asset="lth-editorial-confidence.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="The Lookbook" /></div>
               <span class="lth-mega__card-title">The Lookbook</span>
             </button>
@@ -4588,81 +5230,46 @@ body{font-size:16px;line-height:1.65}
   <!-- TEMPLATE: templates/collection.json (SHOP)                            -->
   <!-- ===================================================================== -->
   <main class="lth-view" id="view-SHOP">
-    <section class="lth-page-head lth-page-head--editorial">
+    <section class="lth-plp-head">
       <div class="lth-container">
-        <nav class="lth-crumb" aria-label="Breadcrumb">
+        <nav class="lth-crumb lth-crumb--center" aria-label="Breadcrumb">
           <button type="button" data-nav="HOME">Home</button>
           <span aria-hidden="true">/</span>
           <span id="shopCrumbCat">The Collection</span>
         </nav>
-        <div class="lth-page-head__row">
-          <div>
-            <h2 class="lth-page-head__title t-display" id="shopPageTitle">The Collection</h2>
-            <p class="lth-page-head__lede t-serif">
-              From architectural Korean Nida abayas and structured Ponte Roma tailoring to everyday Smart Casuals &mdash; cut for opacity and composure.
-            </p>
-          </div>
-          <div class="lth-shop-meta">
-            <span class="t-label" style="color: var(--lth-ink-muted);" id="shopCountLabel">10 Pieces</span>
-            <div class="lth-density" role="group" aria-label="Grid density">
-              <button type="button" class="lth-density__btn" data-grid-cols="2" aria-label="2 columns" title="2 columns">
-                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="5.5" height="12"/><rect x="9" y="2" width="5.5" height="12"/></svg>
-              </button>
-              <button type="button" class="lth-density__btn is-active" data-grid-cols="4" aria-label="4 columns" title="4 columns">
-                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="2.6" height="12"/><rect x="4.8" y="2" width="2.6" height="12"/><rect x="8.6" y="2" width="2.6" height="12"/><rect x="12.4" y="2" width="2.6" height="12"/></svg>
-              </button>
-            </div>
-            <div class="lth-select-wrap">
-              <select id="shopSort" class="lth-select" aria-label="Sort products">
-                <option value="featured">Sort: Curated</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-              </select>
-              <svg class="lth-select-wrap__caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
-            </div>
-          </div>
-        </div>
+        <h2 class="lth-plp-head__title t-display" id="shopPageTitle">The Collection</h2>
+        <p class="lth-plp-head__lede t-serif">
+          From architectural Korean Nida abayas and structured Ponte Roma tailoring to everyday Smart Casuals &mdash; cut for opacity and composure.
+        </p>
       </div>
     </section>
 
-    <section class="lth-shop-toolbar">
-      <div class="lth-shop-toolbar__row">
-        <div class="lth-filter-group" id="categoryTabs"></div>
-
-        <div class="lth-filter-group">
-          <div class="lth-select-wrap">
-            <select id="fabricFilter" class="lth-select" aria-label="Filter by textile">
-              <option value="All">Textile: All</option>
-              <option value="Nida Crepe">Nida Crepe</option>
-              <option value="Modal">Beechwood Modal</option>
-              <option value="Structured Cotton">Structured Cotton</option>
-              <option value="Ponte Roma">Ponte Roma</option>
-              <option value="Chiffon Safe">Magnetic Hardware</option>
-            </select>
-            <svg class="lth-select-wrap__caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
+    <!-- Minimal Single-Row Bar (Image 1 Style: View [4][2] left · Sort/Filter right) -->
+    <section class="lth-plp-bar">
+      <div class="lth-container lth-plp-bar__inner">
+        <div class="lth-plp-bar__left">
+          <span class="lth-plp-bar__label">View</span>
+          <div class="lth-density lth-density--bare" role="group" aria-label="Grid density">
+            <button type="button" class="lth-density__btn is-active" data-grid-cols="4" aria-label="4 columns" title="4 columns">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="2.6" height="12"/><rect x="4.8" y="2" width="2.6" height="12"/><rect x="8.6" y="2" width="2.6" height="12"/><rect x="12.4" y="2" width="2.6" height="12"/></svg>
+            </button>
+            <button type="button" class="lth-density__btn" data-grid-cols="2" aria-label="2 columns" title="2 columns">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="5.5" height="12"/><rect x="9" y="2" width="5.5" height="12"/></svg>
+            </button>
           </div>
-
-          <div class="lth-select-wrap">
-            <select id="sizeFilter" class="lth-select" aria-label="Filter by size">
-              <option value="All">Size: All</option>
-              <option value="XS">XS</option>
-              <option value="S">S</option>
-              <option value="M">M</option>
-              <option value="L">L</option>
-              <option value="XL">XL</option>
-              <option value="One Size">One Size</option>
-            </select>
-            <svg class="lth-select-wrap__caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
-          </div>
-
-          <button class="lth-filter-tab" type="button" id="clearFiltersBtn">Reset</button>
         </div>
+
+        <button type="button" class="lth-plp-bar__filter" id="openFilterDrawerBtn">
+          <span>Sort / Filter</span>
+          <span class="lth-filter-badge" id="filterBarCount" style="display:none;">0</span>
+        </button>
       </div>
     </section>
 
     <section class="lth-container">
       <div class="lth-product-grid lth-product-grid--4" id="shopGrid"></div>
-      <div class="lth-loadmore" id="shopLoadMoreWrap"></div>
+      <!-- Silent Infinite Scroll Sentinel (Zero Load More button or count bar) -->
+      <div class="lth-infinite-sentinel" id="shopInfiniteSentinel" aria-hidden="true"></div>
     </section>
   </main>
 
@@ -4674,99 +5281,294 @@ body{font-size:16px;line-height:1.65}
   </main>
 
   <!-- ===================================================================== -->
-  <!-- TEMPLATE: templates/page.about.json (OUR HOUSE — Custom Salon Plate)  -->
+  <!-- TEMPLATE: templates/page.about.json (8-BAND MAGAZINE ABOUT PAGE)      -->
   <!-- ===================================================================== -->
   <main class="lth-view" id="view-ABOUT">
-    <section class="lth-hero" style="border-bottom: var(--lth-hairline) solid var(--lth-border-light);">
-      <div class="lth-hero__stage">
-        <div class="lth-hero__engraving-wrap" aria-hidden="true">
-          <img
-            class="lth-hero__engraving"
-            data-hero-engraving
-            data-asset="lth-salon-engraving.webp"
-            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-            alt=""
-          />
-          <div class="lth-hero__engraving-veil"></div>
+    <article class="lth-about">
+      <section class="lth-about__split lth-about__split--hero">
+        <div class="lth-about__media">
+          <img data-asset="lth-editorial-confidence.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Latheevah Bradford House" />
         </div>
-
-        <div class="lth-hero__copy">
-          <p class="t-eyebrow" data-hero>Our House &middot; Est. 2025</p>
-          <h2 class="lth-hero__title t-display" data-hero>
-            <span>DRESSED WITH</span>
-            <span>INTENTION</span>
-          </h2>
-          <p class="lth-hero__by t-quote" data-hero>Built to last.</p>
-          <div class="lth-divider" data-hero>
-            <span class="lth-divider__rule"></span>
-            <span class="lth-divider__diamond"></span>
-            <span class="lth-divider__rule"></span>
-          </div>
-          <p class="lth-hero__tagline t-serif" data-hero>
-            Latheevah is an independent Bradford modest fashion studio dedicated to permanence, proportion, and quiet composure.
-          </p>
+        <div class="lth-about__panel">
+          <p class="t-eyebrow">Welcome to Latheevah</p>
+          <h1 class="lth-about__display">REFINED. MODEST. ENDURING.</h1>
+          <p class="lth-about__body">Founded in Bradford in 2025, Latheevah was created for the woman whose standard of dress never compromises between modesty, structure, and modern authority.</p>
+          <p class="lth-about__body">From matte Korean Nida abayas and beechwood modal hijabs to architectural Ponte Roma tailoring, every piece is cut in West Yorkshire for opacity, ease, and multi-year longevity.</p>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="lth-studio">
-      <div class="lth-container">
-        <div class="lth-studio__grid">
-          <div data-reveal>
-            <p class="t-eyebrow">Provenance</p>
-            <h2 class="t-serif" style="font-size: clamp(28px, 3.4vw, 42px); margin: 10px 0 22px;">Where we began.</h2>
-            <p class="lth-studio__prose t-serif">
-              We established Latheevah in 2025 around a straightforward conviction: modest dressing deserves the exact standard of pattern-cutting, cloth selection, and interior finishing that any heritage luxury house gives its work.
-            </p>
-            <p class="lth-studio__prose" style="font-size: 15.5px; line-height: 1.85;">
-              Working from Darley Street in Bradford, every garment is conceived alongside an operational alterations workroom — ensuring proportion is never left to chance.
-            </p>
+      <section class="lth-about__band lth-about__band--tint">
+        <div class="lth-container lth-about__asym">
+          <div class="lth-about__copy">
+            <p class="t-eyebrow">Material Discipline</p>
+            <h2 class="lth-about__h2">MODERN MODESTY EVERY DAY</h2>
+            <p class="lth-about__body">Every bolt in our textile library &mdash; Korean Nida crepe, Lenzing beechwood modal, structured cotton twill, and compact Ponte Roma &mdash; is daylight-tested for opacity, cool hand-feel, and natural crease recovery.</p>
+            <button type="button" class="lth-about__link" data-nav="SHOP">Explore the Collection</button>
           </div>
+          <div class="lth-about__triptych">
+            <img data-asset="lth-prod-abaya-manaal.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Matte Korean Nida Crepe" />
+            <img data-asset="lth-prod-hijab-zaytoon.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Beechwood Modal Hijab" />
+            <img data-asset="lth-prod-blazer-ponte.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Ponte Roma Tailoring" />
+          </div>
+        </div>
+      </section>
 
-          <div class="lth-matted-frame" data-reveal>
-            <div class="lth-matted-frame__inner">
-              <img data-asset="lth-interior-salon.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Bradford Studio Salon" />
+      <section class="lth-about__band">
+        <div class="lth-container lth-about__moments">
+          <div class="lth-about__moments-main">
+            <img data-asset="lth-prod-abaya-fatimah.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="The Fatimah Champagne Abaya" />
+          </div>
+          <div class="lth-about__moments-right">
+            <div>
+              <p class="t-eyebrow">Proportion &amp; Presence</p>
+              <h2 class="lth-about__h2">THE MOMENTS THAT MATTER</h2>
+              <p class="lth-about__body">Whether stepping into a morning boardroom, travelling across time zones, or gathering with family at dusk, our silhouettes move with quiet composure &mdash; never clinging, never shouting.</p>
+              <button type="button" class="lth-about__link" data-nav="LOOKBOOK">View the Lookbook</button>
+            </div>
+            <div class="lth-about__insets">
+              <img data-asset="lth-prod-trouser-crimson.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Crimson Dusk Tailored Trouser" />
+              <img data-asset="lth-prod-trouser-navy.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Midnight Slate Trouser" />
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="lth-dark-band">
-      <img class="lth-dark-band__engraving" data-asset="lth-hero-engraving-gold.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" aria-hidden="true" />
-      <div class="lth-container">
-        <p class="t-eyebrow t-eyebrow--on-dark">House Standards</p>
-        <h2 class="t-display" style="font-size: clamp(26px, 3.2vw, 42px); margin-top: 10px;">Three Non-Negotiable Commitments</h2>
-        <div class="lth-pillars-grid">
-          <div class="lth-pillar-cell">
-            <h3 class="lth-pillar-cell__title">Intentional Craftsmanship</h3>
-            <p class="lth-pillar-cell__text">Nothing enters our archive by accident. Every seam allowance, cuff opening, and lining weight is tested against real daily movement.</p>
-          </div>
-          <div class="lth-pillar-cell">
-            <h3 class="lth-pillar-cell__title">Structured Composure</h3>
-            <p class="lth-pillar-cell__text">True elegance is architectural — the way a shoulder line or wide-leg break holds its poise from morning commute through evening.</p>
-          </div>
-          <div class="lth-pillar-cell">
-            <h3 class="lth-pillar-cell__title">Longevity Over Season</h3>
-            <p class="lth-pillar-cell__text">A Latheevah piece is drafted to remain in active rotation five years from today looking as composed as the morning it was unboxed.</p>
+      <section class="lth-about__band lth-about__band--tint">
+        <div class="lth-container">
+          <div class="lth-about__film">
+            <video autoplay muted loop playsinline data-poster-asset="lth-hero-campaign.webp" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+              <source src="assets/lth-hero-demo.mp4" type="video/mp4" />
+            </video>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section class="lth-about__band lth-about__center">
+        <div class="lth-container">
+          <p class="t-eyebrow">Our Standard</p>
+          <h2 class="lth-about__h2">IN GOOD COMPANY</h2>
+          <p class="lth-about__body lth-about__body--center">We build for the next twenty years, not disposable micro-seasons. Every seam is finished to be worn, altered, and treasured &mdash; backed by our own Darley Street workroom.</p>
+          <button type="button" class="lth-about__link" data-nav="EDIT">Read The Edit Magazine</button>
+        </div>
+      </section>
+
+      <section class="lth-about__split lth-about__band--tint">
+        <div class="lth-about__mosaic">
+          <img data-asset="lth-atelier-workroom.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Bradford Atelier Workroom" />
+          <img data-asset="lth-interior-salon.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Darley Street Salon" />
+          <img data-asset="lth-prod-pins-cloud.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Magnetic Hijab Hardware" />
+          <img data-asset="lth-prod-trouser-palazzo.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Tailored Palazzo" />
+          <img data-asset="lth-atelier-wide.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Cutting Table" />
+          <img data-asset="lth-hero-campaign.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Latheevah Campaign" />
+        </div>
+        <div class="lth-about__panel">
+          <p class="t-eyebrow">54 Darley Street &middot; Bradford</p>
+          <h2 class="lth-about__h2">CRAFTED IN OUR WORKROOM</h2>
+          <p class="lth-about__body">Our in-house Bradford Atelier is open to every client &mdash; whether adjusting the length of a new Latheevah abaya or tailoring a cherished piece from your existing wardrobe in 5&ndash;7 working days.</p>
+          <button type="button" class="lth-about__link" data-nav="ATELIER">Explore Bradford Atelier</button>
+        </div>
+      </section>
+
+      <section class="lth-about__split">
+        <div class="lth-about__panel">
+          <p class="t-eyebrow">The House Note</p>
+          <h2 class="lth-about__h2">WHY WE STARTED</h2>
+          <blockquote class="lth-about__quote">&ldquo;We are not in a rush. Enduring garments never are &mdash; they are drafted to serve the woman who wears them with calm authority.&rdquo;</blockquote>
+          <p class="lth-about__sig">&mdash; Latheevah House, Bradford</p>
+          <p class="lth-about__body">What began as a search for modest tailoring that didn&rsquo;t ask women to choose between coverage and cut has grown into an independent Yorkshire house grounded in cloth, craft, and quiet confidence.</p>
+        </div>
+        <div class="lth-about__media">
+          <img data-asset="lth-interior-salon.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Latheevah Bradford Studio" />
+        </div>
+      </section>
+
+      <section class="lth-about__band lth-about__band--tint">
+        <div class="lth-container">
+          <h2 class="lth-about__discover-title t-display">Discover More</h2>
+          <div class="lth-about__discover-grid">
+            <button type="button" class="lth-about__dcard" data-nav="SHOP">
+              <div class="lth-about__dcard-img"><img data-asset="lth-prod-abaya-manaal.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Shop Collection" /></div>
+              <span>Shop the Collection</span>
+            </button>
+            <button type="button" class="lth-about__dcard" data-nav="ATELIER">
+              <div class="lth-about__dcard-img"><img data-asset="lth-atelier-workroom.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Bradford Atelier" /></div>
+              <span>Bradford Atelier</span>
+            </button>
+            <button type="button" class="lth-about__dcard" data-nav="CLIENTCARE">
+              <div class="lth-about__dcard-img"><img data-asset="lth-prod-trouser-crimson.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Client Care" /></div>
+              <span>Delivery &amp; Client Care</span>
+            </button>
+            <button type="button" class="lth-about__dcard" data-nav="CONTACT">
+              <div class="lth-about__dcard-img"><img data-asset="lth-interior-salon.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Visit Bradford Studio" /></div>
+              <span>Visit Darley Street</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </article>
   </main>
 
   <!-- ===================================================================== -->
-  <!-- TEMPLATE: templates/blog.json (THE EDIT)                              -->
+  <!-- TEMPLATE: templates/page.lookbook.json (SHOPPABLE LOOKBOOK)           -->
+  <!-- ===================================================================== -->
+  <main class="lth-view" id="view-LOOKBOOK">
+    <article class="lth-lookbook-page">
+      <section class="lth-plp-head">
+        <div class="lth-container">
+          <nav class="lth-crumb lth-crumb--center" aria-label="Breadcrumb">
+            <button type="button" data-nav="HOME">Home</button>
+            <span aria-hidden="true">/</span>
+            <span>The Lookbook</span>
+          </nav>
+          <h2 class="lth-plp-head__title t-display">The Lookbook</h2>
+          <div class="lth-lb-chapters">
+            <a href="#lb-ch1">[01] Architectural Nida</a>
+            <a href="#lb-ch2">[02] Smart Casuals Duo</a>
+            <a href="#lb-ch3">[03] Behind the Atelier</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="lth-lb-chapter" id="lb-ch1">
+        <div class="lth-container lth-lb-chapter__grid">
+          <div class="lth-lb-chapter__media"><img data-asset="lth-prod-abaya-manaal.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Architectural Nida Abayas" /></div>
+          <div class="lth-lb-chapter__copy">
+            <span class="t-eyebrow">[01] Autumn / Winter</span>
+            <h2 class="lth-about__h2">ARCHITECTURAL NIDA</h2>
+            <p class="lth-about__body">Cut from high-density Korean matte Nida crepe that glides in motion without static or cling. Designed to anchor your wardrobe from morning departures to evening gatherings.</p>
+            <button type="button" class="lth-about__link" data-shop-cat="Abayas">Shop Abayas</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="lth-lb-chapter lth-about__band--tint" id="lb-ch2">
+        <div class="lth-container lth-lb-chapter__grid lth-lb-chapter__grid--rev">
+          <div class="lth-lb-chapter__media"><img data-asset="lth-prod-trouser-crimson.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Smart Casuals Duo" /></div>
+          <div class="lth-lb-chapter__copy">
+            <span class="t-eyebrow">[02] Everyday Separates</span>
+            <h2 class="lth-about__h2">THE ART OF LAYERING</h2>
+            <p class="lth-about__body">Structured cotton-twill wide-leg trousers and compact Ponte Roma longline blazers engineered to pair effortlessly &mdash; any two Smart Casuals for &pound;80 automatically in your bag.</p>
+            <button type="button" class="lth-about__link" data-shop-cat="Smart Casuals">Shop Smart Casuals Duo</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="lth-lb-chapter" id="lb-ch3">
+        <div class="lth-container lth-lb-chapter__grid">
+          <div class="lth-lb-chapter__media"><img data-asset="lth-atelier-workroom.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Bradford Atelier Workroom" /></div>
+          <div class="lth-lb-chapter__copy">
+            <span class="t-eyebrow">[03] 54 Darley Street</span>
+            <h2 class="lth-about__h2">BEHIND THE ATELIER</h2>
+            <p class="lth-about__body">Every hem, cuff, and shoulder line can be refined in-house by our Bradford seamstresses. Quoted openly before we begin, pressed and returned in 5&ndash;7 working days.</p>
+            <button type="button" class="lth-about__link" data-nav="ATELIER">Explore Bradford Atelier</button>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- TEMPLATE: templates/page.client-care.json (CLIENT CARE & ORDERING)    -->
+  <!-- ===================================================================== -->
+  <main class="lth-view" id="view-CLIENTCARE">
+    <article class="lth-care">
+      <section class="lth-plp-head">
+        <div class="lth-container">
+          <nav class="lth-crumb lth-crumb--center" aria-label="Breadcrumb">
+            <button type="button" data-nav="HOME">Home</button>
+            <span aria-hidden="true">/</span>
+            <span>Client Care &amp; Ordering</span>
+          </nav>
+          <h2 class="lth-plp-head__title t-display">Ordering with Latheevah</h2>
+          <p class="lth-plp-head__lede t-serif">Everything you need to know about UK &amp; international delivery, 30-day returns, UK sizing, and Bradford Atelier alterations &mdash; in one calm place.</p>
+        </div>
+      </section>
+
+      <section class="lth-container lth-care__wrap">
+        <div class="lth-care__grid">
+          <aside class="lth-care__nav">
+            <p class="t-eyebrow">Quick Sections</p>
+            <ul>
+              <li><a href="#care-delivery">UK &amp; International Delivery</a></li>
+              <li><a href="#care-returns">30-Day Returns &amp; Refunds</a></li>
+              <li><a href="#care-sizing">UK Sizing &amp; Abaya Lengths</a></li>
+              <li><a href="#care-atelier">Bradford Atelier Alterations</a></li>
+            </ul>
+            <div class="lth-care__desk">
+              <p class="t-eyebrow">Direct Studio Desk</p>
+              <p>54 Darley Street, Suite E<br />Bradford, BD1 3HN</p>
+              <p><a href="mailto:hello@latheevah.com">hello@latheevah.com</a><br />0333 220 2440</p>
+              <p class="lth-care__hours">Mon &ndash; Fri &middot; 09:00 &ndash; 17:00 GMT</p>
+            </div>
+          </aside>
+
+          <div class="lth-care__content">
+            <div class="lth-care__block" id="care-delivery">
+              <h2 class="lth-about__h2">DELIVERY TIMES &amp; COSTS</h2>
+              <table class="lth-size-table">
+                <thead><tr><th>Destination</th><th>Service</th><th>Timeframe</th><th>Cost</th></tr></thead>
+                <tbody>
+                  <tr><td>United Kingdom (&pound;50+)</td><td>Tracked Royal Mail 48</td><td>2 &ndash; 4 working days</td><td>Complimentary</td></tr>
+                  <tr><td>United Kingdom (Under &pound;50)</td><td>Tracked Royal Mail 48</td><td>2 &ndash; 4 working days</td><td>&pound;3.95</td></tr>
+                  <tr><td>United Kingdom Express</td><td>Tracked Royal Mail 24</td><td>1 &ndash; 2 working days</td><td>&pound;6.95</td></tr>
+                  <tr><td>Europe &amp; International</td><td>Tracked Courier (DDP)</td><td>4 &ndash; 7 working days</td><td>Calculated at checkout</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="lth-care__block" id="care-returns">
+              <h2 class="lth-about__h2">RETURNS &amp; REFUNDS</h2>
+              <div class="lth-accordion">
+                <details open>
+                  <summary><span>How long do I have to return a piece?</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16"><path d="M3 8h10M8 3v10"/></svg></summary>
+                  <div class="lth-accordion__body"><p>Unworn pieces in original packaging with tags attached may be returned within <strong>30 days</strong> of delivery for a full refund. Custom-altered Atelier commissions are non-returnable once tailored to your specification.</p></div>
+                </details>
+                <details>
+                  <summary><span>How do I start a return?</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16"><path d="M3 8h10M8 3v10"/></svg></summary>
+                  <div class="lth-accordion__body"><p>Email <a href="mailto:hello@latheevah.com" style="text-decoration:underline;">hello@latheevah.com</a> with your order number and we will issue your tracked Royal Mail return label within one working day.</p></div>
+                </details>
+              </div>
+            </div>
+
+            <div class="lth-care__block" id="care-sizing">
+              <h2 class="lth-about__h2">UK SIZING &amp; ABAYA LENGTHS</h2>
+              <p class="lth-about__body">Our ready-to-wear runs true to UK sizing from <strong>XS (UK 6&ndash;8)</strong> to <strong>XL (UK 18&ndash;20)</strong>. Signature abayas are offered in standard lengths <strong>52&Prime;, 54&Prime;, 56&Prime;, 58&Prime;, and 60&Prime;</strong>, and can be custom-hemmed to the exact inch at our Bradford Atelier.</p>
+            </div>
+
+            <div class="lth-care__block" id="care-atelier">
+              <h2 class="lth-about__h2">BRADFORD ATELIER ALTERATIONS</h2>
+              <p class="lth-about__body">Open to all clients for Latheevah garments and pieces from your existing wardrobe. Quoted transparently before work begins, finished in <strong>5&ndash;7 working days</strong>.</p>
+              <button type="button" class="lth-about__link" data-nav="ATELIER">View Workroom Price List</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- TEMPLATE: templates/blog.json (THE EDIT MAGAZINE)                     -->
   <!-- ===================================================================== -->
   <main class="lth-view" id="view-EDIT">
-    <section class="lth-page-head">
+    <section class="lth-plp-head">
       <div class="lth-container">
-        <p class="t-eyebrow">The Edit &middot; House Dispatches</p>
-        <h2 class="lth-page-head__title t-display">Material &amp; Style Notes</h2>
+        <nav class="lth-crumb lth-crumb--center" aria-label="Breadcrumb">
+          <button type="button" data-nav="HOME">Home</button>
+          <span aria-hidden="true">/</span>
+          <span>The Edit</span>
+        </nav>
+        <h2 class="lth-plp-head__title t-display">The Edit</h2>
+        <p class="lth-plp-head__lede t-serif">Conversations with Latheevah women, textile notes from Bradford, and calm styling guides for real life.</p>
+        <div class="lth-edit-tags" id="editTagBar">
+          <button type="button" class="lth-edit-tag is-active" data-edit-tag="All">All</button>
+          <button type="button" class="lth-edit-tag" data-edit-tag="Latheevah Women">Latheevah Women</button>
+          <button type="button" class="lth-edit-tag" data-edit-tag="Styling Notes">Styling Notes</button>
+          <button type="button" class="lth-edit-tag" data-edit-tag="Textiles">Textiles</button>
+        </div>
       </div>
     </section>
-    <section class="lth-container">
-      <div class="lth-journal-grid" id="journalGrid"></div>
+    <section class="lth-container" style="padding-bottom: var(--lth-section-space);">
+      <div class="lth-journal-grid lth-journal-grid--mag" id="journalGrid"></div>
     </section>
   </main>
 
@@ -5234,6 +6036,89 @@ body{font-size:16px;line-height:1.65}
   <button type="button" class="lth-welcome-tab" id="welcomeTab" aria-label="Open 10% off welcome offer">
     <span>Get 10% Off</span>
   </button>
+
+  <!-- Refined Sort & Filter Slide-Over Drawer -->
+  <div class="lth-overlay" id="filterOverlay" aria-hidden="true">
+    <div class="lth-drawer lth-filter-drawer" role="dialog" aria-modal="true" aria-label="Sort and Filter">
+      <div class="lth-drawer__head">
+        <div class="lth-drawer__title-group">
+          <span class="lth-drawer__title">Sort &amp; Filter</span>
+          <span class="lth-filter-badge" id="filterDrawerCount" style="display:none;">0</span>
+        </div>
+        <button class="lth-drawer__close" type="button" data-close="filterOverlay" aria-label="Close filters">
+          <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>
+        </button>
+      </div>
+
+      <div class="lth-drawer__body lth-filter-drawer__body">
+        <div class="lth-filter-section">
+          <p class="lth-filter-section__title">Sort By</p>
+          <div class="lth-sort-list" id="filterSortList">
+            <button type="button" class="lth-sort-opt is-active" data-filter-sort="featured"><span>Curated</span><span class="lth-sort-opt__dot"></span></button>
+            <button type="button" class="lth-sort-opt" data-filter-sort="price-asc"><span>Price: Low to High</span><span class="lth-sort-opt__dot"></span></button>
+            <button type="button" class="lth-sort-opt" data-filter-sort="price-desc"><span>Price: High to Low</span><span class="lth-sort-opt__dot"></span></button>
+          </div>
+        </div>
+
+        <div class="lth-filter-section">
+          <p class="lth-filter-section__title">Category</p>
+          <div class="lth-chip-grid" id="filterCatChips"></div>
+        </div>
+
+        <div class="lth-filter-section">
+          <p class="lth-filter-section__title">Colour</p>
+          <div class="lth-colour-grid" id="filterColourGrid">
+            <button type="button" class="lth-colour-opt is-active" data-filter-colour="All"><span class="lth-colour-dot lth-colour-dot--all"></span><span>All</span></button>
+            <button type="button" class="lth-colour-opt" data-filter-colour="Obsidian"><span class="lth-colour-dot" style="background:#16161A;"></span><span>Obsidian</span></button>
+            <button type="button" class="lth-colour-opt" data-filter-colour="Champagne"><span class="lth-colour-dot" style="background:#D9C9AE;"></span><span>Champagne</span></button>
+            <button type="button" class="lth-colour-opt" data-filter-colour="Olive"><span class="lth-colour-dot" style="background:#545E4A;"></span><span>Olive</span></button>
+            <button type="button" class="lth-colour-opt" data-filter-colour="Crimson"><span class="lth-colour-dot" style="background:#6E262E;"></span><span>Crimson</span></button>
+            <button type="button" class="lth-colour-opt" data-filter-colour="Navy"><span class="lth-colour-dot" style="background:#1F2A3C;"></span><span>Navy</span></button>
+          </div>
+        </div>
+
+        <div class="lth-filter-section">
+          <p class="lth-filter-section__title">UK Size</p>
+          <div class="lth-size-grid" id="filterSizeChips">
+            <button type="button" class="lth-size-box is-active" data-filter-size="All">All</button>
+            <button type="button" class="lth-size-box" data-filter-size="XS">XS</button>
+            <button type="button" class="lth-size-box" data-filter-size="S">S</button>
+            <button type="button" class="lth-size-box" data-filter-size="M">M</button>
+            <button type="button" class="lth-size-box" data-filter-size="L">L</button>
+            <button type="button" class="lth-size-box" data-filter-size="XL">XL</button>
+            <button type="button" class="lth-size-box" data-filter-size="One Size">One Size</button>
+          </div>
+        </div>
+
+        <div class="lth-filter-section">
+          <p class="lth-filter-section__title">Textile</p>
+          <div class="lth-chip-grid" id="filterFabricChips">
+            <button type="button" class="lth-chip is-active" data-filter-fabric="All">All Textiles</button>
+            <button type="button" class="lth-chip" data-filter-fabric="Nida Crepe">Nida Crepe</button>
+            <button type="button" class="lth-chip" data-filter-fabric="Modal">Beechwood Modal</button>
+            <button type="button" class="lth-chip" data-filter-fabric="Structured Cotton">Structured Cotton</button>
+            <button type="button" class="lth-chip" data-filter-fabric="Ponte Roma">Ponte Roma</button>
+            <button type="button" class="lth-chip" data-filter-fabric="Chiffon Safe">Magnetic Pins</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lth-drawer__foot lth-filter-drawer__foot">
+        <button type="button" class="lth-btn lth-btn--secondary" id="resetDrawerFiltersBtn"><span>Reset</span></button>
+        <button type="button" class="lth-btn lth-btn--primary" id="applyDrawerFiltersBtn" data-close="filterOverlay"><span id="applyDrawerLabel">View Pieces</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen PDP Image Lightbox -->
+  <div class="lth-overlay lth-overlay--center lth-lightbox-overlay" id="lightboxOverlay" aria-hidden="true">
+    <div class="lth-lightbox" role="dialog" aria-modal="true" aria-label="Expanded Product Image">
+      <button type="button" class="lth-lightbox__close" data-close="lightboxOverlay" aria-label="Close lightbox">
+        <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>
+      </button>
+      <img id="lightboxImg" src="" alt="Expanded garment view" />
+    </div>
+  </div>
 
   <div class="lth-toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -5909,21 +6794,80 @@ document.querySelectorAll('img[data-asset]').forEach(function(i){var u=window.__
   }
 
   let shopVisibleCount = 6;
+  let shopColourFilter = 'All';
+  let shopObserver = null;
+
+  const ALT_ASSETS = {
+    'LTH-ABY-001': 'lth-editorial-confidence.webp',
+    'LTH-ABY-002': 'lth-hero-campaign.webp',
+    'LTH-HIJ-001': 'lth-editorial-confidence.webp',
+    'LTH-SMC-001': 'lth-prod-trouser-navy.webp',
+    'LTH-SMC-002': 'lth-prod-trouser-crimson.webp',
+    'LTH-SMC-003': 'lth-editorial-confidence.webp',
+    'LTH-CRP-001': 'lth-atelier-workroom.webp',
+    'LTH-ACC-001': 'lth-prod-clips-sovereign.webp',
+    'LTH-ACC-002': 'lth-prod-pins-lumiere.webp',
+    'LTH-ACC-003': 'lth-prod-pins-cloud.webp'
+  };
+
+  // Per-Collection Dynamic In-Grid Editorial / Promo Tiles (mirrors Shopify Collection Metafield custom.in_grid_promos)
+  const COLLECTION_PROMOS = {
+    All: [
+      { slot: 1, style: 'cream', eyebrow: 'Need a <em>LITTLE HELP?</em>', copy: "Whether it's abaya length, sizing or bespoke tailoring, our Bradford Atelier is only a click away.", img: 'lth-interior-salon.jpg', cta: 'Book an <strong>ATELIER APPOINTMENT</strong>', nav: 'ATELIER' },
+      { slot: 4, style: 'full', heading: 'TWO FOR £80', sub: 'THE SMART CASUALS DUO', img: 'lth-prod-trouser-crimson.webp', cta: 'Shop <strong>NOW</strong>', cat: 'Smart Casuals' }
+    ],
+    Abayas: [
+      { slot: 1, style: 'cream', eyebrow: 'Custom <em>ABAYA LENGTHS</em>', copy: 'Between 52" and 60"? Our Darley Street seamstresses hem your abaya to the exact inch in 5–7 days.', img: 'lth-atelier-workroom.webp', cta: 'Book <strong>HEMMING</strong>', nav: 'ATELIER' }
+    ],
+    'Smart Casuals': [
+      { slot: 1, style: 'full', heading: 'TWO FOR £80', sub: 'AUTOMATIC DUO RATE IN BAG', img: 'lth-prod-trouser-palazzo.webp', cta: 'Explore <strong>ALL SEPARATES</strong>', nav: 'SHOP' }
+    ],
+    Hijabs: [
+      { slot: 0, style: 'full', heading: 'NO-SNAG PINS', sub: 'PAIR WITH BEECHWOOD MODAL', img: 'lth-prod-pins-cloud.webp', cta: 'Shop <strong>ACCESSORIES</strong>', cat: 'Accessories' }
+    ]
+  };
+
+  function getFilteredProducts() {
+    let list = PRODUCTS.filter((p) => {
+      const c = state.filters.category === 'All' || p.category === state.filters.category;
+      const f = state.filters.fabric === 'All' || p.fabric === state.filters.fabric;
+      const s = state.filters.size === 'All' || p.sizes.includes(state.filters.size);
+      const col =
+        shopColourFilter === 'All' ||
+        p.swatches.some((sw) => sw.name.toLowerCase().includes(shopColourFilter.toLowerCase()));
+      return c && f && s && col;
+    });
+    if (state.filters.sort === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
+    if (state.filters.sort === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
+    return list;
+  }
+
+  function updateFilterBadges(count) {
+    let active = 0;
+    if (state.filters.category !== 'All') active++;
+    if (state.filters.fabric !== 'All') active++;
+    if (state.filters.size !== 'All') active++;
+    if (shopColourFilter !== 'All') active++;
+    if (state.filters.sort !== 'featured') active++;
+
+    ['#filterBarCount', '#filterDrawerCount'].forEach((sel) => {
+      const el = $(sel);
+      if (!el) return;
+      el.textContent = String(active);
+      el.style.display = active > 0 ? 'inline-flex' : 'none';
+    });
+    if ($('#applyDrawerLabel')) {
+      $('#applyDrawerLabel').textContent = `View ${count} ${count === 1 ? 'Piece' : 'Pieces'}`;
+    }
+  }
 
   function renderShopGrid(resetPagination = false) {
     const grid = $('#shopGrid');
     if (!grid || grid.dataset.serverRendered === 'true') return;
     if (resetPagination) shopVisibleCount = 6;
 
-    let list = PRODUCTS.filter((p) => {
-      const c = state.filters.category === 'All' || p.category === state.filters.category;
-      const f = state.filters.fabric === 'All' || p.fabric === state.filters.fabric;
-      const s = state.filters.size === 'All' || p.sizes.includes(state.filters.size);
-      return c && f && s;
-    });
-
-    if (state.filters.sort === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
-    if (state.filters.sort === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
+    const list = getFilteredProducts();
+    updateFilterBadges(list.length);
 
     if ($('#shopPageTitle')) {
       $('#shopPageTitle').textContent = state.filters.category === 'All' ? 'The Collection' : state.filters.category;
@@ -5931,38 +6875,33 @@ document.querySelectorAll('img[data-asset]').forEach(function(i){var u=window.__
     if ($('#shopCrumbCat')) {
       $('#shopCrumbCat').textContent = state.filters.category === 'All' ? 'The Collection' : state.filters.category;
     }
-    if ($('#shopCountLabel')) {
-      $('#shopCountLabel').textContent = `${list.length} ${list.length === 1 ? 'Piece' : 'Pieces'}`;
-    }
-
-    const loadWrap = $('#shopLoadMoreWrap');
 
     if (!list.length) {
       grid.innerHTML = `
-        <div style="grid-column: 1 / -1; padding: 64px 24px; text-align: center;">
-          <p class="t-serif">No garments match your current filter selection.</p>
+        <div style="grid-column: 1 / -1; padding: 72px 24px; text-align: center;">
+          <p class="t-serif" style="font-size:19px;">No garments match your current filter selection.</p>
         </div>`;
-      if (loadWrap) loadWrap.innerHTML = '';
       return;
     }
 
     const visible = list.slice(0, shopVisibleCount);
+    const promos = COLLECTION_PROMOS[state.filters.category] || COLLECTION_PROMOS.All;
     const cards = [];
 
     visible.forEach((p, idx) => {
       const saved = state.wishlist.includes(p.id);
       const activeSw = p.swatches[p.activeSwatch] || p.swatches[0];
+      const altAsset = ALT_ASSETS[p.id] || 'lth-editorial-confidence.webp';
+
       cards.push(`
-        <article class="lth-product-cell">
-          <div class="lth-product-cell__media" data-pdp="${p.id}">
-            <img src="${assetUrl(p.asset)}" alt="${p.name}" />
+        <article class="lth-product-cell lth-product-cell--clean">
+          <div class="lth-product-cell__media lth-product-cell__media--swap" data-pdp="${p.id}">
+            <img class="lth-card-img lth-card-img--primary" src="${assetUrl(p.asset)}" alt="${p.name}" />
+            <img class="lth-card-img lth-card-img--secondary" src="${assetUrl(altAsset)}" alt="${p.name} alternate view" />
             ${p.duoDeal ? '<span class="lth-product-cell__tag">2 for £80</span>' : ''}
             <button type="button" class="lth-product-cell__wish ${saved ? 'is-saved' : ''}" data-wish="${p.id}" aria-label="${saved ? 'Saved' : 'Save piece'}">
               ${ICONS.bookmark}
             </button>
-            <div class="lth-product-cell__quickbar">
-              ${p.sizes.map((sz) => `<button type="button" class="lth-quick-size-btn" data-quick-add="${p.id}" data-size="${sz}">${sz}</button>`).join('')}
-            </div>
           </div>
           <div class="lth-product-cell__body">
             <div class="lth-product-cell__top">
@@ -5987,79 +6926,93 @@ document.querySelectorAll('img[data-asset]').forEach(function(i){var u=window.__
         </article>
       `);
 
-      // Interleaved Editorial / Service Promo Tile #1 (Image 2 style) after 2nd piece
-      if (idx === 1 && list.length >= 3) {
-        cards.push(`
-          <button type="button" class="lth-grid-promo lth-grid-promo--cream" data-nav="ATELIER">
-            <div class="lth-grid-promo__top">
-              <p class="lth-grid-promo__eyebrow">Need a <em>LITTLE HELP?</em></p>
-              <p class="lth-grid-promo__copy">Whether it&rsquo;s abaya length, sizing or bespoke tailoring, our Bradford Atelier is only a click away.</p>
-            </div>
-            <div class="lth-grid-promo__inset">
-              <img src="${assetUrl('lth-interior-salon.jpg')}" alt="Bradford Atelier Styling" />
-            </div>
-            <span class="lth-grid-promo__foot">Book an <strong>ATELIER APPOINTMENT</strong></span>
-          </button>
-        `);
-      }
-
-      // Interleaved Full-Bleed Campaign Offer Tile #2 (Image 3 style) after 5th piece
-      if (idx === 4 && list.length >= 6) {
-        cards.push(`
-          <button type="button" class="lth-grid-promo lth-grid-promo--full" data-shop-cat="Smart Casuals">
-            <img src="${assetUrl('lth-prod-trouser-crimson.webp')}" alt="Smart Casuals Two for £80 Duo" />
-            <div class="lth-grid-promo__veil"></div>
-            <div class="lth-grid-promo__center">
-              <span class="lth-grid-promo__display">TWO FOR &pound;80</span>
-              <span class="lth-grid-promo__sub">THE SMART CASUALS DUO</span>
-            </div>
-            <span class="lth-grid-promo__bottom-cta">Shop <strong>NOW</strong></span>
-          </button>
-        `);
-      }
+      // Inject collection-specific editorial/promo tile at configured slot
+      promos.forEach((pr) => {
+        if (pr.slot === idx) {
+          const actionAttr = pr.cat ? `data-shop-cat="${pr.cat}"` : `data-nav="${pr.nav}"`;
+          if (pr.style === 'cream') {
+            cards.push(`
+              <button type="button" class="lth-grid-promo lth-grid-promo--cream" ${actionAttr}>
+                <div class="lth-grid-promo__top">
+                  <p class="lth-grid-promo__eyebrow">${pr.eyebrow}</p>
+                  <p class="lth-grid-promo__copy">${pr.copy}</p>
+                </div>
+                <div class="lth-grid-promo__inset">
+                  <img src="${assetUrl(pr.img)}" alt="" />
+                </div>
+                <span class="lth-grid-promo__foot">${pr.cta}</span>
+              </button>
+            `);
+          } else {
+            cards.push(`
+              <button type="button" class="lth-grid-promo lth-grid-promo--full" ${actionAttr}>
+                <img src="${assetUrl(pr.img)}" alt="" />
+                <div class="lth-grid-promo__veil"></div>
+                <div class="lth-grid-promo__center">
+                  <span class="lth-grid-promo__display">${pr.heading}</span>
+                  <span class="lth-grid-promo__sub">${pr.sub}</span>
+                </div>
+                <span class="lth-grid-promo__bottom-cta">${pr.cta}</span>
+              </button>
+            `);
+          }
+        }
+      });
     });
 
     grid.innerHTML = cards.join('');
 
-    if (loadWrap) {
-      const pct = Math.round((visible.length / list.length) * 100);
-      loadWrap.innerHTML = `
-        <p class="lth-loadmore__count">Showing ${visible.length} of ${list.length} pieces</p>
-        <div class="lth-loadmore__bar"><span style="width:${pct}%"></span></div>
-        ${
-          visible.length < list.length
-            ? `<button type="button" class="lth-btn lth-btn--secondary" id="shopLoadMoreBtn"><span>Load More Pieces</span>${ICONS.arrowRight}</button>`
-            : ''
-        }
-      `;
-      const moreBtn = $('#shopLoadMoreBtn');
-      if (moreBtn) {
-        moreBtn.addEventListener('click', () => {
-          shopVisibleCount = list.length;
-          renderShopGrid(false);
-        });
-      }
+    // True Seamless Infinite Scroll via IntersectionObserver (zero Load More button)
+    const sentinel = $('#shopInfiniteSentinel');
+    if (shopObserver) shopObserver.disconnect();
+    if (sentinel && visible.length < list.length) {
+      shopObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries[0] && entries[0].isIntersecting) {
+            shopObserver.disconnect();
+            shopVisibleCount = Math.min(list.length, shopVisibleCount + 6);
+            renderShopGrid(false);
+          }
+        },
+        { rootMargin: '240px 0px' }
+      );
+      shopObserver.observe(sentinel);
     }
   }
 
+  let activeEditTag = 'All';
+
   function renderJournal() {
     const grid = $('#journalGrid');
-    if (!grid || grid.children.length > 0) return;
-    grid.innerHTML = ARTICLES.map(
-      (a) => `
-      <article class="lth-journal-card" data-article="${a.id}">
+    if (!grid) return;
+    const tagMap = {
+      'Material Study': 'Textiles',
+      'Wardrobe Architecture': 'Styling Notes',
+      'Workwear Notes': 'Styling Notes',
+      'Inside Bradford': 'Latheevah Women'
+    };
+    const items = ARTICLES.filter((a) => {
+      if (activeEditTag === 'All') return true;
+      const mapped = tagMap[a.cat] || a.cat;
+      return mapped === activeEditTag || a.cat === activeEditTag;
+    });
+    grid.innerHTML = items
+      .map(
+        (a) => `
+      <article class="lth-journal-card" data-article="${a.id}" style="cursor:pointer;">
         <div class="lth-journal-card__img">
           <img src="${assetUrl(a.asset)}" alt="${a.title}" loading="lazy" />
         </div>
         <div class="lth-journal-card__body">
-          <span class="t-eyebrow">${a.cat}</span>
+          <span class="t-eyebrow">${tagMap[a.cat] || a.cat}</span>
           <h3 class="t-serif" style="font-size: 24px; line-height: 1.28;">${a.title}</h3>
           <p style="font-size: 15.5px; color: var(--lth-ink-muted); line-height: 1.75;">${a.excerpt}</p>
-          <span class="t-label" style="margin-top: 6px; color: var(--lth-ink-primary);">Read Dispatch &rarr;</span>
+          <span class="lth-about__link" style="margin-top: 6px;">Read More</span>
         </div>
       </article>
     `
-    ).join('');
+      )
+      .join('');
   }
 
   function renderAtelier() {
@@ -6331,16 +7284,34 @@ document.querySelectorAll('img[data-asset]').forEach(function(i){var u=window.__
             <span>${p.name}</span>
           </nav>
 
-          <div class="lth-pdp-page__grid">
-            <div class="lth-pdp-gallery">
-              <div class="lth-pdp-gallery__item">
-                <img src="${assetUrl(p.asset)}" alt="${p.name} — Front View" />
+          <div class="lth-pdp-page__grid lth-pdp-page__grid--previewer">
+            <div class="lth-pdp-viewer" data-pdp-viewer>
+              <div class="lth-pdp-thumbs" id="pdpThumbRail" role="tablist" aria-label="Product gallery thumbnails">
+                ${[p.asset, ALT_ASSETS[p.id] || 'lth-editorial-confidence.webp', 'lth-atelier-workroom.webp', 'lth-interior-salon.jpg']
+                  .map(
+                    (imgFile, idx) => `
+                  <button type="button" class="lth-pdp-thumb ${idx === 0 ? 'is-active' : ''}" data-pdp-thumb="${idx}" data-pdp-src="${assetUrl(imgFile)}" aria-label="View image ${idx + 1}">
+                    <img src="${assetUrl(imgFile)}" alt="${p.name} view ${idx + 1}" />
+                  </button>`
+                  )
+                  .join('')}
               </div>
-              <div class="lth-pdp-gallery__item">
-                <img src="${assetUrl('lth-editorial-confidence.webp')}" alt="${p.name} — Drape &amp; Silhouette Detail" />
-              </div>
-              <div class="lth-pdp-gallery__item">
-                <img src="${assetUrl('lth-atelier-workroom.webp')}" alt="Bradford Atelier Finishing Detail" />
+              <div class="lth-pdp-stage">
+                <div class="lth-pdp-stage__frame">
+                  <img id="pdpMainImg" class="lth-pdp-stage__img" src="${assetUrl(p.asset)}" alt="${p.name}" />
+                  <button type="button" class="lth-pdp-stage__arrow lth-pdp-stage__arrow--prev" data-pdp-prev aria-label="Previous image">
+                    <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3.5L6 9l5.5 5.5"/></svg>
+                  </button>
+                  <button type="button" class="lth-pdp-stage__arrow lth-pdp-stage__arrow--next" data-pdp-next aria-label="Next image">
+                    <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 3.5L12 9l-5.5 5.5"/></svg>
+                  </button>
+                  <button type="button" class="lth-pdp-stage__expand" data-pdp-expand aria-label="Expand image">
+                    <svg class="lth-icon lth-icon--sm" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3h4v4M15 3l-5 5M7 15H3v-4M3 15l5-5"/></svg>
+                  </button>
+                  <div class="lth-pdp-stage__dots" role="tablist" aria-label="Slide indicators">
+                    ${[0, 1, 2, 3].map((i) => `<button type="button" class="lth-pdp-dot ${i === 0 ? 'is-active' : ''}" data-pdp-thumb="${i}" aria-label="Slide ${i + 1}"></button>`).join('')}
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -6524,6 +7495,25 @@ document.querySelectorAll('img[data-asset]').forEach(function(i){var u=window.__
   }
 
   window.__LTH_OPEN_PDP__ = openPDP;
+  window.addEventListener('lth:filter', (e) => {
+    const d = e.detail || {};
+    if (d.reset) {
+      state.filters = { category: 'All', fabric: 'All', size: 'All', sort: 'featured' };
+      shopColourFilter = 'All';
+    } else {
+      if (d.category !== undefined) state.filters.category = d.category;
+      if (d.fabric !== undefined) state.filters.fabric = d.fabric;
+      if (d.size !== undefined) state.filters.size = d.size;
+      if (d.sort !== undefined) state.filters.sort = d.sort;
+      if (d.colour !== undefined) shopColourFilter = d.colour;
+    }
+    renderShopGrid(true);
+  });
+  window.addEventListener('lth:edit-tag', (e) => {
+    activeEditTag = e.detail || 'All';
+    renderJournal();
+  });
+
 
   function openArticle(id) {
     const a = ARTICLES.find((x) => x.id === id);
@@ -7067,6 +8057,171 @@ document.querySelectorAll('img[data-asset]').forEach(function(i){var u=window.__
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV7);
   else initV7();
+})();
+
+/* ==========================================================================
+   v9 CONTROLLERS — Sort/Filter Drawer · PDP Gallery Previewer & Lightbox ·
+                    The Edit Category Filter Tags · Live Shopify Infinite Scroll
+   ========================================================================== */
+(function () {
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+  function initV9() {
+    // 1. Sort & Filter Slide-Over Drawer
+    const openFilterBtn = $('#openFilterDrawerBtn');
+    const filterOverlay = $('#filterOverlay');
+    const catChipsBox = $('#filterCatChips');
+
+    if (catChipsBox) {
+      const cats = ['All', 'Abayas', 'Hijabs', 'Smart Casuals', 'Tailoring', 'Accessories'];
+      catChipsBox.innerHTML = cats
+        .map((c) => `<button type="button" class="lth-chip ${c === 'All' ? 'is-active' : ''}" data-filter-cat="${c}">${c}</button>`)
+        .join('');
+    }
+
+    if (openFilterBtn && filterOverlay) {
+      openFilterBtn.addEventListener('click', () => {
+        filterOverlay.classList.add('is-open');
+        filterOverlay.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('is-locked');
+      });
+    }
+
+    // Delegated clicks inside Sort/Filter Drawer
+    if (filterOverlay) {
+      filterOverlay.addEventListener('click', (e) => {
+        const sortBtn = e.target.closest('[data-filter-sort]');
+        if (sortBtn) {
+          $$('[data-filter-sort]', filterOverlay).forEach((b) => b.classList.toggle('is-active', b === sortBtn));
+          window.dispatchEvent(new CustomEvent('lth:filter', { detail: { sort: sortBtn.dataset.filterSort } }));
+          return;
+        }
+        const catBtn = e.target.closest('[data-filter-cat]');
+        if (catBtn) {
+          $$('[data-filter-cat]', filterOverlay).forEach((b) => b.classList.toggle('is-active', b === catBtn));
+          window.dispatchEvent(new CustomEvent('lth:filter', { detail: { category: catBtn.dataset.filterCat } }));
+          return;
+        }
+        const colBtn = e.target.closest('[data-filter-colour]');
+        if (colBtn) {
+          $$('[data-filter-colour]', filterOverlay).forEach((b) => b.classList.toggle('is-active', b === colBtn));
+          window.dispatchEvent(new CustomEvent('lth:filter', { detail: { colour: colBtn.dataset.filterColour } }));
+          return;
+        }
+        const szBtn = e.target.closest('[data-filter-size]');
+        if (szBtn) {
+          $$('[data-filter-size]', filterOverlay).forEach((b) => b.classList.toggle('is-active', b === szBtn));
+          window.dispatchEvent(new CustomEvent('lth:filter', { detail: { size: szBtn.dataset.filterSize } }));
+          return;
+        }
+        const fabBtn = e.target.closest('[data-filter-fabric]');
+        if (fabBtn) {
+          $$('[data-filter-fabric]', filterOverlay).forEach((b) => b.classList.toggle('is-active', b === fabBtn));
+          window.dispatchEvent(new CustomEvent('lth:filter', { detail: { fabric: fabBtn.dataset.filterFabric } }));
+          return;
+        }
+        if (e.target.closest('#resetDrawerFiltersBtn')) {
+          $$('.is-active', filterOverlay).forEach((b) => b.classList.remove('is-active'));
+          $$('[data-filter-sort="featured"],[data-filter-cat="All"],[data-filter-colour="All"],[data-filter-size="All"],[data-filter-fabric="All"]', filterOverlay).forEach((b) => b.classList.add('is-active'));
+          window.dispatchEvent(new CustomEvent('lth:filter', { detail: { reset: true } }));
+        }
+      });
+    }
+
+    // 2. PDP Left-Thumbnail Gallery Previewer + Arrows + Dots + Lightbox
+    document.addEventListener('click', (e) => {
+      const viewer = e.target.closest('[data-pdp-viewer]');
+      if (!viewer) return;
+
+      const thumbs = $$('.lth-pdp-thumb', viewer);
+      const dots = $$('.lth-pdp-dot', viewer);
+      const mainImg = $('.lth-pdp-stage__img', viewer);
+      if (!mainImg || !thumbs.length) return;
+
+      const setSlide = (index) => {
+        const len = thumbs.length;
+        const safe = ((index % len) + len) % len;
+        const t = thumbs[safe];
+        const src = t.dataset.pdpSrc || (t.querySelector('img') && t.querySelector('img').src);
+        if (src) mainImg.src = src;
+        thumbs.forEach((b, i) => b.classList.toggle('is-active', i === safe));
+        dots.forEach((d, i) => d.classList.toggle('is-active', i === safe));
+      };
+
+      const thumbBtn = e.target.closest('[data-pdp-thumb]');
+      if (thumbBtn) {
+        setSlide(Number(thumbBtn.dataset.pdpThumb));
+        return;
+      }
+      if (e.target.closest('[data-pdp-prev]')) {
+        const cur = thumbs.findIndex((b) => b.classList.contains('is-active'));
+        setSlide((cur >= 0 ? cur : 0) - 1);
+        return;
+      }
+      if (e.target.closest('[data-pdp-next]')) {
+        const cur = thumbs.findIndex((b) => b.classList.contains('is-active'));
+        setSlide((cur >= 0 ? cur : 0) + 1);
+        return;
+      }
+      if (e.target.closest('[data-pdp-expand]') || e.target === mainImg) {
+        const lb = $('#lightboxOverlay');
+        const lbImg = $('#lightboxImg');
+        if (lb && lbImg) {
+          lbImg.src = mainImg.src;
+          lb.classList.add('is-open');
+          lb.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('is-locked');
+        }
+      }
+    });
+
+    // 3. The Edit Magazine Category Filter Tags
+    const editTagBar = $('#editTagBar');
+    if (editTagBar) {
+      editTagBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-edit-tag]');
+        if (!btn) return;
+        $$('[data-edit-tag]', editTagBar).forEach((b) => b.classList.toggle('is-active', b === btn));
+        window.dispatchEvent(new CustomEvent('lth:edit-tag', { detail: btn.dataset.editTag }));
+      });
+    }
+
+    // 4. Live Shopify Infinite Scroll (fetches paginate.next.url seamlessly)
+    const serverGrid = $('#shopGrid[data-server-rendered="true"]');
+    const sentinel = $('#shopInfiniteSentinel');
+    if (serverGrid && sentinel && serverGrid.dataset.nextUrl) {
+      let loading = false;
+      const io = new IntersectionObserver(
+        async (entries) => {
+          const nextUrl = serverGrid.dataset.nextUrl;
+          if (!entries[0].isIntersecting || loading || !nextUrl) return;
+          loading = true;
+          try {
+            const res = await fetch(nextUrl);
+            const html = await res.text();
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            const newGrid = doc.querySelector('#shopGrid');
+            if (newGrid) {
+              Array.from(newGrid.children).forEach((child) => serverGrid.appendChild(child));
+              serverGrid.dataset.nextUrl = newGrid.dataset.nextUrl || '';
+            } else {
+              serverGrid.dataset.nextUrl = '';
+            }
+          } catch (_) {
+            serverGrid.dataset.nextUrl = '';
+          }
+          loading = false;
+          if (!serverGrid.dataset.nextUrl) io.disconnect();
+        },
+        { rootMargin: '280px 0px' }
+      );
+      io.observe(sentinel);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV9);
+  else initV9();
 })();
 
 </script>

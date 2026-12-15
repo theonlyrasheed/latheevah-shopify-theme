@@ -1,4 +1,4 @@
-<!-- Full Editorial Single Product Page — Sticky Buy-Box, Modesty & Length Specs, Accordions, Sticky Add-to-Bag -->
+<!-- Editorial Single Product Page — Left-Thumbnail Gallery Previewer + Lightbox, Vertical Accordions, Sticky Add-to-Bag Bar -->
 <section class="lth-pdp-page" id="pdpPage">
   <div class="lth-container">
     <nav class="lth-crumb" aria-label="Breadcrumb">
@@ -9,23 +9,50 @@
       <span>{{ product.title }}</span>
     </nav>
 
-    <div class="lth-pdp-page__grid">
-      <!-- Left: Tall Multi-Frame Editorial Gallery -->
-      <div class="lth-pdp-gallery">
-        {% if product.images.size > 0 %}
-          {% for image in product.images %}
-            <div class="lth-pdp-gallery__item">
-              <img src="{{ image | image_url: width: 1200 }}" alt="{{ image.alt | default: product.title | escape }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+    <div class="lth-pdp-page__grid lth-pdp-page__grid--previewer">
+      <!-- Left: Vertical Thumbnail Rail + Main Portrait Stage (Image 2 Style) -->
+      <div class="lth-pdp-viewer" data-pdp-viewer>
+        <div class="lth-pdp-thumbs" role="tablist" aria-label="Product gallery thumbnails">
+          {% if product.images.size > 0 %}
+            {% for image in product.images %}
+              <button type="button" class="lth-pdp-thumb {% if forloop.first %}is-active{% endif %}" data-pdp-thumb="{{ forloop.index0 }}" aria-label="View image {{ forloop.index }}">
+                <img src="{{ image | image_url: width: 240 }}" alt="{{ image.alt | default: product.title | escape }}">
+              </button>
+            {% endfor %}
+          {% else %}
+            <button type="button" class="lth-pdp-thumb is-active" data-pdp-thumb="0" aria-label="View image 1">
+              <img src="{{ 'lth-prod-abaya-manaal.webp' | asset_url }}" alt="{{ product.title | escape }}">
+            </button>
+          {% endif %}
+        </div>
+
+        <div class="lth-pdp-stage">
+          <div class="lth-pdp-stage__frame">
+            <img
+              id="pdpMainImg"
+              class="lth-pdp-stage__img"
+              src="{% if product.featured_image %}{{ product.featured_image | image_url: width: 1400 }}{% else %}{{ 'lth-prod-abaya-manaal.webp' | asset_url }}{% endif %}"
+              alt="{{ product.title | escape }}"
+            >
+            <button type="button" class="lth-pdp-stage__arrow lth-pdp-stage__arrow--prev" data-pdp-prev aria-label="Previous image">
+              <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3.5L6 9l5.5 5.5"/></svg>
+            </button>
+            <button type="button" class="lth-pdp-stage__arrow lth-pdp-stage__arrow--next" data-pdp-next aria-label="Next image">
+              <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 3.5L12 9l-5.5 5.5"/></svg>
+            </button>
+            <button type="button" class="lth-pdp-stage__expand" data-pdp-expand aria-label="Expand image">
+              <svg class="lth-icon lth-icon--sm" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3h4v4M15 3l-5 5M7 15H3v-4M3 15l5-5"/></svg>
+            </button>
+            <div class="lth-pdp-stage__dots" role="tablist" aria-label="Slide indicators">
+              {% for image in product.images %}
+                <button type="button" class="lth-pdp-dot {% if forloop.first %}is-active{% endif %}" data-pdp-thumb="{{ forloop.index0 }}" aria-label="Slide {{ forloop.index }}"></button>
+              {% endfor %}
             </div>
-          {% endfor %}
-        {% else %}
-          <div class="lth-pdp-gallery__item">
-            <img src="{{ 'lth-prod-abaya-manaal.webp' | asset_url }}" alt="{{ product.title | escape }}">
           </div>
-        {% endif %}
+        </div>
       </div>
 
-      <!-- Right: Sticky Editorial Buy-Box -->
+      <!-- Right: Buy-Box with Vertical Accordions -->
       <div class="lth-pdp-buy">
         <div class="lth-pdp-buy__sticky">
           <div class="lth-pdp-buy__top">
@@ -77,12 +104,12 @@
           {% endform %}
 
           <ul class="lth-pdp-specs">
-            <li><strong>Fit &amp; Modesty:</strong> Full opacity tested in daylight; designed for effortless coverage without cling.</li>
-            <li><strong>Model Notes:</strong> Model is 5&prime;8&Prime; (173cm) wearing UK S (8&ndash;10).</li>
+            <li><strong>Fit &amp; Modesty:</strong> {{ product.metafields.custom.opacity_note | default: 'Full opacity tested in daylight; designed for effortless coverage without cling.' }}</li>
+            <li><strong>Model Notes:</strong> {{ product.metafields.custom.model_notes | default: "Model is 5'8\" (173cm) wearing UK S (8–10)." }}</li>
             <li><strong>Custom Hemming:</strong> Need a custom length? Our Bradford Atelier finishes hems in 5&ndash;7 working days.</li>
           </ul>
 
-          <!-- Structured Editorial Accordions -->
+          <!-- Vertical Accordions (Kept per user preference) -->
           <div class="lth-accordion">
             <details open>
               <summary><span>Description</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></summary>
@@ -91,11 +118,7 @@
             <details>
               <summary><span>Fabric &amp; Care</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></summary>
               <div class="lth-accordion__body">
-                <ul>
-                  <li>Cool gentle wash at 30&deg;C or dry clean for structured tailoring.</li>
-                  <li>Hang dry on wide-shouldered hanger; steam lightly on reverse.</li>
-                  <li>Selected for natural crease recovery across travel and long workdays.</li>
-                </ul>
+                {{ product.metafields.custom.fabric_care | default: '<ul><li>Cool gentle wash at 30°C or dry clean for structured tailoring.</li><li>Hang dry on wide-shouldered hanger; steam lightly on reverse.</li><li>Selected for natural crease recovery across travel and long workdays.</li></ul>' }}
               </div>
             </details>
             <details>
@@ -108,7 +131,7 @@
             <details>
               <summary><span>Delivery &amp; Returns</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></summary>
               <div class="lth-accordion__body">
-                <p>Complimentary UK Tracked Royal Mail on orders &pound;50+ (&pound;3.95 standard). 30-day returns on unworn pieces in original packaging.</p>
+                <p>Complimentary UK Tracked Royal Mail on orders &pound;50+ (&pound;3.95 standard). 30-day returns on unworn pieces in original packaging. <a href="/pages/client-care" style="color:var(--lth-gold-ink); text-decoration:underline;">Full Delivery &amp; Returns Guide &rarr;</a></p>
               </div>
             </details>
           </div>
@@ -117,7 +140,7 @@
     </div>
   </div>
 
-  <!-- Sticky Bottom Add-to-Bag Bar -->
+  <!-- Sticky Bottom Add-to-Bag Bar (Kept per Image 3) -->
   <div class="lth-sticky-bar" id="stickyPdpBar" aria-hidden="true">
     <div class="lth-container lth-sticky-bar__inner">
       <div class="lth-sticky-bar__info">

@@ -642,21 +642,80 @@
   }
 
   let shopVisibleCount = 6;
+  let shopColourFilter = 'All';
+  let shopObserver = null;
+
+  const ALT_ASSETS = {
+    'LTH-ABY-001': 'lth-editorial-confidence.webp',
+    'LTH-ABY-002': 'lth-hero-campaign.webp',
+    'LTH-HIJ-001': 'lth-editorial-confidence.webp',
+    'LTH-SMC-001': 'lth-prod-trouser-navy.webp',
+    'LTH-SMC-002': 'lth-prod-trouser-crimson.webp',
+    'LTH-SMC-003': 'lth-editorial-confidence.webp',
+    'LTH-CRP-001': 'lth-atelier-workroom.webp',
+    'LTH-ACC-001': 'lth-prod-clips-sovereign.webp',
+    'LTH-ACC-002': 'lth-prod-pins-lumiere.webp',
+    'LTH-ACC-003': 'lth-prod-pins-cloud.webp'
+  };
+
+  // Per-Collection Dynamic In-Grid Editorial / Promo Tiles (mirrors Shopify Collection Metafield custom.in_grid_promos)
+  const COLLECTION_PROMOS = {
+    All: [
+      { slot: 1, style: 'cream', eyebrow: 'Need a <em>LITTLE HELP?</em>', copy: "Whether it's abaya length, sizing or bespoke tailoring, our Bradford Atelier is only a click away.", img: 'lth-interior-salon.jpg', cta: 'Book an <strong>ATELIER APPOINTMENT</strong>', nav: 'ATELIER' },
+      { slot: 4, style: 'full', heading: 'TWO FOR £80', sub: 'THE SMART CASUALS DUO', img: 'lth-prod-trouser-crimson.webp', cta: 'Shop <strong>NOW</strong>', cat: 'Smart Casuals' }
+    ],
+    Abayas: [
+      { slot: 1, style: 'cream', eyebrow: 'Custom <em>ABAYA LENGTHS</em>', copy: 'Between 52" and 60"? Our Darley Street seamstresses hem your abaya to the exact inch in 5–7 days.', img: 'lth-atelier-workroom.webp', cta: 'Book <strong>HEMMING</strong>', nav: 'ATELIER' }
+    ],
+    'Smart Casuals': [
+      { slot: 1, style: 'full', heading: 'TWO FOR £80', sub: 'AUTOMATIC DUO RATE IN BAG', img: 'lth-prod-trouser-palazzo.webp', cta: 'Explore <strong>ALL SEPARATES</strong>', nav: 'SHOP' }
+    ],
+    Hijabs: [
+      { slot: 0, style: 'full', heading: 'NO-SNAG PINS', sub: 'PAIR WITH BEECHWOOD MODAL', img: 'lth-prod-pins-cloud.webp', cta: 'Shop <strong>ACCESSORIES</strong>', cat: 'Accessories' }
+    ]
+  };
+
+  function getFilteredProducts() {
+    let list = PRODUCTS.filter((p) => {
+      const c = state.filters.category === 'All' || p.category === state.filters.category;
+      const f = state.filters.fabric === 'All' || p.fabric === state.filters.fabric;
+      const s = state.filters.size === 'All' || p.sizes.includes(state.filters.size);
+      const col =
+        shopColourFilter === 'All' ||
+        p.swatches.some((sw) => sw.name.toLowerCase().includes(shopColourFilter.toLowerCase()));
+      return c && f && s && col;
+    });
+    if (state.filters.sort === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
+    if (state.filters.sort === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
+    return list;
+  }
+
+  function updateFilterBadges(count) {
+    let active = 0;
+    if (state.filters.category !== 'All') active++;
+    if (state.filters.fabric !== 'All') active++;
+    if (state.filters.size !== 'All') active++;
+    if (shopColourFilter !== 'All') active++;
+    if (state.filters.sort !== 'featured') active++;
+
+    ['#filterBarCount', '#filterDrawerCount'].forEach((sel) => {
+      const el = $(sel);
+      if (!el) return;
+      el.textContent = String(active);
+      el.style.display = active > 0 ? 'inline-flex' : 'none';
+    });
+    if ($('#applyDrawerLabel')) {
+      $('#applyDrawerLabel').textContent = `View ${count} ${count === 1 ? 'Piece' : 'Pieces'}`;
+    }
+  }
 
   function renderShopGrid(resetPagination = false) {
     const grid = $('#shopGrid');
     if (!grid || grid.dataset.serverRendered === 'true') return;
     if (resetPagination) shopVisibleCount = 6;
 
-    let list = PRODUCTS.filter((p) => {
-      const c = state.filters.category === 'All' || p.category === state.filters.category;
-      const f = state.filters.fabric === 'All' || p.fabric === state.filters.fabric;
-      const s = state.filters.size === 'All' || p.sizes.includes(state.filters.size);
-      return c && f && s;
-    });
-
-    if (state.filters.sort === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
-    if (state.filters.sort === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
+    const list = getFilteredProducts();
+    updateFilterBadges(list.length);
 
     if ($('#shopPageTitle')) {
       $('#shopPageTitle').textContent = state.filters.category === 'All' ? 'The Collection' : state.filters.category;
@@ -664,38 +723,33 @@
     if ($('#shopCrumbCat')) {
       $('#shopCrumbCat').textContent = state.filters.category === 'All' ? 'The Collection' : state.filters.category;
     }
-    if ($('#shopCountLabel')) {
-      $('#shopCountLabel').textContent = `${list.length} ${list.length === 1 ? 'Piece' : 'Pieces'}`;
-    }
-
-    const loadWrap = $('#shopLoadMoreWrap');
 
     if (!list.length) {
       grid.innerHTML = `
-        <div style="grid-column: 1 / -1; padding: 64px 24px; text-align: center;">
-          <p class="t-serif">No garments match your current filter selection.</p>
+        <div style="grid-column: 1 / -1; padding: 72px 24px; text-align: center;">
+          <p class="t-serif" style="font-size:19px;">No garments match your current filter selection.</p>
         </div>`;
-      if (loadWrap) loadWrap.innerHTML = '';
       return;
     }
 
     const visible = list.slice(0, shopVisibleCount);
+    const promos = COLLECTION_PROMOS[state.filters.category] || COLLECTION_PROMOS.All;
     const cards = [];
 
     visible.forEach((p, idx) => {
       const saved = state.wishlist.includes(p.id);
       const activeSw = p.swatches[p.activeSwatch] || p.swatches[0];
+      const altAsset = ALT_ASSETS[p.id] || 'lth-editorial-confidence.webp';
+
       cards.push(`
-        <article class="lth-product-cell">
-          <div class="lth-product-cell__media" data-pdp="${p.id}">
-            <img src="${assetUrl(p.asset)}" alt="${p.name}" />
+        <article class="lth-product-cell lth-product-cell--clean">
+          <div class="lth-product-cell__media lth-product-cell__media--swap" data-pdp="${p.id}">
+            <img class="lth-card-img lth-card-img--primary" src="${assetUrl(p.asset)}" alt="${p.name}" />
+            <img class="lth-card-img lth-card-img--secondary" src="${assetUrl(altAsset)}" alt="${p.name} alternate view" />
             ${p.duoDeal ? '<span class="lth-product-cell__tag">2 for £80</span>' : ''}
             <button type="button" class="lth-product-cell__wish ${saved ? 'is-saved' : ''}" data-wish="${p.id}" aria-label="${saved ? 'Saved' : 'Save piece'}">
               ${ICONS.bookmark}
             </button>
-            <div class="lth-product-cell__quickbar">
-              ${p.sizes.map((sz) => `<button type="button" class="lth-quick-size-btn" data-quick-add="${p.id}" data-size="${sz}">${sz}</button>`).join('')}
-            </div>
           </div>
           <div class="lth-product-cell__body">
             <div class="lth-product-cell__top">
@@ -720,79 +774,93 @@
         </article>
       `);
 
-      // Interleaved Editorial / Service Promo Tile #1 (Image 2 style) after 2nd piece
-      if (idx === 1 && list.length >= 3) {
-        cards.push(`
-          <button type="button" class="lth-grid-promo lth-grid-promo--cream" data-nav="ATELIER">
-            <div class="lth-grid-promo__top">
-              <p class="lth-grid-promo__eyebrow">Need a <em>LITTLE HELP?</em></p>
-              <p class="lth-grid-promo__copy">Whether it&rsquo;s abaya length, sizing or bespoke tailoring, our Bradford Atelier is only a click away.</p>
-            </div>
-            <div class="lth-grid-promo__inset">
-              <img src="${assetUrl('lth-interior-salon.jpg')}" alt="Bradford Atelier Styling" />
-            </div>
-            <span class="lth-grid-promo__foot">Book an <strong>ATELIER APPOINTMENT</strong></span>
-          </button>
-        `);
-      }
-
-      // Interleaved Full-Bleed Campaign Offer Tile #2 (Image 3 style) after 5th piece
-      if (idx === 4 && list.length >= 6) {
-        cards.push(`
-          <button type="button" class="lth-grid-promo lth-grid-promo--full" data-shop-cat="Smart Casuals">
-            <img src="${assetUrl('lth-prod-trouser-crimson.webp')}" alt="Smart Casuals Two for £80 Duo" />
-            <div class="lth-grid-promo__veil"></div>
-            <div class="lth-grid-promo__center">
-              <span class="lth-grid-promo__display">TWO FOR &pound;80</span>
-              <span class="lth-grid-promo__sub">THE SMART CASUALS DUO</span>
-            </div>
-            <span class="lth-grid-promo__bottom-cta">Shop <strong>NOW</strong></span>
-          </button>
-        `);
-      }
+      // Inject collection-specific editorial/promo tile at configured slot
+      promos.forEach((pr) => {
+        if (pr.slot === idx) {
+          const actionAttr = pr.cat ? `data-shop-cat="${pr.cat}"` : `data-nav="${pr.nav}"`;
+          if (pr.style === 'cream') {
+            cards.push(`
+              <button type="button" class="lth-grid-promo lth-grid-promo--cream" ${actionAttr}>
+                <div class="lth-grid-promo__top">
+                  <p class="lth-grid-promo__eyebrow">${pr.eyebrow}</p>
+                  <p class="lth-grid-promo__copy">${pr.copy}</p>
+                </div>
+                <div class="lth-grid-promo__inset">
+                  <img src="${assetUrl(pr.img)}" alt="" />
+                </div>
+                <span class="lth-grid-promo__foot">${pr.cta}</span>
+              </button>
+            `);
+          } else {
+            cards.push(`
+              <button type="button" class="lth-grid-promo lth-grid-promo--full" ${actionAttr}>
+                <img src="${assetUrl(pr.img)}" alt="" />
+                <div class="lth-grid-promo__veil"></div>
+                <div class="lth-grid-promo__center">
+                  <span class="lth-grid-promo__display">${pr.heading}</span>
+                  <span class="lth-grid-promo__sub">${pr.sub}</span>
+                </div>
+                <span class="lth-grid-promo__bottom-cta">${pr.cta}</span>
+              </button>
+            `);
+          }
+        }
+      });
     });
 
     grid.innerHTML = cards.join('');
 
-    if (loadWrap) {
-      const pct = Math.round((visible.length / list.length) * 100);
-      loadWrap.innerHTML = `
-        <p class="lth-loadmore__count">Showing ${visible.length} of ${list.length} pieces</p>
-        <div class="lth-loadmore__bar"><span style="width:${pct}%"></span></div>
-        ${
-          visible.length < list.length
-            ? `<button type="button" class="lth-btn lth-btn--secondary" id="shopLoadMoreBtn"><span>Load More Pieces</span>${ICONS.arrowRight}</button>`
-            : ''
-        }
-      `;
-      const moreBtn = $('#shopLoadMoreBtn');
-      if (moreBtn) {
-        moreBtn.addEventListener('click', () => {
-          shopVisibleCount = list.length;
-          renderShopGrid(false);
-        });
-      }
+    // True Seamless Infinite Scroll via IntersectionObserver (zero Load More button)
+    const sentinel = $('#shopInfiniteSentinel');
+    if (shopObserver) shopObserver.disconnect();
+    if (sentinel && visible.length < list.length) {
+      shopObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries[0] && entries[0].isIntersecting) {
+            shopObserver.disconnect();
+            shopVisibleCount = Math.min(list.length, shopVisibleCount + 6);
+            renderShopGrid(false);
+          }
+        },
+        { rootMargin: '240px 0px' }
+      );
+      shopObserver.observe(sentinel);
     }
   }
 
+  let activeEditTag = 'All';
+
   function renderJournal() {
     const grid = $('#journalGrid');
-    if (!grid || grid.children.length > 0) return;
-    grid.innerHTML = ARTICLES.map(
-      (a) => `
-      <article class="lth-journal-card" data-article="${a.id}">
+    if (!grid) return;
+    const tagMap = {
+      'Material Study': 'Textiles',
+      'Wardrobe Architecture': 'Styling Notes',
+      'Workwear Notes': 'Styling Notes',
+      'Inside Bradford': 'Latheevah Women'
+    };
+    const items = ARTICLES.filter((a) => {
+      if (activeEditTag === 'All') return true;
+      const mapped = tagMap[a.cat] || a.cat;
+      return mapped === activeEditTag || a.cat === activeEditTag;
+    });
+    grid.innerHTML = items
+      .map(
+        (a) => `
+      <article class="lth-journal-card" data-article="${a.id}" style="cursor:pointer;">
         <div class="lth-journal-card__img">
           <img src="${assetUrl(a.asset)}" alt="${a.title}" loading="lazy" />
         </div>
         <div class="lth-journal-card__body">
-          <span class="t-eyebrow">${a.cat}</span>
+          <span class="t-eyebrow">${tagMap[a.cat] || a.cat}</span>
           <h3 class="t-serif" style="font-size: 24px; line-height: 1.28;">${a.title}</h3>
           <p style="font-size: 15.5px; color: var(--lth-ink-muted); line-height: 1.75;">${a.excerpt}</p>
-          <span class="t-label" style="margin-top: 6px; color: var(--lth-ink-primary);">Read Dispatch &rarr;</span>
+          <span class="lth-about__link" style="margin-top: 6px;">Read More</span>
         </div>
       </article>
     `
-    ).join('');
+      )
+      .join('');
   }
 
   function renderAtelier() {
@@ -1064,16 +1132,34 @@
             <span>${p.name}</span>
           </nav>
 
-          <div class="lth-pdp-page__grid">
-            <div class="lth-pdp-gallery">
-              <div class="lth-pdp-gallery__item">
-                <img src="${assetUrl(p.asset)}" alt="${p.name} — Front View" />
+          <div class="lth-pdp-page__grid lth-pdp-page__grid--previewer">
+            <div class="lth-pdp-viewer" data-pdp-viewer>
+              <div class="lth-pdp-thumbs" id="pdpThumbRail" role="tablist" aria-label="Product gallery thumbnails">
+                ${[p.asset, ALT_ASSETS[p.id] || 'lth-editorial-confidence.webp', 'lth-atelier-workroom.webp', 'lth-interior-salon.jpg']
+                  .map(
+                    (imgFile, idx) => `
+                  <button type="button" class="lth-pdp-thumb ${idx === 0 ? 'is-active' : ''}" data-pdp-thumb="${idx}" data-pdp-src="${assetUrl(imgFile)}" aria-label="View image ${idx + 1}">
+                    <img src="${assetUrl(imgFile)}" alt="${p.name} view ${idx + 1}" />
+                  </button>`
+                  )
+                  .join('')}
               </div>
-              <div class="lth-pdp-gallery__item">
-                <img src="${assetUrl('lth-editorial-confidence.webp')}" alt="${p.name} — Drape &amp; Silhouette Detail" />
-              </div>
-              <div class="lth-pdp-gallery__item">
-                <img src="${assetUrl('lth-atelier-workroom.webp')}" alt="Bradford Atelier Finishing Detail" />
+              <div class="lth-pdp-stage">
+                <div class="lth-pdp-stage__frame">
+                  <img id="pdpMainImg" class="lth-pdp-stage__img" src="${assetUrl(p.asset)}" alt="${p.name}" />
+                  <button type="button" class="lth-pdp-stage__arrow lth-pdp-stage__arrow--prev" data-pdp-prev aria-label="Previous image">
+                    <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3.5L6 9l5.5 5.5"/></svg>
+                  </button>
+                  <button type="button" class="lth-pdp-stage__arrow lth-pdp-stage__arrow--next" data-pdp-next aria-label="Next image">
+                    <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 3.5L12 9l-5.5 5.5"/></svg>
+                  </button>
+                  <button type="button" class="lth-pdp-stage__expand" data-pdp-expand aria-label="Expand image">
+                    <svg class="lth-icon lth-icon--sm" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3h4v4M15 3l-5 5M7 15H3v-4M3 15l5-5"/></svg>
+                  </button>
+                  <div class="lth-pdp-stage__dots" role="tablist" aria-label="Slide indicators">
+                    ${[0, 1, 2, 3].map((i) => `<button type="button" class="lth-pdp-dot ${i === 0 ? 'is-active' : ''}" data-pdp-thumb="${i}" aria-label="Slide ${i + 1}"></button>`).join('')}
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -1257,6 +1343,25 @@
   }
 
   window.__LTH_OPEN_PDP__ = openPDP;
+  window.addEventListener('lth:filter', (e) => {
+    const d = e.detail || {};
+    if (d.reset) {
+      state.filters = { category: 'All', fabric: 'All', size: 'All', sort: 'featured' };
+      shopColourFilter = 'All';
+    } else {
+      if (d.category !== undefined) state.filters.category = d.category;
+      if (d.fabric !== undefined) state.filters.fabric = d.fabric;
+      if (d.size !== undefined) state.filters.size = d.size;
+      if (d.sort !== undefined) state.filters.sort = d.sort;
+      if (d.colour !== undefined) shopColourFilter = d.colour;
+    }
+    renderShopGrid(true);
+  });
+  window.addEventListener('lth:edit-tag', (e) => {
+    activeEditTag = e.detail || 'All';
+    renderJournal();
+  });
+
 
   function openArticle(id) {
     const a = ARTICLES.find((x) => x.id === id);
@@ -1800,4 +1905,169 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV7);
   else initV7();
+})();
+
+/* ==========================================================================
+   v9 CONTROLLERS — Sort/Filter Drawer · PDP Gallery Previewer & Lightbox ·
+                    The Edit Category Filter Tags · Live Shopify Infinite Scroll
+   ========================================================================== */
+(function () {
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+  function initV9() {
+    // 1. Sort & Filter Slide-Over Drawer
+    const openFilterBtn = $('#openFilterDrawerBtn');
+    const filterOverlay = $('#filterOverlay');
+    const catChipsBox = $('#filterCatChips');
+
+    if (catChipsBox) {
+      const cats = ['All', 'Abayas', 'Hijabs', 'Smart Casuals', 'Tailoring', 'Accessories'];
+      catChipsBox.innerHTML = cats
+        .map((c) => `<button type="button" class="lth-chip ${c === 'All' ? 'is-active' : ''}" data-filter-cat="${c}">${c}</button>`)
+        .join('');
+    }
+
+    if (openFilterBtn && filterOverlay) {
+      openFilterBtn.addEventListener('click', () => {
+        filterOverlay.classList.add('is-open');
+        filterOverlay.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('is-locked');
+      });
+    }
+
+    // Delegated clicks inside Sort/Filter Drawer
+    if (filterOverlay) {
+      filterOverlay.addEventListener('click', (e) => {
+        const sortBtn = e.target.closest('[data-filter-sort]');
+        if (sortBtn) {
+          $$('[data-filter-sort]', filterOverlay).forEach((b) => b.classList.toggle('is-active', b === sortBtn));
+          window.dispatchEvent(new CustomEvent('lth:filter', { detail: { sort: sortBtn.dataset.filterSort } }));
+          return;
+        }
+        const catBtn = e.target.closest('[data-filter-cat]');
+        if (catBtn) {
+          $$('[data-filter-cat]', filterOverlay).forEach((b) => b.classList.toggle('is-active', b === catBtn));
+          window.dispatchEvent(new CustomEvent('lth:filter', { detail: { category: catBtn.dataset.filterCat } }));
+          return;
+        }
+        const colBtn = e.target.closest('[data-filter-colour]');
+        if (colBtn) {
+          $$('[data-filter-colour]', filterOverlay).forEach((b) => b.classList.toggle('is-active', b === colBtn));
+          window.dispatchEvent(new CustomEvent('lth:filter', { detail: { colour: colBtn.dataset.filterColour } }));
+          return;
+        }
+        const szBtn = e.target.closest('[data-filter-size]');
+        if (szBtn) {
+          $$('[data-filter-size]', filterOverlay).forEach((b) => b.classList.toggle('is-active', b === szBtn));
+          window.dispatchEvent(new CustomEvent('lth:filter', { detail: { size: szBtn.dataset.filterSize } }));
+          return;
+        }
+        const fabBtn = e.target.closest('[data-filter-fabric]');
+        if (fabBtn) {
+          $$('[data-filter-fabric]', filterOverlay).forEach((b) => b.classList.toggle('is-active', b === fabBtn));
+          window.dispatchEvent(new CustomEvent('lth:filter', { detail: { fabric: fabBtn.dataset.filterFabric } }));
+          return;
+        }
+        if (e.target.closest('#resetDrawerFiltersBtn')) {
+          $$('.is-active', filterOverlay).forEach((b) => b.classList.remove('is-active'));
+          $$('[data-filter-sort="featured"],[data-filter-cat="All"],[data-filter-colour="All"],[data-filter-size="All"],[data-filter-fabric="All"]', filterOverlay).forEach((b) => b.classList.add('is-active'));
+          window.dispatchEvent(new CustomEvent('lth:filter', { detail: { reset: true } }));
+        }
+      });
+    }
+
+    // 2. PDP Left-Thumbnail Gallery Previewer + Arrows + Dots + Lightbox
+    document.addEventListener('click', (e) => {
+      const viewer = e.target.closest('[data-pdp-viewer]');
+      if (!viewer) return;
+
+      const thumbs = $$('.lth-pdp-thumb', viewer);
+      const dots = $$('.lth-pdp-dot', viewer);
+      const mainImg = $('.lth-pdp-stage__img', viewer);
+      if (!mainImg || !thumbs.length) return;
+
+      const setSlide = (index) => {
+        const len = thumbs.length;
+        const safe = ((index % len) + len) % len;
+        const t = thumbs[safe];
+        const src = t.dataset.pdpSrc || (t.querySelector('img') && t.querySelector('img').src);
+        if (src) mainImg.src = src;
+        thumbs.forEach((b, i) => b.classList.toggle('is-active', i === safe));
+        dots.forEach((d, i) => d.classList.toggle('is-active', i === safe));
+      };
+
+      const thumbBtn = e.target.closest('[data-pdp-thumb]');
+      if (thumbBtn) {
+        setSlide(Number(thumbBtn.dataset.pdpThumb));
+        return;
+      }
+      if (e.target.closest('[data-pdp-prev]')) {
+        const cur = thumbs.findIndex((b) => b.classList.contains('is-active'));
+        setSlide((cur >= 0 ? cur : 0) - 1);
+        return;
+      }
+      if (e.target.closest('[data-pdp-next]')) {
+        const cur = thumbs.findIndex((b) => b.classList.contains('is-active'));
+        setSlide((cur >= 0 ? cur : 0) + 1);
+        return;
+      }
+      if (e.target.closest('[data-pdp-expand]') || e.target === mainImg) {
+        const lb = $('#lightboxOverlay');
+        const lbImg = $('#lightboxImg');
+        if (lb && lbImg) {
+          lbImg.src = mainImg.src;
+          lb.classList.add('is-open');
+          lb.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('is-locked');
+        }
+      }
+    });
+
+    // 3. The Edit Magazine Category Filter Tags
+    const editTagBar = $('#editTagBar');
+    if (editTagBar) {
+      editTagBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-edit-tag]');
+        if (!btn) return;
+        $$('[data-edit-tag]', editTagBar).forEach((b) => b.classList.toggle('is-active', b === btn));
+        window.dispatchEvent(new CustomEvent('lth:edit-tag', { detail: btn.dataset.editTag }));
+      });
+    }
+
+    // 4. Live Shopify Infinite Scroll (fetches paginate.next.url seamlessly)
+    const serverGrid = $('#shopGrid[data-server-rendered="true"]');
+    const sentinel = $('#shopInfiniteSentinel');
+    if (serverGrid && sentinel && serverGrid.dataset.nextUrl) {
+      let loading = false;
+      const io = new IntersectionObserver(
+        async (entries) => {
+          const nextUrl = serverGrid.dataset.nextUrl;
+          if (!entries[0].isIntersecting || loading || !nextUrl) return;
+          loading = true;
+          try {
+            const res = await fetch(nextUrl);
+            const html = await res.text();
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            const newGrid = doc.querySelector('#shopGrid');
+            if (newGrid) {
+              Array.from(newGrid.children).forEach((child) => serverGrid.appendChild(child));
+              serverGrid.dataset.nextUrl = newGrid.dataset.nextUrl || '';
+            } else {
+              serverGrid.dataset.nextUrl = '';
+            }
+          } catch (_) {
+            serverGrid.dataset.nextUrl = '';
+          }
+          loading = false;
+          if (!serverGrid.dataset.nextUrl) io.disconnect();
+        },
+        { rootMargin: '280px 0px' }
+      );
+      io.observe(sentinel);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV9);
+  else initV9();
 })();

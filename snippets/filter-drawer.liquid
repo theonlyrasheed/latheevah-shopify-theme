@@ -1,0 +1,77 @@
+<!-- Editorial Slide-Over Sort & Filter Drawer (Colour Swatches, Size Chips, Textile Pills, Sort Radios) -->
+<div class="lth-overlay" id="filterOverlay" aria-hidden="true">
+  <div class="lth-drawer lth-filter-drawer" role="dialog" aria-modal="true" aria-label="Sort and Filter">
+    <div class="lth-drawer__head">
+      <div class="lth-drawer__title-group">
+        <span class="lth-drawer__title">Sort &amp; Filter</span>
+        <span class="lth-filter-badge" id="filterDrawerCount" style="display:none;">0</span>
+      </div>
+      <button class="lth-drawer__close" type="button" data-close="filterOverlay" aria-label="Close filters">
+        <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>
+      </button>
+    </div>
+
+    <div class="lth-drawer__body lth-filter-drawer__body">
+      <!-- Sort By -->
+      <div class="lth-filter-section">
+        <p class="lth-filter-section__title">Sort By</p>
+        <div class="lth-sort-list" id="filterSortList">
+          <button type="button" class="lth-sort-opt is-active" data-filter-sort="featured"><span>Curated</span><span class="lth-sort-opt__dot"></span></button>
+          <button type="button" class="lth-sort-opt" data-filter-sort="price-asc"><span>Price: Low to High</span><span class="lth-sort-opt__dot"></span></button>
+          <button type="button" class="lth-sort-opt" data-filter-sort="price-desc"><span>Price: High to Low</span><span class="lth-sort-opt__dot"></span></button>
+        </div>
+      </div>
+
+      <!-- Category -->
+      <div class="lth-filter-section">
+        <p class="lth-filter-section__title">Category</p>
+        <div class="lth-chip-grid" id="filterCatChips"></div>
+      </div>
+
+      <!-- Colour Swatches -->
+      <div class="lth-filter-section">
+        <p class="lth-filter-section__title">Colour</p>
+        <div class="lth-colour-grid" id="filterColourGrid">
+          <button type="button" class="lth-colour-opt is-active" data-filter-colour="All"><span class="lth-colour-dot lth-colour-dot--all"></span><span>All</span></button>
+          <button type="button" class="lth-colour-opt" data-filter-colour="Obsidian"><span class="lth-colour-dot" style="background:#16161A;"></span><span>Obsidian</span></button>
+          <button type="button" class="lth-colour-opt" data-filter-colour="Champagne"><span class="lth-colour-dot" style="background:#D9C9AE;"></span><span>Champagne</span></button>
+          <button type="button" class="lth-colour-opt" data-filter-colour="Olive"><span class="lth-colour-dot" style="background:#545E4A;"></span><span>Olive</span></button>
+          <button type="button" class="lth-colour-opt" data-filter-colour="Crimson"><span class="lth-colour-dot" style="background:#6E262E;"></span><span>Crimson</span></button>
+          <button type="button" class="lth-colour-opt" data-filter-colour="Navy"><span class="lth-colour-dot" style="background:#1F2A3C;"></span><span>Navy</span></button>
+        </div>
+      </div>
+
+      <!-- UK Size Chips -->
+      <div class="lth-filter-section">
+        <p class="lth-filter-section__title">UK Size</p>
+        <div class="lth-size-grid" id="filterSizeChips">
+          <button type="button" class="lth-size-box is-active" data-filter-size="All">All</button>
+          <button type="button" class="lth-size-box" data-filter-size="XS">XS</button>
+          <button type="button" class="lth-size-box" data-filter-size="S">S</button>
+          <button type="button" class="lth-size-box" data-filter-size="M">M</button>
+          <button type="button" class="lth-size-box" data-filter-size="L">L</button>
+          <button type="button" class="lth-size-box" data-filter-size="XL">XL</button>
+          <button type="button" class="lth-size-box" data-filter-size="One Size">One Size</button>
+        </div>
+      </div>
+
+      <!-- Textile -->
+      <div class="lth-filter-section">
+        <p class="lth-filter-section__title">Textile</p>
+        <div class="lth-chip-grid" id="filterFabricChips">
+          <button type="button" class="lth-chip is-active" data-filter-fabric="All">All Textiles</button>
+          <button type="button" class="lth-chip" data-filter-fabric="Nida Crepe">Nida Crepe</button>
+          <button type="button" class="lth-chip" data-filter-fabric="Modal">Beechwood Modal</button>
+          <button type="button" class="lth-chip" data-filter-fabric="Structured Cotton">Structured Cotton</button>
+          <button type="button" class="lth-chip" data-filter-fabric="Ponte Roma">Ponte Roma</button>
+          <button type="button" class="lth-chip" data-filter-fabric="Chiffon Safe">Magnetic Pins</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lth-drawer__foot lth-filter-drawer__foot">
+      <button type="button" class="lth-btn lth-btn--secondary" id="resetDrawerFiltersBtn"><span>Reset</span></button>
+      <button type="button" class="lth-btn lth-btn--primary" id="applyDrawerFiltersBtn" data-close="filterOverlay"><span id="applyDrawerLabel">View Pieces</span></button>
+    </div>
+  </div>
+</div>

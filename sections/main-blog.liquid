@@ -1,35 +1,45 @@
-<section class="lth-page-head">
+<!-- The Edit — Editorial Magazine with Category Filter Tags (Latheevah Women, Styling Notes, Textiles) -->
+<section class="lth-plp-head">
   <div class="lth-container">
-    <p class="t-eyebrow">The Edit &middot; Journal</p>
-    <h1 class="lth-page-head__title t-display">{{ blog.title | default: 'Style Notes & Guides' }}</h1>
+    <nav class="lth-crumb lth-crumb--center" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url | default: '/' }}">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ blog.title | default: 'The Edit' }}</span>
+    </nav>
+    <h1 class="lth-plp-head__title t-display">{{ blog.title | default: 'The Edit' }}</h1>
+    <p class="lth-plp-head__lede t-serif">Conversations with Latheevah women, textile notes from Bradford, and calm styling guides for real life.</p>
+    <div class="lth-edit-tags" id="editTagBar">
+      <a href="{{ blog.url | default: '/blogs/the-edit' }}" class="lth-edit-tag is-active">All</a>
+      <a href="{{ blog.url | default: '/blogs/the-edit' }}/tagged/latheevah-women" class="lth-edit-tag">Latheevah Women</a>
+      <a href="{{ blog.url | default: '/blogs/the-edit' }}/tagged/styling-notes" class="lth-edit-tag">Styling Notes</a>
+      <a href="{{ blog.url | default: '/blogs/the-edit' }}/tagged/textiles" class="lth-edit-tag">Textiles</a>
+    </div>
   </div>
 </section>
 
-<section class="lth-container">
-  <div class="lth-journal-grid" id="journalGrid">
-    {% if blog != blank and blog.articles_count > 0 %}
-      {% for article in blog.articles %}
-        <a href="{{ article.url }}" class="lth-journal-card">
-          <div class="lth-journal-card__img">
-            {% if article.image %}
-              <img src="{{ article.image | image_url: width: 1000 }}" alt="{{ article.title | escape }}" loading="lazy">
-            {% endif %}
-          </div>
-          <div class="lth-journal-card__body">
-            <span class="t-eyebrow">{{ article.tags.first | default: 'The Edit' }}</span>
-            <h2 class="t-display" style="font-size: 22px; line-height: 1.25;">{{ article.title }}</h2>
-            <p class="t-serif" style="font-size: 17px; color: var(--lth-ink-muted);">{{ article.excerpt_or_content | strip_html | truncatewords: 24 }}</p>
-            <span class="t-label" style="margin-top: 8px; color: var(--lth-gold-ink);">Read Story &rarr;</span>
-          </div>
+<section class="lth-container" style="padding-bottom: var(--lth-section-space);">
+  <div class="lth-journal-grid lth-journal-grid--mag" id="journalGrid">
+    {% for article in blog.articles %}
+      <article class="lth-article-card">
+        <a href="{{ article.url }}" class="lth-article-card__img">
+          {% if article.image %}
+            <img src="{{ article.image | image_url: width: 900 }}" alt="{{ article.title | escape }}" loading="lazy">
+          {% endif %}
         </a>
-      {% endfor %}
-    {% endif %}
+        <div class="lth-article-card__body">
+          <span class="t-eyebrow">{{ article.tags.first | default: 'The Edit' }}</span>
+          <h2 class="lth-article-card__title"><a href="{{ article.url }}">{{ article.title }}</a></h2>
+          <p class="lth-article-card__excerpt">{{ article.excerpt_or_content | strip_html | truncate: 150 }}</p>
+          <a href="{{ article.url }}" class="lth-about__link">Read More</a>
+        </div>
+      </article>
+    {% endfor %}
   </div>
 </section>
 
 {% schema %}
 {
-  "name": "The Edit Journal",
+  "name": "The Edit Magazine",
   "settings": []
 }
 {% endschema %}

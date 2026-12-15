@@ -1,84 +1,153 @@
-<section class="lth-hero" style="border-bottom: var(--lth-hairline) solid var(--lth-border-light);">
-  <div class="lth-hero__stage">
-    <div class="lth-hero__engraving-wrap" aria-hidden="true">
-      <img
-        class="lth-hero__engraving"
-        data-hero-engraving
-        src="{{ 'lth-salon-engraving.webp' | asset_url }}"
-        alt=""
-      >
-      <div class="lth-hero__engraving-veil"></div>
+<!-- Magazine-Style About / Our House Page (8-Band Alternating White & Warm-Stone Rhythm) -->
+<article class="lth-about">
+  <!-- Band 1: 50/50 Hero Split -->
+  <section class="lth-about__split lth-about__split--hero">
+    <div class="lth-about__media">
+      {% if section.settings.hero_image != blank %}
+        <img src="{{ section.settings.hero_image | image_url: width: 1400 }}" alt="Latheevah Bradford House">
+      {% else %}
+        <img src="{{ 'lth-editorial-confidence.webp' | asset_url }}" alt="Latheevah Bradford House">
+      {% endif %}
     </div>
-
-    <div class="lth-hero__copy">
-      <p class="t-eyebrow" data-hero>Bradford &middot; Est. 2025</p>
-      <h1 class="lth-hero__title t-display" data-hero>
-        <span>DRESSED WITH</span>
-        <span>INTENTION</span>
-      </h1>
-      <p class="lth-hero__by t-quote" data-hero>Built to last.</p>
-      {% render 'lth-divider', attr: 'data-hero' %}
-      <p class="lth-hero__tagline t-serif" data-hero>
-        Latheevah is a modest fashion studio for the woman who dresses with purpose — not trend.
-      </p>
+    <div class="lth-about__panel">
+      <p class="t-eyebrow">{{ section.settings.hero_eyebrow | default: 'Welcome to Latheevah' }}</p>
+      <h1 class="lth-about__display">{{ section.settings.hero_heading | default: 'REFINED. MODEST. ENDURING.' }}</h1>
+      <p class="lth-about__body">{{ section.settings.hero_p1 | default: 'Founded in Bradford in 2025, Latheevah was created for the woman whose standard of dress never compromises between modesty, structure, and modern authority.' }}</p>
+      <p class="lth-about__body">{{ section.settings.hero_p2 | default: 'From matte Korean Nida abayas and beechwood modal hijabs to architectural Ponte Roma tailoring, every piece is cut in West Yorkshire for opacity, ease, and multi-year longevity.' }}</p>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="lth-studio">
-  <div class="lth-container">
-    <div class="lth-studio__grid">
-      <div data-reveal>
-        <p class="t-eyebrow">Our Story</p>
-        <h2 class="t-display" style="font-size: clamp(28px, 3.4vw, 42px); margin: 12px 0 24px;">Where we began.</h2>
-        <p class="lth-studio__prose t-serif">
-          We launched Latheevah in 2025 with a single conviction: that modest dressing deserves the same standard of design, fabric, and attention that any luxury fashion house would give its work.
-        </p>
-        <p class="lth-studio__prose" style="font-size: 15.5px;">
-          We are not a fast fashion brand with a modest filter applied. We are a studio — built from the ground up around the specific needs of the modern modest woman.
-        </p>
-        <p class="lth-studio__prose" style="font-size: 15.5px;">
-          Based in Bradford, we operate as a considered, independent label — incorporated in 2025 and building for the long term. Not chasing seasons. Building something that will still be here in twenty years.
-        </p>
+  <!-- Band 2: Warm-Stone Asymmetric Band + 3-Frame Vertical Triptych -->
+  <section class="lth-about__band lth-about__band--tint">
+    <div class="lth-container lth-about__asym">
+      <div class="lth-about__copy">
+        <p class="t-eyebrow">Material Discipline</p>
+        <h2 class="lth-about__h2">MODERN MODESTY EVERY DAY</h2>
+        <p class="lth-about__body">Every bolt in our textile library — Korean Nida crepe, Lenzing beechwood modal, structured cotton twill, and compact Ponte Roma — is daylight-tested for opacity, cool hand-feel, and natural crease recovery.</p>
+        <a href="/collections/all" class="lth-about__link">Explore the Collection</a>
       </div>
+      <div class="lth-about__triptych">
+        <img src="{{ 'lth-prod-abaya-manaal.webp' | asset_url }}" alt="Matte Korean Nida Crepe" loading="lazy">
+        <img src="{{ 'lth-prod-hijab-zaytoon.webp' | asset_url }}" alt="Beechwood Modal Hijab" loading="lazy">
+        <img src="{{ 'lth-prod-blazer-ponte.webp' | asset_url }}" alt="Ponte Roma Tailoring" loading="lazy">
+      </div>
+    </div>
+  </section>
 
-      <div class="lth-matted-frame" data-reveal>
-        <div class="lth-matted-frame__inner">
-          <img src="{{ 'lth-interior-salon.jpg' | asset_url }}" alt="Bradford Studio Salon" loading="lazy">
+  <!-- Band 3: White Asymmetric Band (Large Portrait Left · Heading + 2 Inset Portraits Right) -->
+  <section class="lth-about__band">
+    <div class="lth-container lth-about__moments">
+      <div class="lth-about__moments-main">
+        <img src="{{ 'lth-prod-abaya-fatimah.webp' | asset_url }}" alt="The Fatimah Champagne Abaya" loading="lazy">
+      </div>
+      <div class="lth-about__moments-right">
+        <div>
+          <p class="t-eyebrow">Proportion &amp; Presence</p>
+          <h2 class="lth-about__h2">THE MOMENTS THAT MATTER</h2>
+          <p class="lth-about__body">Whether stepping into a morning boardroom, travelling across time zones, or gathering with family at dusk, our silhouettes move with quiet composure — never clinging, never shouting.</p>
+          <a href="/pages/lookbook" class="lth-about__link">View the Lookbook</a>
+        </div>
+        <div class="lth-about__insets">
+          <img src="{{ 'lth-prod-trouser-crimson.webp' | asset_url }}" alt="Crimson Dusk Tailored Trouser" loading="lazy">
+          <img src="{{ 'lth-prod-trouser-navy.webp' | asset_url }}" alt="Midnight Slate Trouser" loading="lazy">
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="lth-dark-band">
-  <img class="lth-dark-band__engraving" src="{{ 'lth-hero-engraving-gold.webp' | asset_url }}" alt="" loading="lazy" aria-hidden="true">
-  <div class="lth-container">
-    <p class="t-eyebrow t-eyebrow--on-dark">What We Stand For</p>
-    <h2 class="t-display" style="font-size: clamp(28px, 3.6vw, 46px); margin-top: 12px;">Three Non-Negotiable Pillars</h2>
-    <div class="lth-pillars-grid">
-      <div class="lth-pillar-cell">
-        <span class="lth-pillar-cell__num">01</span>
-        <h3 class="lth-pillar-cell__title">Intentional Craftsmanship</h3>
-        <p class="lth-pillar-cell__text">Nothing in our collection is here by accident. Every fabric, cut, and seam is assessed against a single question: does this serve the woman wearing it?</p>
-      </div>
-      <div class="lth-pillar-cell">
-        <span class="lth-pillar-cell__num">02</span>
-        <h3 class="lth-pillar-cell__title">Structured Elegance</h3>
-        <p class="lth-pillar-cell__text">Elegance is not decoration. It is structure — the way a garment holds its shape through a long day and carries itself without effort.</p>
-      </div>
-      <div class="lth-pillar-cell">
-        <span class="lth-pillar-cell__num">03</span>
-        <h3 class="lth-pillar-cell__title">Longevity Over Trend</h3>
-        <p class="lth-pillar-cell__text">We do not design for disposable seasons. A Latheevah piece should remain in your wardrobe five years from now looking as composed as day one.</p>
+  <!-- Band 4: Full-Width 16:9 Brand Film / Autoplay Video Band -->
+  <section class="lth-about__band lth-about__band--tint">
+    <div class="lth-container">
+      <div class="lth-about__film">
+        {% if section.settings.brand_video != blank %}
+          {{ section.settings.brand_video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: true }}
+        {% else %}
+          <video autoplay muted loop playsinline poster="{{ 'lth-hero-campaign.webp' | asset_url }}">
+            <source src="{{ 'lth-hero-demo.mp4' | asset_url }}" type="video/mp4">
+          </video>
+        {% endif %}
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- Band 5: Centred Philosophy Statement -->
+  <section class="lth-about__band lth-about__center">
+    <div class="lth-container">
+      <p class="t-eyebrow">Our Standard</p>
+      <h2 class="lth-about__h2">IN GOOD COMPANY</h2>
+      <p class="lth-about__body lth-about__body--center">We build for the next twenty years, not disposable micro-seasons. Every seam is finished to be worn, altered, and treasured — backed by our own Darley Street workroom.</p>
+      <a href="/blogs/the-edit" class="lth-about__link">Read The Edit Journal</a>
+    </div>
+  </section>
+
+  <!-- Band 6: 50/50 Workroom Mosaic Split -->
+  <section class="lth-about__split lth-about__band--tint">
+    <div class="lth-about__mosaic">
+      <img src="{{ 'lth-atelier-workroom.webp' | asset_url }}" alt="Bradford Atelier Workroom" loading="lazy">
+      <img src="{{ 'lth-interior-salon.jpg' | asset_url }}" alt="Darley Street Salon" loading="lazy">
+      <img src="{{ 'lth-prod-pins-cloud.webp' | asset_url }}" alt="Magnetic Hijab Hardware" loading="lazy">
+      <img src="{{ 'lth-prod-trouser-palazzo.webp' | asset_url }}" alt="Tailored Palazzo" loading="lazy">
+      <img src="{{ 'lth-atelier-wide.webp' | asset_url }}" alt="Cutting Table" loading="lazy">
+      <img src="{{ 'lth-hero-campaign.webp' | asset_url }}" alt="Latheevah Campaign" loading="lazy">
+    </div>
+    <div class="lth-about__panel">
+      <p class="t-eyebrow">54 Darley Street &middot; Bradford</p>
+      <h2 class="lth-about__h2">CRAFTED IN OUR WORKROOM</h2>
+      <p class="lth-about__body">Our in-house Bradford Atelier is open to every client — whether adjusting the length of a new Latheevah abaya or tailoring a cherished piece from your existing wardrobe in 5&ndash;7 working days.</p>
+      <a href="/pages/atelier" class="lth-about__link">Explore Bradford Atelier</a>
+    </div>
+  </section>
+
+  <!-- Band 7: 50/50 Founder Note & Pull-Quote -->
+  <section class="lth-about__split">
+    <div class="lth-about__panel">
+      <p class="t-eyebrow">The House Note</p>
+      <h2 class="lth-about__h2">WHY WE STARTED</h2>
+      <blockquote class="lth-about__quote">&ldquo;We are not in a rush. Enduring garments never are — they are drafted to serve the woman who wears them with calm authority.&rdquo;</blockquote>
+      <p class="lth-about__sig">&mdash; Latheevah House, Bradford</p>
+      <p class="lth-about__body">What began as a search for modest tailoring that didn&rsquo;t ask women to choose between coverage and cut has grown into an independent Yorkshire house grounded in cloth, craft, and quiet confidence.</p>
+    </div>
+    <div class="lth-about__media">
+      <img src="{{ 'lth-interior-salon.jpg' | asset_url }}" alt="Latheevah Bradford Studio" loading="lazy">
+    </div>
+  </section>
+
+  <!-- Band 8: 4-Column Discover More Strip -->
+  <section class="lth-about__band lth-about__band--tint">
+    <div class="lth-container">
+      <h2 class="lth-about__discover-title t-display">Discover More</h2>
+      <div class="lth-about__discover-grid">
+        <a href="/collections/all" class="lth-about__dcard">
+          <div class="lth-about__dcard-img"><img src="{{ 'lth-prod-abaya-manaal.webp' | asset_url }}" alt="Shop Collection" loading="lazy"></div>
+          <span>Shop the Collection</span>
+        </a>
+        <a href="/pages/atelier" class="lth-about__dcard">
+          <div class="lth-about__dcard-img"><img src="{{ 'lth-atelier-workroom.webp' | asset_url }}" alt="Bradford Atelier" loading="lazy"></div>
+          <span>Bradford Atelier</span>
+        </a>
+        <a href="/pages/client-care" class="lth-about__dcard">
+          <div class="lth-about__dcard-img"><img src="{{ 'lth-prod-trouser-crimson.webp' | asset_url }}" alt="Client Care" loading="lazy"></div>
+          <span>Delivery &amp; Client Care</span>
+        </a>
+        <a href="/pages/contact" class="lth-about__dcard">
+          <div class="lth-about__dcard-img"><img src="{{ 'lth-interior-salon.jpg' | asset_url }}" alt="Visit Bradford Studio" loading="lazy"></div>
+          <span>Visit Darley Street</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</article>
 
 {% schema %}
 {
-  "name": "About Studio Page",
-  "settings": []
+  "name": "About Page (Magazine)",
+  "settings": [
+    { "type": "image_picker", "id": "hero_image", "label": "Hero Portrait" },
+    { "type": "text", "id": "hero_eyebrow", "label": "Hero Eyebrow", "default": "Welcome to Latheevah" },
+    { "type": "text", "id": "hero_heading", "label": "Hero Heading", "default": "REFINED. MODEST. ENDURING." },
+    { "type": "textarea", "id": "hero_p1", "label": "Intro Paragraph 1" },
+    { "type": "textarea", "id": "hero_p2", "label": "Intro Paragraph 2" },
+    { "type": "video", "id": "brand_video", "label": "Optional Brand Film Video" }
+  ]
 }
 {% endschema %}

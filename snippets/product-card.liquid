@@ -1,37 +1,37 @@
-{% comment %}
-  Hairline-Bordered Architectural Product Cell
-  Expects: product (Shopify product drop)
-{% endcomment %}
-{% assign is_duo = false %}
-{% if product.tags contains 'duo-deal' or product.type == 'Smart Casuals' %}
-  {% assign is_duo = true %}
-{% endif %}
-
-<article class="lth-product-cell">
-  <a href="{{ product.url }}" class="lth-product-cell__media">
-    {% if product.featured_image %}
-      <img
-        src="{{ product.featured_image | image_url: width: 900 }}"
-        alt="{{ product.featured_image.alt | default: product.title | escape }}"
-        width="600"
-        height="800"
-        loading="lazy"
-      >
+<!-- Refined Editorial Product Card with Secondary Image / Video Hover Swap -->
+{% assign second_media = product.media[1] %}
+<article class="lth-product-cell lth-product-cell--clean">
+  <a href="{{ product.url }}" class="lth-product-cell__media lth-product-cell__media--swap">
+    <img
+      class="lth-card-img lth-card-img--primary"
+      src="{{ product.featured_image | image_url: width: 900 }}"
+      alt="{{ product.featured_image.alt | default: product.title | escape }}"
+      loading="lazy"
+    >
+    {% if second_media != blank %}
+      {% if second_media.media_type == 'video' %}
+        {{ second_media | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, class: 'lth-card-img lth-card-img--secondary' }}
+      {% else %}
+        <img
+          class="lth-card-img lth-card-img--secondary"
+          src="{{ second_media | image_url: width: 900 }}"
+          alt="{{ product.title | escape }} alternate view"
+          loading="lazy"
+        >
+      {% endif %}
     {% endif %}
-    {% if is_duo %}
-      <span class="lth-product-cell__tag">2 for £80</span>
+    {% if product.tags contains 'duo-deal' %}
+      <span class="lth-product-cell__tag">2 for &pound;80</span>
     {% endif %}
   </a>
 
   <div class="lth-product-cell__body">
     <div class="lth-product-cell__top">
-      <h3 class="lth-product-cell__name">
-        <a href="{{ product.url }}">{{ product.title }}</a>
-      </h3>
+      <a href="{{ product.url }}" class="lth-product-cell__name">{{ product.title }}</a>
       <span class="lth-product-cell__price">{{ product.price | money }}</span>
     </div>
-    <p class="lth-product-cell__fabric">
-      {{ product.metafields.custom.fabric | default: product.type }}
-    </p>
+    {% if product.variants.size > 1 %}
+      <p class="lth-product-cell__fabric">{{ product.type | default: 'Latheevah Archive' }}</p>
+    {% endif %}
   </div>
 </article>

@@ -287,14 +287,15 @@
           <div>
             <ul class="lth-mega__links lth-mega__links--editorial">
               <li><button type="button" data-nav="ABOUT">About Latheevah</button></li>
-              <li><button type="button" data-nav="EDIT">The Lookbook &amp; Edit</button></li>
+              <li><button type="button" data-nav="LOOKBOOK">The Lookbook</button></li>
+              <li><button type="button" data-nav="EDIT">The Edit Magazine</button></li>
               <li><button type="button" data-nav="ATELIER">Bradford Atelier</button></li>
               <li><button type="button" data-nav="CONTACT">Darley Street Studio</button></li>
-              <li><button type="button" data-toast="Complimentary UK Tracked Royal Mail £50+ · 30-day returns">Client Care &amp; Ordering</button></li>
+              <li><button type="button" data-nav="CLIENTCARE">Client Care &amp; Ordering</button></li>
             </ul>
           </div>
           <div class="lth-mega__cards lth-mega__cards--3">
-            <button type="button" class="lth-mega__card" data-nav="EDIT">
+            <button type="button" class="lth-mega__card" data-nav="LOOKBOOK">
               <div class="lth-mega__card-img lth-mega__card-img--tall"><img data-asset="lth-editorial-confidence.webp" src="../assets/lth-editorial-confidence.webp" alt="The Lookbook" /></div>
               <span class="lth-mega__card-title">The Lookbook</span>
             </button>
@@ -572,81 +573,46 @@
   <!-- TEMPLATE: templates/collection.json (SHOP)                            -->
   <!-- ===================================================================== -->
   <main class="lth-view" id="view-SHOP">
-    <section class="lth-page-head lth-page-head--editorial">
+    <section class="lth-plp-head">
       <div class="lth-container">
-        <nav class="lth-crumb" aria-label="Breadcrumb">
+        <nav class="lth-crumb lth-crumb--center" aria-label="Breadcrumb">
           <button type="button" data-nav="HOME">Home</button>
           <span aria-hidden="true">/</span>
           <span id="shopCrumbCat">The Collection</span>
         </nav>
-        <div class="lth-page-head__row">
-          <div>
-            <h2 class="lth-page-head__title t-display" id="shopPageTitle">The Collection</h2>
-            <p class="lth-page-head__lede t-serif">
-              From architectural Korean Nida abayas and structured Ponte Roma tailoring to everyday Smart Casuals &mdash; cut for opacity and composure.
-            </p>
-          </div>
-          <div class="lth-shop-meta">
-            <span class="t-label" style="color: var(--lth-ink-muted);" id="shopCountLabel">10 Pieces</span>
-            <div class="lth-density" role="group" aria-label="Grid density">
-              <button type="button" class="lth-density__btn" data-grid-cols="2" aria-label="2 columns" title="2 columns">
-                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="5.5" height="12"/><rect x="9" y="2" width="5.5" height="12"/></svg>
-              </button>
-              <button type="button" class="lth-density__btn is-active" data-grid-cols="4" aria-label="4 columns" title="4 columns">
-                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="2.6" height="12"/><rect x="4.8" y="2" width="2.6" height="12"/><rect x="8.6" y="2" width="2.6" height="12"/><rect x="12.4" y="2" width="2.6" height="12"/></svg>
-              </button>
-            </div>
-            <div class="lth-select-wrap">
-              <select id="shopSort" class="lth-select" aria-label="Sort products">
-                <option value="featured">Sort: Curated</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-              </select>
-              <svg class="lth-select-wrap__caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
-            </div>
-          </div>
-        </div>
+        <h2 class="lth-plp-head__title t-display" id="shopPageTitle">The Collection</h2>
+        <p class="lth-plp-head__lede t-serif">
+          From architectural Korean Nida abayas and structured Ponte Roma tailoring to everyday Smart Casuals &mdash; cut for opacity and composure.
+        </p>
       </div>
     </section>
 
-    <section class="lth-shop-toolbar">
-      <div class="lth-shop-toolbar__row">
-        <div class="lth-filter-group" id="categoryTabs"></div>
-
-        <div class="lth-filter-group">
-          <div class="lth-select-wrap">
-            <select id="fabricFilter" class="lth-select" aria-label="Filter by textile">
-              <option value="All">Textile: All</option>
-              <option value="Nida Crepe">Nida Crepe</option>
-              <option value="Modal">Beechwood Modal</option>
-              <option value="Structured Cotton">Structured Cotton</option>
-              <option value="Ponte Roma">Ponte Roma</option>
-              <option value="Chiffon Safe">Magnetic Hardware</option>
-            </select>
-            <svg class="lth-select-wrap__caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
+    <!-- Minimal Single-Row Bar (Image 1 Style: View [4][2] left · Sort/Filter right) -->
+    <section class="lth-plp-bar">
+      <div class="lth-container lth-plp-bar__inner">
+        <div class="lth-plp-bar__left">
+          <span class="lth-plp-bar__label">View</span>
+          <div class="lth-density lth-density--bare" role="group" aria-label="Grid density">
+            <button type="button" class="lth-density__btn is-active" data-grid-cols="4" aria-label="4 columns" title="4 columns">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="2.6" height="12"/><rect x="4.8" y="2" width="2.6" height="12"/><rect x="8.6" y="2" width="2.6" height="12"/><rect x="12.4" y="2" width="2.6" height="12"/></svg>
+            </button>
+            <button type="button" class="lth-density__btn" data-grid-cols="2" aria-label="2 columns" title="2 columns">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="5.5" height="12"/><rect x="9" y="2" width="5.5" height="12"/></svg>
+            </button>
           </div>
-
-          <div class="lth-select-wrap">
-            <select id="sizeFilter" class="lth-select" aria-label="Filter by size">
-              <option value="All">Size: All</option>
-              <option value="XS">XS</option>
-              <option value="S">S</option>
-              <option value="M">M</option>
-              <option value="L">L</option>
-              <option value="XL">XL</option>
-              <option value="One Size">One Size</option>
-            </select>
-            <svg class="lth-select-wrap__caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
-          </div>
-
-          <button class="lth-filter-tab" type="button" id="clearFiltersBtn">Reset</button>
         </div>
+
+        <button type="button" class="lth-plp-bar__filter" id="openFilterDrawerBtn">
+          <span>Sort / Filter</span>
+          <span class="lth-filter-badge" id="filterBarCount" style="display:none;">0</span>
+        </button>
       </div>
     </section>
 
     <section class="lth-container">
       <div class="lth-product-grid lth-product-grid--4" id="shopGrid"></div>
-      <div class="lth-loadmore" id="shopLoadMoreWrap"></div>
+      <!-- Silent Infinite Scroll Sentinel (Zero Load More button or count bar) -->
+      <div class="lth-infinite-sentinel" id="shopInfiniteSentinel" aria-hidden="true"></div>
     </section>
   </main>
 
@@ -658,99 +624,294 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- TEMPLATE: templates/page.about.json (OUR HOUSE — Custom Salon Plate)  -->
+  <!-- TEMPLATE: templates/page.about.json (8-BAND MAGAZINE ABOUT PAGE)      -->
   <!-- ===================================================================== -->
   <main class="lth-view" id="view-ABOUT">
-    <section class="lth-hero" style="border-bottom: var(--lth-hairline) solid var(--lth-border-light);">
-      <div class="lth-hero__stage">
-        <div class="lth-hero__engraving-wrap" aria-hidden="true">
-          <img
-            class="lth-hero__engraving"
-            data-hero-engraving
-            data-asset="lth-salon-engraving.webp"
-            src="../assets/lth-salon-engraving.webp"
-            alt=""
-          />
-          <div class="lth-hero__engraving-veil"></div>
+    <article class="lth-about">
+      <section class="lth-about__split lth-about__split--hero">
+        <div class="lth-about__media">
+          <img data-asset="lth-editorial-confidence.webp" src="../assets/lth-editorial-confidence.webp" alt="Latheevah Bradford House" />
         </div>
-
-        <div class="lth-hero__copy">
-          <p class="t-eyebrow" data-hero>Our House &middot; Est. 2025</p>
-          <h2 class="lth-hero__title t-display" data-hero>
-            <span>DRESSED WITH</span>
-            <span>INTENTION</span>
-          </h2>
-          <p class="lth-hero__by t-quote" data-hero>Built to last.</p>
-          <div class="lth-divider" data-hero>
-            <span class="lth-divider__rule"></span>
-            <span class="lth-divider__diamond"></span>
-            <span class="lth-divider__rule"></span>
-          </div>
-          <p class="lth-hero__tagline t-serif" data-hero>
-            Latheevah is an independent Bradford modest fashion studio dedicated to permanence, proportion, and quiet composure.
-          </p>
+        <div class="lth-about__panel">
+          <p class="t-eyebrow">Welcome to Latheevah</p>
+          <h1 class="lth-about__display">REFINED. MODEST. ENDURING.</h1>
+          <p class="lth-about__body">Founded in Bradford in 2025, Latheevah was created for the woman whose standard of dress never compromises between modesty, structure, and modern authority.</p>
+          <p class="lth-about__body">From matte Korean Nida abayas and beechwood modal hijabs to architectural Ponte Roma tailoring, every piece is cut in West Yorkshire for opacity, ease, and multi-year longevity.</p>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="lth-studio">
-      <div class="lth-container">
-        <div class="lth-studio__grid">
-          <div data-reveal>
-            <p class="t-eyebrow">Provenance</p>
-            <h2 class="t-serif" style="font-size: clamp(28px, 3.4vw, 42px); margin: 10px 0 22px;">Where we began.</h2>
-            <p class="lth-studio__prose t-serif">
-              We established Latheevah in 2025 around a straightforward conviction: modest dressing deserves the exact standard of pattern-cutting, cloth selection, and interior finishing that any heritage luxury house gives its work.
-            </p>
-            <p class="lth-studio__prose" style="font-size: 15.5px; line-height: 1.85;">
-              Working from Darley Street in Bradford, every garment is conceived alongside an operational alterations workroom — ensuring proportion is never left to chance.
-            </p>
+      <section class="lth-about__band lth-about__band--tint">
+        <div class="lth-container lth-about__asym">
+          <div class="lth-about__copy">
+            <p class="t-eyebrow">Material Discipline</p>
+            <h2 class="lth-about__h2">MODERN MODESTY EVERY DAY</h2>
+            <p class="lth-about__body">Every bolt in our textile library &mdash; Korean Nida crepe, Lenzing beechwood modal, structured cotton twill, and compact Ponte Roma &mdash; is daylight-tested for opacity, cool hand-feel, and natural crease recovery.</p>
+            <button type="button" class="lth-about__link" data-nav="SHOP">Explore the Collection</button>
           </div>
+          <div class="lth-about__triptych">
+            <img data-asset="lth-prod-abaya-manaal.webp" src="../assets/lth-prod-abaya-manaal.webp" alt="Matte Korean Nida Crepe" />
+            <img data-asset="lth-prod-hijab-zaytoon.webp" src="../assets/lth-prod-hijab-zaytoon.webp" alt="Beechwood Modal Hijab" />
+            <img data-asset="lth-prod-blazer-ponte.webp" src="../assets/lth-prod-blazer-ponte.webp" alt="Ponte Roma Tailoring" />
+          </div>
+        </div>
+      </section>
 
-          <div class="lth-matted-frame" data-reveal>
-            <div class="lth-matted-frame__inner">
-              <img data-asset="lth-interior-salon.jpg" src="../assets/lth-interior-salon.jpg" alt="Bradford Studio Salon" />
+      <section class="lth-about__band">
+        <div class="lth-container lth-about__moments">
+          <div class="lth-about__moments-main">
+            <img data-asset="lth-prod-abaya-fatimah.webp" src="../assets/lth-prod-abaya-fatimah.webp" alt="The Fatimah Champagne Abaya" />
+          </div>
+          <div class="lth-about__moments-right">
+            <div>
+              <p class="t-eyebrow">Proportion &amp; Presence</p>
+              <h2 class="lth-about__h2">THE MOMENTS THAT MATTER</h2>
+              <p class="lth-about__body">Whether stepping into a morning boardroom, travelling across time zones, or gathering with family at dusk, our silhouettes move with quiet composure &mdash; never clinging, never shouting.</p>
+              <button type="button" class="lth-about__link" data-nav="LOOKBOOK">View the Lookbook</button>
+            </div>
+            <div class="lth-about__insets">
+              <img data-asset="lth-prod-trouser-crimson.webp" src="../assets/lth-prod-trouser-crimson.webp" alt="Crimson Dusk Tailored Trouser" />
+              <img data-asset="lth-prod-trouser-navy.webp" src="../assets/lth-prod-trouser-navy.webp" alt="Midnight Slate Trouser" />
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="lth-dark-band">
-      <img class="lth-dark-band__engraving" data-asset="lth-hero-engraving-gold.webp" src="../assets/lth-hero-engraving-gold.webp" alt="" aria-hidden="true" />
-      <div class="lth-container">
-        <p class="t-eyebrow t-eyebrow--on-dark">House Standards</p>
-        <h2 class="t-display" style="font-size: clamp(26px, 3.2vw, 42px); margin-top: 10px;">Three Non-Negotiable Commitments</h2>
-        <div class="lth-pillars-grid">
-          <div class="lth-pillar-cell">
-            <h3 class="lth-pillar-cell__title">Intentional Craftsmanship</h3>
-            <p class="lth-pillar-cell__text">Nothing enters our archive by accident. Every seam allowance, cuff opening, and lining weight is tested against real daily movement.</p>
-          </div>
-          <div class="lth-pillar-cell">
-            <h3 class="lth-pillar-cell__title">Structured Composure</h3>
-            <p class="lth-pillar-cell__text">True elegance is architectural — the way a shoulder line or wide-leg break holds its poise from morning commute through evening.</p>
-          </div>
-          <div class="lth-pillar-cell">
-            <h3 class="lth-pillar-cell__title">Longevity Over Season</h3>
-            <p class="lth-pillar-cell__text">A Latheevah piece is drafted to remain in active rotation five years from today looking as composed as the morning it was unboxed.</p>
+      <section class="lth-about__band lth-about__band--tint">
+        <div class="lth-container">
+          <div class="lth-about__film">
+            <video autoplay muted loop playsinline data-poster-asset="lth-hero-campaign.webp" poster="../assets/lth-hero-campaign.webp">
+              <source src="../assets/lth-hero-demo.mp4" type="video/mp4" />
+            </video>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section class="lth-about__band lth-about__center">
+        <div class="lth-container">
+          <p class="t-eyebrow">Our Standard</p>
+          <h2 class="lth-about__h2">IN GOOD COMPANY</h2>
+          <p class="lth-about__body lth-about__body--center">We build for the next twenty years, not disposable micro-seasons. Every seam is finished to be worn, altered, and treasured &mdash; backed by our own Darley Street workroom.</p>
+          <button type="button" class="lth-about__link" data-nav="EDIT">Read The Edit Magazine</button>
+        </div>
+      </section>
+
+      <section class="lth-about__split lth-about__band--tint">
+        <div class="lth-about__mosaic">
+          <img data-asset="lth-atelier-workroom.webp" src="../assets/lth-atelier-workroom.webp" alt="Bradford Atelier Workroom" />
+          <img data-asset="lth-interior-salon.jpg" src="../assets/lth-interior-salon.jpg" alt="Darley Street Salon" />
+          <img data-asset="lth-prod-pins-cloud.webp" src="../assets/lth-prod-pins-cloud.webp" alt="Magnetic Hijab Hardware" />
+          <img data-asset="lth-prod-trouser-palazzo.webp" src="../assets/lth-prod-trouser-palazzo.webp" alt="Tailored Palazzo" />
+          <img data-asset="lth-atelier-wide.webp" src="../assets/lth-atelier-wide.webp" alt="Cutting Table" />
+          <img data-asset="lth-hero-campaign.webp" src="../assets/lth-hero-campaign.webp" alt="Latheevah Campaign" />
+        </div>
+        <div class="lth-about__panel">
+          <p class="t-eyebrow">54 Darley Street &middot; Bradford</p>
+          <h2 class="lth-about__h2">CRAFTED IN OUR WORKROOM</h2>
+          <p class="lth-about__body">Our in-house Bradford Atelier is open to every client &mdash; whether adjusting the length of a new Latheevah abaya or tailoring a cherished piece from your existing wardrobe in 5&ndash;7 working days.</p>
+          <button type="button" class="lth-about__link" data-nav="ATELIER">Explore Bradford Atelier</button>
+        </div>
+      </section>
+
+      <section class="lth-about__split">
+        <div class="lth-about__panel">
+          <p class="t-eyebrow">The House Note</p>
+          <h2 class="lth-about__h2">WHY WE STARTED</h2>
+          <blockquote class="lth-about__quote">&ldquo;We are not in a rush. Enduring garments never are &mdash; they are drafted to serve the woman who wears them with calm authority.&rdquo;</blockquote>
+          <p class="lth-about__sig">&mdash; Latheevah House, Bradford</p>
+          <p class="lth-about__body">What began as a search for modest tailoring that didn&rsquo;t ask women to choose between coverage and cut has grown into an independent Yorkshire house grounded in cloth, craft, and quiet confidence.</p>
+        </div>
+        <div class="lth-about__media">
+          <img data-asset="lth-interior-salon.jpg" src="../assets/lth-interior-salon.jpg" alt="Latheevah Bradford Studio" />
+        </div>
+      </section>
+
+      <section class="lth-about__band lth-about__band--tint">
+        <div class="lth-container">
+          <h2 class="lth-about__discover-title t-display">Discover More</h2>
+          <div class="lth-about__discover-grid">
+            <button type="button" class="lth-about__dcard" data-nav="SHOP">
+              <div class="lth-about__dcard-img"><img data-asset="lth-prod-abaya-manaal.webp" src="../assets/lth-prod-abaya-manaal.webp" alt="Shop Collection" /></div>
+              <span>Shop the Collection</span>
+            </button>
+            <button type="button" class="lth-about__dcard" data-nav="ATELIER">
+              <div class="lth-about__dcard-img"><img data-asset="lth-atelier-workroom.webp" src="../assets/lth-atelier-workroom.webp" alt="Bradford Atelier" /></div>
+              <span>Bradford Atelier</span>
+            </button>
+            <button type="button" class="lth-about__dcard" data-nav="CLIENTCARE">
+              <div class="lth-about__dcard-img"><img data-asset="lth-prod-trouser-crimson.webp" src="../assets/lth-prod-trouser-crimson.webp" alt="Client Care" /></div>
+              <span>Delivery &amp; Client Care</span>
+            </button>
+            <button type="button" class="lth-about__dcard" data-nav="CONTACT">
+              <div class="lth-about__dcard-img"><img data-asset="lth-interior-salon.jpg" src="../assets/lth-interior-salon.jpg" alt="Visit Bradford Studio" /></div>
+              <span>Visit Darley Street</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </article>
   </main>
 
   <!-- ===================================================================== -->
-  <!-- TEMPLATE: templates/blog.json (THE EDIT)                              -->
+  <!-- TEMPLATE: templates/page.lookbook.json (SHOPPABLE LOOKBOOK)           -->
+  <!-- ===================================================================== -->
+  <main class="lth-view" id="view-LOOKBOOK">
+    <article class="lth-lookbook-page">
+      <section class="lth-plp-head">
+        <div class="lth-container">
+          <nav class="lth-crumb lth-crumb--center" aria-label="Breadcrumb">
+            <button type="button" data-nav="HOME">Home</button>
+            <span aria-hidden="true">/</span>
+            <span>The Lookbook</span>
+          </nav>
+          <h2 class="lth-plp-head__title t-display">The Lookbook</h2>
+          <div class="lth-lb-chapters">
+            <a href="#lb-ch1">[01] Architectural Nida</a>
+            <a href="#lb-ch2">[02] Smart Casuals Duo</a>
+            <a href="#lb-ch3">[03] Behind the Atelier</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="lth-lb-chapter" id="lb-ch1">
+        <div class="lth-container lth-lb-chapter__grid">
+          <div class="lth-lb-chapter__media"><img data-asset="lth-prod-abaya-manaal.webp" src="../assets/lth-prod-abaya-manaal.webp" alt="Architectural Nida Abayas" /></div>
+          <div class="lth-lb-chapter__copy">
+            <span class="t-eyebrow">[01] Autumn / Winter</span>
+            <h2 class="lth-about__h2">ARCHITECTURAL NIDA</h2>
+            <p class="lth-about__body">Cut from high-density Korean matte Nida crepe that glides in motion without static or cling. Designed to anchor your wardrobe from morning departures to evening gatherings.</p>
+            <button type="button" class="lth-about__link" data-shop-cat="Abayas">Shop Abayas</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="lth-lb-chapter lth-about__band--tint" id="lb-ch2">
+        <div class="lth-container lth-lb-chapter__grid lth-lb-chapter__grid--rev">
+          <div class="lth-lb-chapter__media"><img data-asset="lth-prod-trouser-crimson.webp" src="../assets/lth-prod-trouser-crimson.webp" alt="Smart Casuals Duo" /></div>
+          <div class="lth-lb-chapter__copy">
+            <span class="t-eyebrow">[02] Everyday Separates</span>
+            <h2 class="lth-about__h2">THE ART OF LAYERING</h2>
+            <p class="lth-about__body">Structured cotton-twill wide-leg trousers and compact Ponte Roma longline blazers engineered to pair effortlessly &mdash; any two Smart Casuals for &pound;80 automatically in your bag.</p>
+            <button type="button" class="lth-about__link" data-shop-cat="Smart Casuals">Shop Smart Casuals Duo</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="lth-lb-chapter" id="lb-ch3">
+        <div class="lth-container lth-lb-chapter__grid">
+          <div class="lth-lb-chapter__media"><img data-asset="lth-atelier-workroom.webp" src="../assets/lth-atelier-workroom.webp" alt="Bradford Atelier Workroom" /></div>
+          <div class="lth-lb-chapter__copy">
+            <span class="t-eyebrow">[03] 54 Darley Street</span>
+            <h2 class="lth-about__h2">BEHIND THE ATELIER</h2>
+            <p class="lth-about__body">Every hem, cuff, and shoulder line can be refined in-house by our Bradford seamstresses. Quoted openly before we begin, pressed and returned in 5&ndash;7 working days.</p>
+            <button type="button" class="lth-about__link" data-nav="ATELIER">Explore Bradford Atelier</button>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- TEMPLATE: templates/page.client-care.json (CLIENT CARE & ORDERING)    -->
+  <!-- ===================================================================== -->
+  <main class="lth-view" id="view-CLIENTCARE">
+    <article class="lth-care">
+      <section class="lth-plp-head">
+        <div class="lth-container">
+          <nav class="lth-crumb lth-crumb--center" aria-label="Breadcrumb">
+            <button type="button" data-nav="HOME">Home</button>
+            <span aria-hidden="true">/</span>
+            <span>Client Care &amp; Ordering</span>
+          </nav>
+          <h2 class="lth-plp-head__title t-display">Ordering with Latheevah</h2>
+          <p class="lth-plp-head__lede t-serif">Everything you need to know about UK &amp; international delivery, 30-day returns, UK sizing, and Bradford Atelier alterations &mdash; in one calm place.</p>
+        </div>
+      </section>
+
+      <section class="lth-container lth-care__wrap">
+        <div class="lth-care__grid">
+          <aside class="lth-care__nav">
+            <p class="t-eyebrow">Quick Sections</p>
+            <ul>
+              <li><a href="#care-delivery">UK &amp; International Delivery</a></li>
+              <li><a href="#care-returns">30-Day Returns &amp; Refunds</a></li>
+              <li><a href="#care-sizing">UK Sizing &amp; Abaya Lengths</a></li>
+              <li><a href="#care-atelier">Bradford Atelier Alterations</a></li>
+            </ul>
+            <div class="lth-care__desk">
+              <p class="t-eyebrow">Direct Studio Desk</p>
+              <p>54 Darley Street, Suite E<br />Bradford, BD1 3HN</p>
+              <p><a href="mailto:hello@latheevah.com">hello@latheevah.com</a><br />0333 220 2440</p>
+              <p class="lth-care__hours">Mon &ndash; Fri &middot; 09:00 &ndash; 17:00 GMT</p>
+            </div>
+          </aside>
+
+          <div class="lth-care__content">
+            <div class="lth-care__block" id="care-delivery">
+              <h2 class="lth-about__h2">DELIVERY TIMES &amp; COSTS</h2>
+              <table class="lth-size-table">
+                <thead><tr><th>Destination</th><th>Service</th><th>Timeframe</th><th>Cost</th></tr></thead>
+                <tbody>
+                  <tr><td>United Kingdom (&pound;50+)</td><td>Tracked Royal Mail 48</td><td>2 &ndash; 4 working days</td><td>Complimentary</td></tr>
+                  <tr><td>United Kingdom (Under &pound;50)</td><td>Tracked Royal Mail 48</td><td>2 &ndash; 4 working days</td><td>&pound;3.95</td></tr>
+                  <tr><td>United Kingdom Express</td><td>Tracked Royal Mail 24</td><td>1 &ndash; 2 working days</td><td>&pound;6.95</td></tr>
+                  <tr><td>Europe &amp; International</td><td>Tracked Courier (DDP)</td><td>4 &ndash; 7 working days</td><td>Calculated at checkout</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="lth-care__block" id="care-returns">
+              <h2 class="lth-about__h2">RETURNS &amp; REFUNDS</h2>
+              <div class="lth-accordion">
+                <details open>
+                  <summary><span>How long do I have to return a piece?</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16"><path d="M3 8h10M8 3v10"/></svg></summary>
+                  <div class="lth-accordion__body"><p>Unworn pieces in original packaging with tags attached may be returned within <strong>30 days</strong> of delivery for a full refund. Custom-altered Atelier commissions are non-returnable once tailored to your specification.</p></div>
+                </details>
+                <details>
+                  <summary><span>How do I start a return?</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16"><path d="M3 8h10M8 3v10"/></svg></summary>
+                  <div class="lth-accordion__body"><p>Email <a href="mailto:hello@latheevah.com" style="text-decoration:underline;">hello@latheevah.com</a> with your order number and we will issue your tracked Royal Mail return label within one working day.</p></div>
+                </details>
+              </div>
+            </div>
+
+            <div class="lth-care__block" id="care-sizing">
+              <h2 class="lth-about__h2">UK SIZING &amp; ABAYA LENGTHS</h2>
+              <p class="lth-about__body">Our ready-to-wear runs true to UK sizing from <strong>XS (UK 6&ndash;8)</strong> to <strong>XL (UK 18&ndash;20)</strong>. Signature abayas are offered in standard lengths <strong>52&Prime;, 54&Prime;, 56&Prime;, 58&Prime;, and 60&Prime;</strong>, and can be custom-hemmed to the exact inch at our Bradford Atelier.</p>
+            </div>
+
+            <div class="lth-care__block" id="care-atelier">
+              <h2 class="lth-about__h2">BRADFORD ATELIER ALTERATIONS</h2>
+              <p class="lth-about__body">Open to all clients for Latheevah garments and pieces from your existing wardrobe. Quoted transparently before work begins, finished in <strong>5&ndash;7 working days</strong>.</p>
+              <button type="button" class="lth-about__link" data-nav="ATELIER">View Workroom Price List</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- TEMPLATE: templates/blog.json (THE EDIT MAGAZINE)                     -->
   <!-- ===================================================================== -->
   <main class="lth-view" id="view-EDIT">
-    <section class="lth-page-head">
+    <section class="lth-plp-head">
       <div class="lth-container">
-        <p class="t-eyebrow">The Edit &middot; House Dispatches</p>
-        <h2 class="lth-page-head__title t-display">Material &amp; Style Notes</h2>
+        <nav class="lth-crumb lth-crumb--center" aria-label="Breadcrumb">
+          <button type="button" data-nav="HOME">Home</button>
+          <span aria-hidden="true">/</span>
+          <span>The Edit</span>
+        </nav>
+        <h2 class="lth-plp-head__title t-display">The Edit</h2>
+        <p class="lth-plp-head__lede t-serif">Conversations with Latheevah women, textile notes from Bradford, and calm styling guides for real life.</p>
+        <div class="lth-edit-tags" id="editTagBar">
+          <button type="button" class="lth-edit-tag is-active" data-edit-tag="All">All</button>
+          <button type="button" class="lth-edit-tag" data-edit-tag="Latheevah Women">Latheevah Women</button>
+          <button type="button" class="lth-edit-tag" data-edit-tag="Styling Notes">Styling Notes</button>
+          <button type="button" class="lth-edit-tag" data-edit-tag="Textiles">Textiles</button>
+        </div>
       </div>
     </section>
-    <section class="lth-container">
-      <div class="lth-journal-grid" id="journalGrid"></div>
+    <section class="lth-container" style="padding-bottom: var(--lth-section-space);">
+      <div class="lth-journal-grid lth-journal-grid--mag" id="journalGrid"></div>
     </section>
   </main>
 
@@ -1218,6 +1379,89 @@
   <button type="button" class="lth-welcome-tab" id="welcomeTab" aria-label="Open 10% off welcome offer">
     <span>Get 10% Off</span>
   </button>
+
+  <!-- Refined Sort & Filter Slide-Over Drawer -->
+  <div class="lth-overlay" id="filterOverlay" aria-hidden="true">
+    <div class="lth-drawer lth-filter-drawer" role="dialog" aria-modal="true" aria-label="Sort and Filter">
+      <div class="lth-drawer__head">
+        <div class="lth-drawer__title-group">
+          <span class="lth-drawer__title">Sort &amp; Filter</span>
+          <span class="lth-filter-badge" id="filterDrawerCount" style="display:none;">0</span>
+        </div>
+        <button class="lth-drawer__close" type="button" data-close="filterOverlay" aria-label="Close filters">
+          <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>
+        </button>
+      </div>
+
+      <div class="lth-drawer__body lth-filter-drawer__body">
+        <div class="lth-filter-section">
+          <p class="lth-filter-section__title">Sort By</p>
+          <div class="lth-sort-list" id="filterSortList">
+            <button type="button" class="lth-sort-opt is-active" data-filter-sort="featured"><span>Curated</span><span class="lth-sort-opt__dot"></span></button>
+            <button type="button" class="lth-sort-opt" data-filter-sort="price-asc"><span>Price: Low to High</span><span class="lth-sort-opt__dot"></span></button>
+            <button type="button" class="lth-sort-opt" data-filter-sort="price-desc"><span>Price: High to Low</span><span class="lth-sort-opt__dot"></span></button>
+          </div>
+        </div>
+
+        <div class="lth-filter-section">
+          <p class="lth-filter-section__title">Category</p>
+          <div class="lth-chip-grid" id="filterCatChips"></div>
+        </div>
+
+        <div class="lth-filter-section">
+          <p class="lth-filter-section__title">Colour</p>
+          <div class="lth-colour-grid" id="filterColourGrid">
+            <button type="button" class="lth-colour-opt is-active" data-filter-colour="All"><span class="lth-colour-dot lth-colour-dot--all"></span><span>All</span></button>
+            <button type="button" class="lth-colour-opt" data-filter-colour="Obsidian"><span class="lth-colour-dot" style="background:#16161A;"></span><span>Obsidian</span></button>
+            <button type="button" class="lth-colour-opt" data-filter-colour="Champagne"><span class="lth-colour-dot" style="background:#D9C9AE;"></span><span>Champagne</span></button>
+            <button type="button" class="lth-colour-opt" data-filter-colour="Olive"><span class="lth-colour-dot" style="background:#545E4A;"></span><span>Olive</span></button>
+            <button type="button" class="lth-colour-opt" data-filter-colour="Crimson"><span class="lth-colour-dot" style="background:#6E262E;"></span><span>Crimson</span></button>
+            <button type="button" class="lth-colour-opt" data-filter-colour="Navy"><span class="lth-colour-dot" style="background:#1F2A3C;"></span><span>Navy</span></button>
+          </div>
+        </div>
+
+        <div class="lth-filter-section">
+          <p class="lth-filter-section__title">UK Size</p>
+          <div class="lth-size-grid" id="filterSizeChips">
+            <button type="button" class="lth-size-box is-active" data-filter-size="All">All</button>
+            <button type="button" class="lth-size-box" data-filter-size="XS">XS</button>
+            <button type="button" class="lth-size-box" data-filter-size="S">S</button>
+            <button type="button" class="lth-size-box" data-filter-size="M">M</button>
+            <button type="button" class="lth-size-box" data-filter-size="L">L</button>
+            <button type="button" class="lth-size-box" data-filter-size="XL">XL</button>
+            <button type="button" class="lth-size-box" data-filter-size="One Size">One Size</button>
+          </div>
+        </div>
+
+        <div class="lth-filter-section">
+          <p class="lth-filter-section__title">Textile</p>
+          <div class="lth-chip-grid" id="filterFabricChips">
+            <button type="button" class="lth-chip is-active" data-filter-fabric="All">All Textiles</button>
+            <button type="button" class="lth-chip" data-filter-fabric="Nida Crepe">Nida Crepe</button>
+            <button type="button" class="lth-chip" data-filter-fabric="Modal">Beechwood Modal</button>
+            <button type="button" class="lth-chip" data-filter-fabric="Structured Cotton">Structured Cotton</button>
+            <button type="button" class="lth-chip" data-filter-fabric="Ponte Roma">Ponte Roma</button>
+            <button type="button" class="lth-chip" data-filter-fabric="Chiffon Safe">Magnetic Pins</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lth-drawer__foot lth-filter-drawer__foot">
+        <button type="button" class="lth-btn lth-btn--secondary" id="resetDrawerFiltersBtn"><span>Reset</span></button>
+        <button type="button" class="lth-btn lth-btn--primary" id="applyDrawerFiltersBtn" data-close="filterOverlay"><span id="applyDrawerLabel">View Pieces</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen PDP Image Lightbox -->
+  <div class="lth-overlay lth-overlay--center lth-lightbox-overlay" id="lightboxOverlay" aria-hidden="true">
+    <div class="lth-lightbox" role="dialog" aria-modal="true" aria-label="Expanded Product Image">
+      <button type="button" class="lth-lightbox__close" data-close="lightboxOverlay" aria-label="Close lightbox">
+        <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>
+      </button>
+      <img id="lightboxImg" src="" alt="Expanded garment view" />
+    </div>
+  </div>
 
   <div class="lth-toast" id="toast" role="status" aria-live="polite"></div>
 </body>
