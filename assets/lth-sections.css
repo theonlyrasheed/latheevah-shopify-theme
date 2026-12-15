@@ -4250,3 +4250,170 @@ body{font-size:16px;line-height:1.65}
   .lth-about__discover-grid { grid-template-columns: repeat(2, 1fr); }
   .lth-care__nav { position: static; }
 }
+
+/* ==========================================================================
+   v9.1 — YOUTUBE FACADE · OUR FOUNDER · IMAGE-1 DISCOVER MORE · FULL ARTICLE
+   ========================================================================== */
+.lth-about__yt {
+  max-width: 1160px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+  background: #141417;
+}
+.lth-about__yt iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.lth-yt-facade {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.lth-yt-facade img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 600ms ease;
+}
+.lth-yt-facade:hover img { transform: scale(1.03); }
+.lth-yt-facade__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(10, 10, 12, 0.55) 0%, rgba(10, 10, 12, 0.2) 30%, rgba(10, 10, 12, 0.35) 100%);
+}
+.lth-yt-facade__bar {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  right: 22px;
+  font-size: 15px;
+  color: #fff;
+  letter-spacing: 0.02em;
+  z-index: 2;
+}
+.lth-yt-facade__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 72px;
+  height: 50px;
+  background: rgba(22, 22, 26, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  transition: background 200ms, border-color 200ms;
+}
+.lth-yt-facade__play svg { width: 26px; height: 26px; fill: #fff; }
+.lth-yt-facade:hover .lth-yt-facade__play { background: var(--lth-gold); border-color: var(--lth-gold); }
+
+/* Balanced 4-Column Discover More (Image 1 Balance) */
+.lth-about__discover-band { padding: clamp(48px, 5.5vw, 76px) var(--lth-gutter); }
+.lth-about__discover-inner { max-width: 1180px; margin: 0 auto; }
+.lth-about__discover-grid--tight { gap: 10px; }
+.lth-about__dcard-img { position: relative; aspect-ratio: 3 / 4.2; }
+.lth-about__dcard-tl {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+  z-index: 2;
+}
+.lth-about__dcard-veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 12, 14, 0.28);
+}
+.lth-about__dcard-mid {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+  padding: 16px;
+}
+.lth-about__dcard-mid span {
+  font-size: 13px;
+  letter-spacing: 0.24em;
+}
+.lth-about__dcard-mid strong {
+  font-family: var(--lth-font-display);
+  font-weight: 400;
+  font-size: clamp(22px, 2.2vw, 34px);
+  letter-spacing: 0.08em;
+  margin-top: 4px;
+}
+.lth-about__dcard-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--lth-font-sans) !important;
+  font-size: 13px !important;
+  color: var(--lth-ink-primary);
+}
+.lth-about__dcard:hover .lth-about__dcard-cta { color: var(--lth-gold-ink); }
+
+/* Full-Page Single Edit Article */
+.lth-article-page__head {
+  padding: clamp(36px, 4.5vw, 64px) 0 clamp(28px, 3.5vw, 44px);
+  text-align: center;
+}
+.lth-article-page__title {
+  font-family: var(--lth-font-serif);
+  font-weight: 400;
+  font-size: clamp(32px, 4.4vw, 56px);
+  line-height: 1.12;
+  max-width: 22ch;
+  margin: 14px auto 18px;
+}
+.lth-article-page__lede {
+  max-width: 60ch;
+  margin: 0 auto;
+  font-size: 18px;
+  color: var(--lth-ink-muted);
+}
+.lth-article-page__hero {
+  max-width: 1080px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #EAE5DC;
+}
+.lth-article-page__hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.lth-article-page__body {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(36px, 5vw, 64px) var(--lth-gutter) clamp(52px, 6vw, 84px);
+}
+.lth-article-page__prose p {
+  font-family: var(--lth-font-serif);
+  font-size: 18.5px;
+  line-height: 1.85;
+  color: var(--lth-ink-primary);
+  margin: 0 0 24px;
+}
+.lth-article-page__back {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: var(--lth-hairline) solid var(--lth-border-light);
+}

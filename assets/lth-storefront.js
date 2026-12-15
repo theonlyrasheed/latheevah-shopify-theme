@@ -1365,16 +1365,96 @@
 
   function openArticle(id) {
     const a = ARTICLES.find((x) => x.id === id);
+    if (!a) return;
+
+    const pageRoot = $('#articlePageRoot');
+    if (pageRoot) {
+      const more = ARTICLES.filter((x) => x.id !== a.id).slice(0, 3);
+      const featured = PRODUCTS.slice(0, 3);
+      pageRoot.innerHTML = `
+        <section class="lth-article-page__head">
+          <div class="lth-container">
+            <nav class="lth-crumb lth-crumb--center" aria-label="Breadcrumb">
+              <button type="button" data-nav="HOME">Home</button>
+              <span aria-hidden="true">/</span>
+              <button type="button" data-nav="EDIT">The Edit</button>
+              <span aria-hidden="true">/</span>
+              <span>${a.title}</span>
+            </nav>
+            <p class="t-eyebrow">${a.cat}</p>
+            <h1 class="lth-article-page__title">${a.title}</h1>
+            <p class="lth-article-page__lede t-serif">${a.excerpt}</p>
+          </div>
+        </section>
+
+        <div class="lth-container">
+          <div class="lth-article-page__hero">
+            <img src="${assetUrl(a.asset)}" alt="${a.title}" />
+          </div>
+        </div>
+
+        <section class="lth-article-page__body">
+          <div class="lth-article-page__prose">
+            ${a.body.map((p) => `<p>${p}</p>`).join('')}
+          </div>
+          <div class="lth-article-page__back">
+            <button type="button" class="lth-about__link" data-nav="EDIT">&larr; Back to The Edit</button>
+          </div>
+        </section>
+
+        <section class="lth-about__band lth-about__band--tint">
+          <div class="lth-container">
+            <h2 class="lth-about__discover-title t-display">Shop the Story</h2>
+            <div class="lth-product-grid lth-product-grid--4" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+              ${featured
+                .map(
+                  (p) => `
+                <article class="lth-product-cell lth-product-cell--clean">
+                  <div class="lth-product-cell__media lth-product-cell__media--swap" data-pdp="${p.id}">
+                    <img class="lth-card-img lth-card-img--primary" src="${assetUrl(p.asset)}" alt="${p.name}" />
+                    <img class="lth-card-img lth-card-img--secondary" src="${assetUrl(ALT_ASSETS[p.id] || 'lth-editorial-confidence.webp')}" alt="${p.name}" />
+                  </div>
+                  <div class="lth-product-cell__body">
+                    <div class="lth-product-cell__top">
+                      <h3 class="lth-product-cell__name" data-pdp="${p.id}">${p.name}</h3>
+                      <span class="lth-product-cell__price">${fmtGBP(p.price)}</span>
+                    </div>
+                  </div>
+                </article>`
+                )
+                .join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="lth-about__band">
+          <div class="lth-container">
+            <h2 class="lth-about__discover-title t-display">More from The Edit</h2>
+            <div class="lth-journal-grid">
+              ${more
+                .map(
+                  (m) => `
+                <article class="lth-journal-card" data-article="${m.id}" style="cursor:pointer;">
+                  <div class="lth-journal-card__img"><img src="${assetUrl(m.asset)}" alt="${m.title}" loading="lazy" /></div>
+                  <div class="lth-journal-card__body">
+                    <span class="t-eyebrow">${m.cat}</span>
+                    <h3 class="t-serif" style="font-size:22px; line-height:1.28;">${m.title}</h3>
+                    <span class="lth-about__link">Read More</span>
+                  </div>
+                </article>`
+                )
+                .join('')}
+            </div>
+          </div>
+        </section>
+      `;
+      navigate('ARTICLE');
+      return;
+    }
+
     const box = $('#articleContent');
-    if (!a || !box) return;
-    box.innerHTML = `
-      <span class="t-eyebrow">${a.cat}</span>
-      <h2 class="t-serif" style="font-size: clamp(28px, 3.4vw, 40px); margin: 10px 0 24px; line-height: 1.2;">${a.title}</h2>
-      <div style="aspect-ratio: 16/9; overflow:hidden; border: var(--lth-hairline) solid var(--lth-border-light); margin-bottom: 28px;">
-        <img src="${assetUrl(a.asset)}" alt="${a.title}" style="width:100%; height:100%; object-fit:cover;" />
-      </div>
-      ${a.body.map((p) => `<p class="t-serif" style="margin-bottom: 18px; color: var(--lth-ink-muted);">${p}</p>`).join('')}
-    `;
+    if (!box) return;
+    box.innerHTML = `<span class="t-eyebrow">${a.cat}</span><h2 class="t-serif">${a.title}</h2>${a.body.map((p) => `<p class="t-serif">${p}</p>`).join('')}`;
     openOverlay('articleOverlay');
   }
 
@@ -2071,3 +2151,12 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV9);
   else initV9();
 })();
+
+/* YouTube Facade click-to-play on About page */
+document.addEventListener('click', (e) => {
+  const play = e.target.closest('#aboutYtPlay');
+  if (!play) return;
+  const wrap = document.getElementById('aboutYtWrap');
+  if (!wrap) return;
+  wrap.innerHTML = '<video autoplay controls playsinline style="width:100%;height:100%;object-fit:cover;display:block;"><source src="' + (window.__LTH_INLINE_ASSETS__ ? 'assets/lth-hero-demo.mp4' : '../assets/lth-hero-demo.mp4') + '" type="video/mp4"></video>';
+});

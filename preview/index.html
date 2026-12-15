@@ -678,10 +678,15 @@
 
       <section class="lth-about__band lth-about__band--tint">
         <div class="lth-container">
-          <div class="lth-about__film">
-            <video autoplay muted loop playsinline data-poster-asset="lth-hero-campaign.webp" poster="../assets/lth-hero-campaign.webp">
-              <source src="../assets/lth-hero-demo.mp4" type="video/mp4" />
-            </video>
+          <div class="lth-about__yt" id="aboutYtWrap">
+            <div class="lth-yt-facade" id="aboutYtPlay" role="button" tabindex="0" aria-label="Play Latheevah brand film">
+              <img data-asset="lth-hero-campaign.webp" src="../assets/lth-hero-campaign.webp" alt="Latheevah Brand Film" />
+              <div class="lth-yt-facade__veil"></div>
+              <span class="lth-yt-facade__bar">Latheevah | Refined Modesty &mdash; The House Film (YouTube)</span>
+              <span class="lth-yt-facade__play" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </div>
           </div>
         </div>
       </section>
@@ -712,39 +717,51 @@
         </div>
       </section>
 
-      <section class="lth-about__split">
-        <div class="lth-about__panel">
-          <p class="t-eyebrow">The House Note</p>
-          <h2 class="lth-about__h2">WHY WE STARTED</h2>
-          <blockquote class="lth-about__quote">&ldquo;We are not in a rush. Enduring garments never are &mdash; they are drafted to serve the woman who wears them with calm authority.&rdquo;</blockquote>
-          <p class="lth-about__sig">&mdash; Latheevah House, Bradford</p>
-          <p class="lth-about__body">What began as a search for modest tailoring that didn&rsquo;t ask women to choose between coverage and cut has grown into an independent Yorkshire house grounded in cloth, craft, and quiet confidence.</p>
+      <section class="lth-about__split lth-about__founder">
+        <div class="lth-about__panel lth-about__founder-panel">
+          <h2 class="lth-about__h2">OUR FOUNDER</h2>
+          <p class="lth-about__body">Latheevah began in West Yorkshire with a clear conviction: women who dress modestly should never have to choose between coverage, sharp tailoring, and lasting cloth.</p>
+          <p class="lth-about__body">By pairing a ready-to-wear house with an operational Bradford alterations workroom, every garment is conceived from the inside out &mdash; tested for daylight opacity, movement, and five-year wear.</p>
+          <blockquote class="lth-about__quote">&ldquo;We&rsquo;re dressing women for every room they step into &mdash; with calm authority and zero compromise.&rdquo;</blockquote>
+          <p class="lth-about__sig">&ndash; Founder &amp; Creative Director, Latheevah</p>
         </div>
         <div class="lth-about__media">
           <img data-asset="lth-interior-salon.jpg" src="../assets/lth-interior-salon.jpg" alt="Latheevah Bradford Studio" />
         </div>
       </section>
 
-      <section class="lth-about__band lth-about__band--tint">
-        <div class="lth-container">
+      <section class="lth-about__band lth-about__band--tint lth-about__discover-band">
+        <div class="lth-about__discover-inner">
           <h2 class="lth-about__discover-title t-display">Discover More</h2>
-          <div class="lth-about__discover-grid">
-            <button type="button" class="lth-about__dcard" data-nav="SHOP">
-              <div class="lth-about__dcard-img"><img data-asset="lth-prod-abaya-manaal.webp" src="../assets/lth-prod-abaya-manaal.webp" alt="Shop Collection" /></div>
-              <span>Shop the Collection</span>
-            </button>
+          <div class="lth-about__discover-grid lth-about__discover-grid--tight">
             <button type="button" class="lth-about__dcard" data-nav="ATELIER">
-              <div class="lth-about__dcard-img"><img data-asset="lth-atelier-workroom.webp" src="../assets/lth-atelier-workroom.webp" alt="Bradford Atelier" /></div>
-              <span>Bradford Atelier</span>
-            </button>
-            <button type="button" class="lth-about__dcard" data-nav="CLIENTCARE">
-              <div class="lth-about__dcard-img"><img data-asset="lth-prod-trouser-crimson.webp" src="../assets/lth-prod-trouser-crimson.webp" alt="Client Care" /></div>
-              <span>Delivery &amp; Client Care</span>
+              <div class="lth-about__dcard-img">
+                <img data-asset="lth-atelier-workroom.webp" src="../assets/lth-atelier-workroom.webp" alt="Bradford Atelier" />
+                <span class="lth-about__dcard-tl">ATELIER</span>
+              </div>
+              <span class="lth-about__dcard-cta">Book Atelier <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
             </button>
             <button type="button" class="lth-about__dcard" data-nav="CONTACT">
-              <div class="lth-about__dcard-img"><img data-asset="lth-interior-salon.jpg" src="../assets/lth-interior-salon.jpg" alt="Visit Bradford Studio" /></div>
-              <span>Visit Darley Street</span>
+              <div class="lth-about__dcard-img">
+                <img data-asset="lth-interior-salon.jpg" src="../assets/lth-interior-salon.jpg" alt="Contact Bradford Studio" />
+                <span class="lth-about__dcard-tl">CONTACT US</span>
+              </div>
+              <span class="lth-about__dcard-cta">Get In Touch <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
             </button>
+            <button type="button" class="lth-about__dcard" data-shop-cat="Smart Casuals">
+              <div class="lth-about__dcard-img">
+                <img data-asset="lth-prod-trouser-crimson.webp" src="../assets/lth-prod-trouser-crimson.webp" alt="Smart Casuals Duo Offer" />
+                <div class="lth-about__dcard-veil"></div>
+                <div class="lth-about__dcard-mid"><span>TWO FOR</span><strong>&pound;80 DUO</strong></div>
+              </div>
+              <span class="lth-about__dcard-cta">Shop Offer <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
+            </button>
+            <a href="#newsletterForm" class="lth-about__dcard">
+              <div class="lth-about__dcard-img">
+                <img data-asset="lth-prod-abaya-manaal.webp" src="../assets/lth-prod-abaya-manaal.webp" alt="Private Dispatches Newsletter" />
+              </div>
+              <span class="lth-about__dcard-cta">Sign Up To Our Newsletter <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
+            </a>
           </div>
         </div>
       </section>
@@ -913,6 +930,13 @@
     <section class="lth-container" style="padding-bottom: var(--lth-section-space);">
       <div class="lth-journal-grid lth-journal-grid--mag" id="journalGrid"></div>
     </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- TEMPLATE: templates/article.json (FULL-PAGE SINGLE EDIT ARTICLE)      -->
+  <!-- ===================================================================== -->
+  <main class="lth-view" id="view-ARTICLE">
+    <article class="lth-article-page" id="articlePageRoot"></article>
   </main>
 
   <!-- ===================================================================== -->

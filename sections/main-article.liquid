@@ -1,0 +1,43 @@
+<!-- Full-Page Editorial Article View for The Edit -->
+<article class="lth-article-page">
+  <section class="lth-article-page__head">
+    <div class="lth-container">
+      <nav class="lth-crumb lth-crumb--center" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url | default: '/' }}">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ blog.url | default: '/blogs/the-edit' }}">{{ blog.title | default: 'The Edit' }}</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ article.title }}</span>
+      </nav>
+      <p class="t-eyebrow">{{ article.tags.first | default: 'The Edit' }} &middot; {{ article.published_at | date: '%d %B %Y' }}</p>
+      <h1 class="lth-article-page__title">{{ article.title }}</h1>
+      {% if article.excerpt != blank %}
+        <p class="lth-article-page__lede t-serif">{{ article.excerpt | strip_html }}</p>
+      {% endif %}
+    </div>
+  </section>
+
+  {% if article.image %}
+    <div class="lth-container">
+      <div class="lth-article-page__hero">
+        <img src="{{ article.image | image_url: width: 1600 }}" alt="{{ article.title | escape }}">
+      </div>
+    </div>
+  {% endif %}
+
+  <section class="lth-article-page__body">
+    <div class="lth-article-page__prose">
+      {{ article.content }}
+    </div>
+    <div class="lth-article-page__back">
+      <a href="{{ blog.url | default: '/blogs/the-edit' }}" class="lth-about__link">&larr; Back to The Edit</a>
+    </div>
+  </section>
+</article>
+
+{% schema %}
+{
+  "name": "Full-Page Article (The Edit)",
+  "settings": []
+}
+{% endschema %}

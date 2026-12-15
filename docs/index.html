@@ -4681,6 +4681,173 @@ body{font-size:16px;line-height:1.65}
   .lth-care__nav { position: static; }
 }
 
+/* ==========================================================================
+   v9.1 — YOUTUBE FACADE · OUR FOUNDER · IMAGE-1 DISCOVER MORE · FULL ARTICLE
+   ========================================================================== */
+.lth-about__yt {
+  max-width: 1160px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+  background: #141417;
+}
+.lth-about__yt iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.lth-yt-facade {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.lth-yt-facade img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 600ms ease;
+}
+.lth-yt-facade:hover img { transform: scale(1.03); }
+.lth-yt-facade__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(10, 10, 12, 0.55) 0%, rgba(10, 10, 12, 0.2) 30%, rgba(10, 10, 12, 0.35) 100%);
+}
+.lth-yt-facade__bar {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  right: 22px;
+  font-size: 15px;
+  color: #fff;
+  letter-spacing: 0.02em;
+  z-index: 2;
+}
+.lth-yt-facade__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 72px;
+  height: 50px;
+  background: rgba(22, 22, 26, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  transition: background 200ms, border-color 200ms;
+}
+.lth-yt-facade__play svg { width: 26px; height: 26px; fill: #fff; }
+.lth-yt-facade:hover .lth-yt-facade__play { background: var(--lth-gold); border-color: var(--lth-gold); }
+
+/* Balanced 4-Column Discover More (Image 1 Balance) */
+.lth-about__discover-band { padding: clamp(48px, 5.5vw, 76px) var(--lth-gutter); }
+.lth-about__discover-inner { max-width: 1180px; margin: 0 auto; }
+.lth-about__discover-grid--tight { gap: 10px; }
+.lth-about__dcard-img { position: relative; aspect-ratio: 3 / 4.2; }
+.lth-about__dcard-tl {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+  z-index: 2;
+}
+.lth-about__dcard-veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 12, 14, 0.28);
+}
+.lth-about__dcard-mid {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+  padding: 16px;
+}
+.lth-about__dcard-mid span {
+  font-size: 13px;
+  letter-spacing: 0.24em;
+}
+.lth-about__dcard-mid strong {
+  font-family: var(--lth-font-display);
+  font-weight: 400;
+  font-size: clamp(22px, 2.2vw, 34px);
+  letter-spacing: 0.08em;
+  margin-top: 4px;
+}
+.lth-about__dcard-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--lth-font-sans) !important;
+  font-size: 13px !important;
+  color: var(--lth-ink-primary);
+}
+.lth-about__dcard:hover .lth-about__dcard-cta { color: var(--lth-gold-ink); }
+
+/* Full-Page Single Edit Article */
+.lth-article-page__head {
+  padding: clamp(36px, 4.5vw, 64px) 0 clamp(28px, 3.5vw, 44px);
+  text-align: center;
+}
+.lth-article-page__title {
+  font-family: var(--lth-font-serif);
+  font-weight: 400;
+  font-size: clamp(32px, 4.4vw, 56px);
+  line-height: 1.12;
+  max-width: 22ch;
+  margin: 14px auto 18px;
+}
+.lth-article-page__lede {
+  max-width: 60ch;
+  margin: 0 auto;
+  font-size: 18px;
+  color: var(--lth-ink-muted);
+}
+.lth-article-page__hero {
+  max-width: 1080px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #EAE5DC;
+}
+.lth-article-page__hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.lth-article-page__body {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(36px, 5vw, 64px) var(--lth-gutter) clamp(52px, 6vw, 84px);
+}
+.lth-article-page__prose p {
+  font-family: var(--lth-font-serif);
+  font-size: 18.5px;
+  line-height: 1.85;
+  color: var(--lth-ink-primary);
+  margin: 0 0 24px;
+}
+.lth-article-page__back {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: var(--lth-hairline) solid var(--lth-border-light);
+}
+
 </style>
 </head>
 <body>
@@ -5335,10 +5502,15 @@ body{font-size:16px;line-height:1.65}
 
       <section class="lth-about__band lth-about__band--tint">
         <div class="lth-container">
-          <div class="lth-about__film">
-            <video autoplay muted loop playsinline data-poster-asset="lth-hero-campaign.webp" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
-              <source src="assets/lth-hero-demo.mp4" type="video/mp4" />
-            </video>
+          <div class="lth-about__yt" id="aboutYtWrap">
+            <div class="lth-yt-facade" id="aboutYtPlay" role="button" tabindex="0" aria-label="Play Latheevah brand film">
+              <img data-asset="lth-hero-campaign.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Latheevah Brand Film" />
+              <div class="lth-yt-facade__veil"></div>
+              <span class="lth-yt-facade__bar">Latheevah | Refined Modesty &mdash; The House Film (YouTube)</span>
+              <span class="lth-yt-facade__play" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </div>
           </div>
         </div>
       </section>
@@ -5369,39 +5541,51 @@ body{font-size:16px;line-height:1.65}
         </div>
       </section>
 
-      <section class="lth-about__split">
-        <div class="lth-about__panel">
-          <p class="t-eyebrow">The House Note</p>
-          <h2 class="lth-about__h2">WHY WE STARTED</h2>
-          <blockquote class="lth-about__quote">&ldquo;We are not in a rush. Enduring garments never are &mdash; they are drafted to serve the woman who wears them with calm authority.&rdquo;</blockquote>
-          <p class="lth-about__sig">&mdash; Latheevah House, Bradford</p>
-          <p class="lth-about__body">What began as a search for modest tailoring that didn&rsquo;t ask women to choose between coverage and cut has grown into an independent Yorkshire house grounded in cloth, craft, and quiet confidence.</p>
+      <section class="lth-about__split lth-about__founder">
+        <div class="lth-about__panel lth-about__founder-panel">
+          <h2 class="lth-about__h2">OUR FOUNDER</h2>
+          <p class="lth-about__body">Latheevah began in West Yorkshire with a clear conviction: women who dress modestly should never have to choose between coverage, sharp tailoring, and lasting cloth.</p>
+          <p class="lth-about__body">By pairing a ready-to-wear house with an operational Bradford alterations workroom, every garment is conceived from the inside out &mdash; tested for daylight opacity, movement, and five-year wear.</p>
+          <blockquote class="lth-about__quote">&ldquo;We&rsquo;re dressing women for every room they step into &mdash; with calm authority and zero compromise.&rdquo;</blockquote>
+          <p class="lth-about__sig">&ndash; Founder &amp; Creative Director, Latheevah</p>
         </div>
         <div class="lth-about__media">
           <img data-asset="lth-interior-salon.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Latheevah Bradford Studio" />
         </div>
       </section>
 
-      <section class="lth-about__band lth-about__band--tint">
-        <div class="lth-container">
+      <section class="lth-about__band lth-about__band--tint lth-about__discover-band">
+        <div class="lth-about__discover-inner">
           <h2 class="lth-about__discover-title t-display">Discover More</h2>
-          <div class="lth-about__discover-grid">
-            <button type="button" class="lth-about__dcard" data-nav="SHOP">
-              <div class="lth-about__dcard-img"><img data-asset="lth-prod-abaya-manaal.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Shop Collection" /></div>
-              <span>Shop the Collection</span>
-            </button>
+          <div class="lth-about__discover-grid lth-about__discover-grid--tight">
             <button type="button" class="lth-about__dcard" data-nav="ATELIER">
-              <div class="lth-about__dcard-img"><img data-asset="lth-atelier-workroom.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Bradford Atelier" /></div>
-              <span>Bradford Atelier</span>
-            </button>
-            <button type="button" class="lth-about__dcard" data-nav="CLIENTCARE">
-              <div class="lth-about__dcard-img"><img data-asset="lth-prod-trouser-crimson.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Client Care" /></div>
-              <span>Delivery &amp; Client Care</span>
+              <div class="lth-about__dcard-img">
+                <img data-asset="lth-atelier-workroom.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Bradford Atelier" />
+                <span class="lth-about__dcard-tl">ATELIER</span>
+              </div>
+              <span class="lth-about__dcard-cta">Book Atelier <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
             </button>
             <button type="button" class="lth-about__dcard" data-nav="CONTACT">
-              <div class="lth-about__dcard-img"><img data-asset="lth-interior-salon.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Visit Bradford Studio" /></div>
-              <span>Visit Darley Street</span>
+              <div class="lth-about__dcard-img">
+                <img data-asset="lth-interior-salon.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Contact Bradford Studio" />
+                <span class="lth-about__dcard-tl">CONTACT US</span>
+              </div>
+              <span class="lth-about__dcard-cta">Get In Touch <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
             </button>
+            <button type="button" class="lth-about__dcard" data-shop-cat="Smart Casuals">
+              <div class="lth-about__dcard-img">
+                <img data-asset="lth-prod-trouser-crimson.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Smart Casuals Duo Offer" />
+                <div class="lth-about__dcard-veil"></div>
+                <div class="lth-about__dcard-mid"><span>TWO FOR</span><strong>&pound;80 DUO</strong></div>
+              </div>
+              <span class="lth-about__dcard-cta">Shop Offer <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
+            </button>
+            <a href="#newsletterForm" class="lth-about__dcard">
+              <div class="lth-about__dcard-img">
+                <img data-asset="lth-prod-abaya-manaal.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Private Dispatches Newsletter" />
+              </div>
+              <span class="lth-about__dcard-cta">Sign Up To Our Newsletter <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
+            </a>
           </div>
         </div>
       </section>
@@ -5570,6 +5754,13 @@ body{font-size:16px;line-height:1.65}
     <section class="lth-container" style="padding-bottom: var(--lth-section-space);">
       <div class="lth-journal-grid lth-journal-grid--mag" id="journalGrid"></div>
     </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- TEMPLATE: templates/article.json (FULL-PAGE SINGLE EDIT ARTICLE)      -->
+  <!-- ===================================================================== -->
+  <main class="lth-view" id="view-ARTICLE">
+    <article class="lth-article-page" id="articlePageRoot"></article>
   </main>
 
   <!-- ===================================================================== -->
@@ -7517,16 +7708,96 @@ document.querySelectorAll('img[data-asset]').forEach(function(i){var u=window.__
 
   function openArticle(id) {
     const a = ARTICLES.find((x) => x.id === id);
+    if (!a) return;
+
+    const pageRoot = $('#articlePageRoot');
+    if (pageRoot) {
+      const more = ARTICLES.filter((x) => x.id !== a.id).slice(0, 3);
+      const featured = PRODUCTS.slice(0, 3);
+      pageRoot.innerHTML = `
+        <section class="lth-article-page__head">
+          <div class="lth-container">
+            <nav class="lth-crumb lth-crumb--center" aria-label="Breadcrumb">
+              <button type="button" data-nav="HOME">Home</button>
+              <span aria-hidden="true">/</span>
+              <button type="button" data-nav="EDIT">The Edit</button>
+              <span aria-hidden="true">/</span>
+              <span>${a.title}</span>
+            </nav>
+            <p class="t-eyebrow">${a.cat}</p>
+            <h1 class="lth-article-page__title">${a.title}</h1>
+            <p class="lth-article-page__lede t-serif">${a.excerpt}</p>
+          </div>
+        </section>
+
+        <div class="lth-container">
+          <div class="lth-article-page__hero">
+            <img src="${assetUrl(a.asset)}" alt="${a.title}" />
+          </div>
+        </div>
+
+        <section class="lth-article-page__body">
+          <div class="lth-article-page__prose">
+            ${a.body.map((p) => `<p>${p}</p>`).join('')}
+          </div>
+          <div class="lth-article-page__back">
+            <button type="button" class="lth-about__link" data-nav="EDIT">&larr; Back to The Edit</button>
+          </div>
+        </section>
+
+        <section class="lth-about__band lth-about__band--tint">
+          <div class="lth-container">
+            <h2 class="lth-about__discover-title t-display">Shop the Story</h2>
+            <div class="lth-product-grid lth-product-grid--4" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+              ${featured
+                .map(
+                  (p) => `
+                <article class="lth-product-cell lth-product-cell--clean">
+                  <div class="lth-product-cell__media lth-product-cell__media--swap" data-pdp="${p.id}">
+                    <img class="lth-card-img lth-card-img--primary" src="${assetUrl(p.asset)}" alt="${p.name}" />
+                    <img class="lth-card-img lth-card-img--secondary" src="${assetUrl(ALT_ASSETS[p.id] || 'lth-editorial-confidence.webp')}" alt="${p.name}" />
+                  </div>
+                  <div class="lth-product-cell__body">
+                    <div class="lth-product-cell__top">
+                      <h3 class="lth-product-cell__name" data-pdp="${p.id}">${p.name}</h3>
+                      <span class="lth-product-cell__price">${fmtGBP(p.price)}</span>
+                    </div>
+                  </div>
+                </article>`
+                )
+                .join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="lth-about__band">
+          <div class="lth-container">
+            <h2 class="lth-about__discover-title t-display">More from The Edit</h2>
+            <div class="lth-journal-grid">
+              ${more
+                .map(
+                  (m) => `
+                <article class="lth-journal-card" data-article="${m.id}" style="cursor:pointer;">
+                  <div class="lth-journal-card__img"><img src="${assetUrl(m.asset)}" alt="${m.title}" loading="lazy" /></div>
+                  <div class="lth-journal-card__body">
+                    <span class="t-eyebrow">${m.cat}</span>
+                    <h3 class="t-serif" style="font-size:22px; line-height:1.28;">${m.title}</h3>
+                    <span class="lth-about__link">Read More</span>
+                  </div>
+                </article>`
+                )
+                .join('')}
+            </div>
+          </div>
+        </section>
+      `;
+      navigate('ARTICLE');
+      return;
+    }
+
     const box = $('#articleContent');
-    if (!a || !box) return;
-    box.innerHTML = `
-      <span class="t-eyebrow">${a.cat}</span>
-      <h2 class="t-serif" style="font-size: clamp(28px, 3.4vw, 40px); margin: 10px 0 24px; line-height: 1.2;">${a.title}</h2>
-      <div style="aspect-ratio: 16/9; overflow:hidden; border: var(--lth-hairline) solid var(--lth-border-light); margin-bottom: 28px;">
-        <img src="${assetUrl(a.asset)}" alt="${a.title}" style="width:100%; height:100%; object-fit:cover;" />
-      </div>
-      ${a.body.map((p) => `<p class="t-serif" style="margin-bottom: 18px; color: var(--lth-ink-muted);">${p}</p>`).join('')}
-    `;
+    if (!box) return;
+    box.innerHTML = `<span class="t-eyebrow">${a.cat}</span><h2 class="t-serif">${a.title}</h2>${a.body.map((p) => `<p class="t-serif">${p}</p>`).join('')}`;
     openOverlay('articleOverlay');
   }
 
@@ -8223,6 +8494,15 @@ document.querySelectorAll('img[data-asset]').forEach(function(i){var u=window.__
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV9);
   else initV9();
 })();
+
+/* YouTube Facade click-to-play on About page */
+document.addEventListener('click', (e) => {
+  const play = e.target.closest('#aboutYtPlay');
+  if (!play) return;
+  const wrap = document.getElementById('aboutYtWrap');
+  if (!wrap) return;
+  wrap.innerHTML = '<video autoplay controls playsinline style="width:100%;height:100%;object-fit:cover;display:block;"><source src="' + (window.__LTH_INLINE_ASSETS__ ? 'assets/lth-hero-demo.mp4' : 'assets/lth-hero-demo.mp4') + '" type="video/mp4"></video>';
+});
 
 </script>
 </body>
