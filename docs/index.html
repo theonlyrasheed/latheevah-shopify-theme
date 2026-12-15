@@ -5110,6 +5110,11 @@ body.lth-mob-open {
   overflow: hidden;
 }
 
+.lth-nav--tiered {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
 .lth-mob-backdrop {
   position: fixed;
   inset: 0;
@@ -5117,7 +5122,7 @@ body.lth-mob-open {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  z-index: 98;
+  z-index: 998;
   transition: opacity 280ms var(--lth-ease-out), visibility 280ms var(--lth-ease-out);
 }
 .lth-mob-backdrop.is-open {
@@ -5135,7 +5140,7 @@ body.lth-mob-open {
   height: 100dvh;
   background: #FFFFFF;
   color: var(--lth-ink-primary);
-  z-index: 99;
+  z-index: 999;
   display: flex;
   flex-direction: column;
   transform: translateX(-100%);
@@ -5637,10 +5642,11 @@ body.lth-mob-open {
       <div class="lth-search-results" id="searchResults"></div>
     </div>
 
-    <!-- Mobile Menu -->
-    <!-- Mobile Slide-In Drawer (Fold-Inspired Partial Left Drawer + Drill-Down Sub-Panels) -->
-    <div class="lth-mob-backdrop" id="mobileMenuBackdrop" aria-hidden="true"></div>
-    <aside class="lth-mob-drawer" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile Navigation" aria-hidden="true">
+  </header>
+
+  <!-- Mobile Slide-In Drawer (Fold-Inspired Partial Left Drawer + Drill-Down Sub-Panels) -->
+  <div class="lth-mob-backdrop" id="mobileMenuBackdrop" aria-hidden="true"></div>
+  <aside class="lth-mob-drawer" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile Navigation" aria-hidden="true">
       <div class="lth-mob-drawer__head">
         <a href="#top" class="lth-mob-drawer__logo" data-nav="HOME" aria-label="Latheevah Home">
           <img src="https://latheevah.com/wp-content/uploads/2026/03/Latheevahblack_logo.svg" alt="Latheevah" width="138" height="34" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -5808,7 +5814,6 @@ body.lth-mob-open {
         </div>
       </div>
     </aside>
-  </header>
 
   <!-- ===================================================================== -->
   <!-- TEMPLATE: templates/index.json (HOME)                                 -->

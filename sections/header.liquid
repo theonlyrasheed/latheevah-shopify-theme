@@ -288,10 +288,11 @@
     <div class="lth-search-results" id="searchResults"></div>
   </div>
 
-  <!-- Mobile Navigation Drawer -->
-  <!-- Mobile Slide-In Drawer (Fold-Inspired Partial Left Drawer + Drill-Down Sub-Panels) -->
-  <div class="lth-mob-backdrop" id="mobileMenuBackdrop" aria-hidden="true"></div>
-  <aside class="lth-mob-drawer" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile Navigation" aria-hidden="true">
+</header>
+
+<!-- Mobile Slide-In Drawer (Fold-Inspired Partial Left Drawer + Drill-Down Sub-Panels) -->
+<div class="lth-mob-backdrop" id="mobileMenuBackdrop" aria-hidden="true"></div>
+<aside class="lth-mob-drawer" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile Navigation" aria-hidden="true">
     <div class="lth-mob-drawer__head">
       <a href="{{ routes.root_url | default: '/' }}" class="lth-mob-drawer__logo" aria-label="{{ shop.name | default: 'Latheevah' }}">
         {% if section.settings.logo != blank %}
@@ -455,7 +456,6 @@
       </div>
     </div>
   </aside>
-</header>
 
 {% schema %}
 {
