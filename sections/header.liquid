@@ -1,24 +1,38 @@
-<header class="lth-nav" id="top">
-  <div class="lth-nav__inner">
-    <nav class="lth-nav__left" aria-label="Primary Navigation">
+<header class="lth-nav lth-nav--tiered" id="top">
+  <!-- Tier 1: Utility Bar (Region · Centered Brand Mark · Utility Icons) -->
+  <div class="lth-nav__top">
+    <div class="lth-nav__top-left">
       <button class="lth-nav__burger" type="button" id="mobileMenuBtn" aria-label="Open menu">
         <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true">
           <path d="M2 5.5h14M2 12.5h10"/>
         </svg>
         <span class="t-label">Menu</span>
       </button>
-      <a href="/collections/all" class="lth-nav__link">Collection</a>
-      <a href="/pages/atelier" class="lth-nav__link">Atelier</a>
-      <a href="/blogs/the-edit" class="lth-nav__link">The Edit</a>
-      <a href="/pages/about" class="lth-nav__link">Our House</a>
-    </nav>
+
+      <div class="lth-region" id="regionWrap">
+        <button class="lth-region__btn" type="button" id="regionBtn" aria-expanded="false" aria-label="Select region and currency">
+          <span id="regionLabel">UK &middot; &pound; GBP</span>
+          <svg class="lth-icon lth-icon--xs" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
+        </button>
+        <div class="lth-region__menu" id="regionMenu" role="menu">
+          <button type="button" role="menuitem" data-region="UK · £ GBP">United Kingdom (&pound; GBP)</button>
+          <button type="button" role="menuitem" data-region="US · $ USD">United States ($ USD)</button>
+          <button type="button" role="menuitem" data-region="EU · € EUR">Europe (&euro; EUR)</button>
+        </div>
+      </div>
+
+      <a href="/pages/contact" class="lth-nav__util-link lth-nav__hide-sm">
+        <svg class="lth-icon lth-icon--sm" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 16s5-4.6 5-8.6A5 5 0 0 0 4 7.4C4 11.4 9 16 9 16zM9 9.3a1.9 1.9 0 1 0 0-3.8 1.9 1.9 0 0 0 0 3.8z"/></svg>
+        <span>Bradford Studio</span>
+      </a>
+    </div>
 
     <a href="{{ routes.root_url | default: '/' }}" class="lth-nav__brand" aria-label="{{ shop.name | default: 'Latheevah' }}">
       {% if section.settings.logo != blank %}
-        <img src="{{ section.settings.logo | image_url: width: 320 }}" alt="{{ shop.name | escape }}" width="160" height="34">
+        <img src="{{ section.settings.logo | image_url: width: 340 }}" alt="{{ shop.name | escape }}" width="176" height="44">
       {% else %}
-        <img class="lth-nav__logo" src="https://latheevah.com/wp-content/uploads/2026/03/Latheevahblack_logo.svg" alt="Latheevah" width="170" height="43" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-        <img class="lth-nav__logo lth-nav__logo--fallback" src="{{ 'lth-logo-black.svg' | asset_url }}" alt="Latheevah" width="170" height="43" style="display:none" />
+        <img class="lth-nav__logo" src="https://latheevah.com/wp-content/uploads/2026/03/Latheevahblack_logo.svg" alt="Latheevah" width="176" height="44" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <img class="lth-nav__logo lth-nav__logo--fallback" src="{{ 'lth-logo-black.svg' | asset_url }}" alt="Latheevah" width="176" height="44" style="display:none" />
       {% endif %}
     </a>
 
@@ -30,13 +44,6 @@
         </svg>
       </button>
 
-      <a href="/pages/contact" class="lth-icon-btn lth-nav__hide-sm" aria-label="Contact Bradford Studio" title="Contact Studio">
-        <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true">
-          <rect x="2" y="4" width="14" height="10"/>
-          <path d="M2.5 4.5L9 9.8l6.5-5.3"/>
-        </svg>
-      </a>
-
       <a href="{{ routes.account_url | default: '/account' }}" class="lth-icon-btn lth-nav__hide-sm" aria-label="Client Account" title="Account">
         <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true">
           <circle cx="9" cy="5.5" r="3"/>
@@ -44,14 +51,14 @@
         </svg>
       </a>
 
-      <button class="lth-icon-btn lth-nav__hide-sm" type="button" id="openWishlistBtn" aria-label="Saved Pieces">
+      <button class="lth-icon-btn lth-nav__hide-sm" type="button" id="openWishlistBtn" aria-label="Saved Pieces" title="Saved Pieces">
         <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true">
           <path d="M4.5 2.5h9v13L9 12.2 4.5 15.5v-13z"/>
         </svg>
         <span class="lth-icon-btn__badge lth-icon-btn__badge--subtle" id="wishCount">1</span>
       </button>
 
-      <button class="lth-icon-btn" type="button" id="openCartBtn" aria-label="Shopping Bag">
+      <button class="lth-icon-btn" type="button" id="openCartBtn" aria-label="Shopping Bag" title="Shopping Bag">
         <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true">
           <path d="M3.5 6h11l-.9 9.5H4.4L3.5 6z"/>
           <path d="M6.2 6V4.6a2.8 2.8 0 0 1 5.6 0V6"/>
@@ -59,6 +66,146 @@
         <span class="lth-icon-btn__label">Bag</span>
         <span class="lth-icon-btn__badge" id="bagCount">{{ cart.item_count | default: 1 }}</span>
       </button>
+    </div>
+  </div>
+
+  <!-- Tier 2: Centred Category Navigation Bar with Editorial Mega-Menus -->
+  <nav class="lth-nav__bar" aria-label="Primary Navigation">
+    <div class="lth-nav__bar-inner">
+      <div class="lth-nav__item" data-mega-trigger="collection">
+        <a href="/collections/all" class="lth-nav__link">Collection</a>
+      </div>
+      <div class="lth-nav__item" data-mega-trigger="abayas">
+        <a href="/collections/abayas" class="lth-nav__link">Abayas</a>
+      </div>
+      <div class="lth-nav__item">
+        <a href="/collections/hijabs" class="lth-nav__link">Hijabs</a>
+      </div>
+      <div class="lth-nav__item">
+        <a href="/collections/smart-casuals" class="lth-nav__link">Smart Casuals <span class="lth-nav__tag">2 for &pound;80</span></a>
+      </div>
+      <div class="lth-nav__item" data-mega-trigger="atelier">
+        <a href="/pages/atelier" class="lth-nav__link">Atelier</a>
+      </div>
+      <div class="lth-nav__item">
+        <a href="/blogs/the-edit" class="lth-nav__link">The Edit</a>
+      </div>
+      <div class="lth-nav__item">
+        <a href="/pages/about" class="lth-nav__link">Our House</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Editorial Mega-Menu Panels -->
+  <div class="lth-mega" id="megaMenu" aria-hidden="true">
+    <!-- Panel: Collection -->
+    <div class="lth-mega__panel" data-mega-panel="collection">
+      <div class="lth-container lth-mega__grid">
+        <div class="lth-mega__cols">
+          <div>
+            <p class="lth-mega__heading">By Category</p>
+            <ul class="lth-mega__links">
+              <li><a href="/collections/all">All Pieces</a></li>
+              <li><a href="/collections/abayas">Nida Crepe Abayas</a></li>
+              <li><a href="/collections/hijabs">Beechwood Modal Hijabs</a></li>
+              <li><a href="/collections/smart-casuals">Smart Casual Trousers</a></li>
+              <li><a href="/collections/tailoring">Ponte Roma Tailoring</a></li>
+              <li><a href="/collections/accessories">Magnetic Pins &amp; Clips</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="lth-mega__heading">House Edits</p>
+            <ul class="lth-mega__links">
+              <li><a href="/collections/smart-casuals">Smart Casuals Duo (2 for &pound;80)</a></li>
+              <li><a href="/collections/abayas">Opaque Travel Essentials</a></li>
+              <li><a href="/pages/atelier">Custom Length Hemming</a></li>
+              <li><a href="/blogs/the-edit">The Edit Lookbook</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="lth-mega__cards">
+          <a href="/collections/abayas" class="lth-mega__card">
+            <div class="lth-mega__card-img"><img src="{{ 'lth-prod-abaya-manaal.webp' | asset_url }}" alt="Signature Nida Abayas" loading="lazy"></div>
+            <span class="lth-mega__card-title">Signature Abayas</span>
+            <span class="lth-mega__card-sub">Korean Matte Nida Crepe &rarr;</span>
+          </a>
+          <a href="/collections/smart-casuals" class="lth-mega__card">
+            <div class="lth-mega__card-img"><img src="{{ 'lth-prod-trouser-crimson.webp' | asset_url }}" alt="Smart Casuals Duo" loading="lazy"></div>
+            <span class="lth-mega__card-title">Smart Casuals Duo</span>
+            <span class="lth-mega__card-sub">Any Two for &pound;80 &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel: Abayas -->
+    <div class="lth-mega__panel" data-mega-panel="abayas">
+      <div class="lth-container lth-mega__grid">
+        <div class="lth-mega__cols">
+          <div>
+            <p class="lth-mega__heading">Silhouettes</p>
+            <ul class="lth-mega__links">
+              <li><a href="/collections/abayas">All Abayas</a></li>
+              <li><a href="/collections/abayas">Open-Front Kimono Cut</a></li>
+              <li><a href="/collections/abayas">Closed Architectural Cut</a></li>
+              <li><a href="/collections/abayas">Petite &amp; Tall (52&Prime;&ndash;60&Prime;)</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="lth-mega__heading">Fabric &amp; Fit</p>
+            <ul class="lth-mega__links">
+              <li><a href="/pages/about">Matte Korean Nida Crepe</a></li>
+              <li><a href="/pages/size-guide">Length &amp; Height Guide</a></li>
+              <li><a href="/pages/atelier">Bespoke Hemming (5&ndash;7 Days)</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="lth-mega__cards">
+          <a href="/collections/abayas" class="lth-mega__card">
+            <div class="lth-mega__card-img"><img src="{{ 'lth-prod-abaya-manaal.webp' | asset_url }}" alt="Manaal Obsidian Abaya" loading="lazy"></div>
+            <span class="lth-mega__card-title">The Manaal Abaya</span>
+            <span class="lth-mega__card-sub">Obsidian Nida &middot; &pound;85 &rarr;</span>
+          </a>
+          <a href="/collections/abayas" class="lth-mega__card">
+            <div class="lth-mega__card-img"><img src="{{ 'lth-prod-abaya-fatimah.webp' | asset_url }}" alt="Fatimah Champagne Abaya" loading="lazy"></div>
+            <span class="lth-mega__card-title">The Fatimah Abaya</span>
+            <span class="lth-mega__card-sub">Champagne Silk-Touch &middot; &pound;95 &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel: Atelier -->
+    <div class="lth-mega__panel" data-mega-panel="atelier">
+      <div class="lth-container lth-mega__grid">
+        <div class="lth-mega__cols">
+          <div>
+            <p class="lth-mega__heading">Bradford Workroom</p>
+            <ul class="lth-mega__links">
+              <li><a href="/pages/atelier">Alterations &amp; Tailoring</a></li>
+              <li><a href="/pages/atelier#atelierBook">Transparent UK Tariff</a></li>
+              <li><a href="/pages/atelier#atelierProcess">Our Four-Step Process</a></li>
+              <li><a href="/pages/contact">Visit 54 Darley Street</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="lth-mega__heading">Turnaround</p>
+            <p class="lth-mega__note">In-house alterations for Latheevah pieces and your existing wardrobe. Quoted openly, finished in 5&ndash;7 working days.</p>
+          </div>
+        </div>
+        <div class="lth-mega__cards">
+          <a href="/pages/atelier" class="lth-mega__card">
+            <div class="lth-mega__card-img"><img src="{{ 'lth-atelier-workroom.webp' | asset_url }}" alt="Bradford Atelier Workroom" loading="lazy"></div>
+            <span class="lth-mega__card-title">Bespoke Alterations</span>
+            <span class="lth-mega__card-sub">Abayas, Trousers &amp; Blazers &rarr;</span>
+          </a>
+          <a href="/pages/atelier#atelierBook" class="lth-mega__card">
+            <div class="lth-mega__card-img"><img src="{{ 'lth-interior-salon.jpg' | asset_url }}" alt="54 Darley Street Salon" loading="lazy"></div>
+            <span class="lth-mega__card-title">Darley Street Studio</span>
+            <span class="lth-mega__card-sub">Book a Commission &rarr;</span>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -82,6 +229,8 @@
     <div class="lth-nav__mobile-list">
       <a class="lth-nav__mobile-item" href="/collections/all"><span>Collection</span><span>&rarr;</span></a>
       <a class="lth-nav__mobile-item" href="/collections/abayas"><span>Abayas</span><span>&rarr;</span></a>
+      <a class="lth-nav__mobile-item" href="/collections/hijabs"><span>Hijabs</span><span>&rarr;</span></a>
+      <a class="lth-nav__mobile-item" href="/collections/smart-casuals"><span>Smart Casuals (2 for &pound;80)</span><span>&rarr;</span></a>
       <a class="lth-nav__mobile-item" href="/pages/atelier"><span>Bradford Atelier</span><span>&rarr;</span></a>
       <a class="lth-nav__mobile-item" href="/blogs/the-edit"><span>The Edit</span><span>&rarr;</span></a>
       <a class="lth-nav__mobile-item" href="/pages/about"><span>Our House</span><span>&rarr;</span></a>

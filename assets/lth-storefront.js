@@ -176,7 +176,7 @@
     {
       id: 'LTH-ACC-002',
       handle: 'sovereign-atelier-clasps',
-      name: 'Sovereign Petit HijabWeights',
+      name: 'Sovereign Petit Hijab Weights',
       subtitle: 'Set of Four',
       category: 'Accessories',
       fabric: 'Chiffon Safe',
@@ -641,9 +641,12 @@
       .join('');
   }
 
-  function renderShopGrid() {
+  let shopVisibleCount = 6;
+
+  function renderShopGrid(resetPagination = false) {
     const grid = $('#shopGrid');
     if (!grid || grid.dataset.serverRendered === 'true') return;
+    if (resetPagination) shopVisibleCount = 6;
 
     let list = PRODUCTS.filter((p) => {
       const c = state.filters.category === 'All' || p.category === state.filters.category;
@@ -655,23 +658,34 @@
     if (state.filters.sort === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
     if (state.filters.sort === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
 
+    if ($('#shopPageTitle')) {
+      $('#shopPageTitle').textContent = state.filters.category === 'All' ? 'The Collection' : state.filters.category;
+    }
+    if ($('#shopCrumbCat')) {
+      $('#shopCrumbCat').textContent = state.filters.category === 'All' ? 'The Collection' : state.filters.category;
+    }
     if ($('#shopCountLabel')) {
       $('#shopCountLabel').textContent = `${list.length} ${list.length === 1 ? 'Piece' : 'Pieces'}`;
     }
+
+    const loadWrap = $('#shopLoadMoreWrap');
 
     if (!list.length) {
       grid.innerHTML = `
         <div style="grid-column: 1 / -1; padding: 64px 24px; text-align: center;">
           <p class="t-serif">No garments match your current filter selection.</p>
         </div>`;
+      if (loadWrap) loadWrap.innerHTML = '';
       return;
     }
 
-    grid.innerHTML = list
-      .map((p) => {
-        const saved = state.wishlist.includes(p.id);
-        const activeSw = p.swatches[p.activeSwatch] || p.swatches[0];
-        return `
+    const visible = list.slice(0, shopVisibleCount);
+    const cards = [];
+
+    visible.forEach((p, idx) => {
+      const saved = state.wishlist.includes(p.id);
+      const activeSw = p.swatches[p.activeSwatch] || p.swatches[0];
+      cards.push(`
         <article class="lth-product-cell">
           <div class="lth-product-cell__media" data-pdp="${p.id}">
             <img src="${assetUrl(p.asset)}" alt="${p.name}" />
@@ -692,21 +706,73 @@
             <div class="lth-swatch-row">
               ${p.swatches
                 .map(
-                  (sw, idx) => `
-                <button type="button" class="lth-swatch-dot ${p.activeSwatch === idx ? 'is-active' : ''}"
+                  (sw, sIdx) => `
+                <button type="button" class="lth-swatch-dot ${p.activeSwatch === sIdx ? 'is-active' : ''}"
                         style="background-color:${sw.hex};"
                         title="${sw.name}"
                         aria-label="${sw.name}"
-                        data-swatch-prod="${p.id}" data-swatch-idx="${idx}"></button>
+                        data-swatch-prod="${p.id}" data-swatch-idx="${sIdx}"></button>
               `
                 )
                 .join('')}
             </div>
           </div>
         </article>
+      `);
+
+      // Interleaved Editorial / Service Promo Tile #1 (Image 2 style) after 2nd piece
+      if (idx === 1 && list.length >= 3) {
+        cards.push(`
+          <button type="button" class="lth-grid-promo lth-grid-promo--cream" data-nav="ATELIER">
+            <div class="lth-grid-promo__top">
+              <p class="lth-grid-promo__eyebrow">Need a <em>LITTLE HELP?</em></p>
+              <p class="lth-grid-promo__copy">Whether it&rsquo;s abaya length, sizing or bespoke tailoring, our Bradford Atelier is only a click away.</p>
+            </div>
+            <div class="lth-grid-promo__inset">
+              <img src="${assetUrl('lth-interior-salon.jpg')}" alt="Bradford Atelier Styling" />
+            </div>
+            <span class="lth-grid-promo__foot">Book an <strong>ATELIER APPOINTMENT</strong></span>
+          </button>
+        `);
+      }
+
+      // Interleaved Full-Bleed Campaign Offer Tile #2 (Image 3 style) after 5th piece
+      if (idx === 4 && list.length >= 6) {
+        cards.push(`
+          <button type="button" class="lth-grid-promo lth-grid-promo--full" data-shop-cat="Smart Casuals">
+            <img src="${assetUrl('lth-prod-trouser-crimson.webp')}" alt="Smart Casuals Two for £80 Duo" />
+            <div class="lth-grid-promo__veil"></div>
+            <div class="lth-grid-promo__center">
+              <span class="lth-grid-promo__display">TWO FOR &pound;80</span>
+              <span class="lth-grid-promo__sub">THE SMART CASUALS DUO</span>
+            </div>
+            <span class="lth-grid-promo__bottom-cta">Shop <strong>NOW</strong></span>
+          </button>
+        `);
+      }
+    });
+
+    grid.innerHTML = cards.join('');
+
+    if (loadWrap) {
+      const pct = Math.round((visible.length / list.length) * 100);
+      loadWrap.innerHTML = `
+        <p class="lth-loadmore__count">Showing ${visible.length} of ${list.length} pieces</p>
+        <div class="lth-loadmore__bar"><span style="width:${pct}%"></span></div>
+        ${
+          visible.length < list.length
+            ? `<button type="button" class="lth-btn lth-btn--secondary" id="shopLoadMoreBtn"><span>Load More Pieces</span>${ICONS.arrowRight}</button>`
+            : ''
+        }
       `;
-      })
-      .join('');
+      const moreBtn = $('#shopLoadMoreBtn');
+      if (moreBtn) {
+        moreBtn.addEventListener('click', () => {
+          shopVisibleCount = list.length;
+          renderShopGrid(false);
+        });
+      }
+    }
   }
 
   function renderJournal() {
@@ -966,74 +1032,231 @@
     }
   }
 
+  let activePdpProduct = null;
+  let activePdpSize = 'M';
+  let activePdpLength = '56"';
+
   function openPDP(id) {
     const p = PRODUCTS.find((x) => x.id === id);
-    const box = $('#pdpContent');
-    if (!p || !box) return;
+    if (!p) return;
 
     if ($('#searchPanel')) $('#searchPanel').classList.remove('is-open');
     closeOverlay('wishlistOverlay');
 
-    let selectedSize = p.sizes.includes('M') ? 'M' : p.sizes[0];
-    const activeSw = p.swatches[p.activeSwatch] || p.swatches[0];
+    activePdpProduct = p;
+    activePdpSize = p.sizes.includes('M') ? 'M' : p.sizes[0];
+    activePdpLength = '56"';
 
-    box.innerHTML = `
-      <div class="lth-pdp">
-        <div class="lth-pdp__media">
-          <img src="${assetUrl(p.asset)}" alt="${p.name}" />
-        </div>
-        <div class="lth-pdp__info">
-          <div>
-            <span class="t-eyebrow">${p.category}${p.duoDeal ? ' &middot; 2 for £80 Duo Eligible' : ''}</span>
-            <h2 class="t-serif" style="font-size: clamp(26px, 3vw, 34px); margin-top: 6px; line-height: 1.2;">${p.name}</h2>
-            <p style="font-size: 16px; font-weight: 500; margin-top: 8px; font-variant-numeric: tabular-nums;">
-              ${fmtGBP(p.price)} <span style="font-size:13px; font-weight:400; color:var(--lth-ink-muted); margin-left:6px;">UK VAT included</span>
-            </p>
-          </div>
+    const pageRoot = $('#pdpPageRoot');
+    if (pageRoot) {
+      const saved = state.wishlist.includes(p.id);
+      const activeSw = p.swatches[p.activeSwatch] || p.swatches[0];
+      const related = PRODUCTS.filter((x) => x.id !== p.id).slice(0, 4);
+      const isAbaya = p.category === 'Abayas';
 
-          <p style="font-size: 15.5px; color: var(--lth-ink-muted); line-height: 1.8;">${p.desc}</p>
+      pageRoot.innerHTML = `
+        <div class="lth-container">
+          <nav class="lth-crumb" aria-label="Breadcrumb">
+            <button type="button" data-nav="HOME">Home</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" data-shop-cat="${p.category}">${p.category}</button>
+            <span aria-hidden="true">/</span>
+            <span>${p.name}</span>
+          </nav>
 
-          <div style="border-top: var(--lth-hairline) solid var(--lth-border-light); padding-top: 16px;">
-            <span class="t-label" style="display:block; margin-bottom:10px; color:var(--lth-ink-muted);">
-              Colour: <strong style="color:var(--lth-ink-primary); font-weight:500;">${activeSw.name}</strong>
-            </span>
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; margin-top:16px;">
-              <span class="t-label" style="color:var(--lth-ink-muted);">Select Size</span>
-              <button type="button" class="lth-cart-item__remove" data-toast="UK XS (6–8) · S (8–10) · M (12–14) · L (16) · XL (18–20)">Size Guide</button>
+          <div class="lth-pdp-page__grid">
+            <div class="lth-pdp-gallery">
+              <div class="lth-pdp-gallery__item">
+                <img src="${assetUrl(p.asset)}" alt="${p.name} — Front View" />
+              </div>
+              <div class="lth-pdp-gallery__item">
+                <img src="${assetUrl('lth-editorial-confidence.webp')}" alt="${p.name} — Drape &amp; Silhouette Detail" />
+              </div>
+              <div class="lth-pdp-gallery__item">
+                <img src="${assetUrl('lth-atelier-workroom.webp')}" alt="Bradford Atelier Finishing Detail" />
+              </div>
             </div>
-            <div class="lth-pdp__sizes" id="pdpSizes">
-              ${p.sizes.map((sz) => `<button type="button" class="lth-size-box ${sz === selectedSize ? 'is-active' : ''}" data-pdp-sz="${sz}">${sz}</button>`).join('')}
+
+            <div class="lth-pdp-buy">
+              <div class="lth-pdp-buy__sticky">
+                <div class="lth-pdp-buy__top">
+                  <span class="t-eyebrow">${p.category} &middot; ${p.fabric}</span>
+                  <button type="button" class="lth-icon-btn ${saved ? 'is-saved' : ''}" data-wish="${p.id}" aria-label="Save to wardrobe" title="Save to wardrobe">
+                    ${ICONS.bookmark}
+                  </button>
+                </div>
+
+                <h1 class="lth-pdp-buy__title">${p.name}</h1>
+
+                <div class="lth-pdp-buy__price-row">
+                  <span class="lth-pdp-buy__price">${fmtGBP(p.price)}</span>
+                  <span class="lth-pdp-buy__tax">UK VAT included &middot; Free UK delivery &pound;50+</span>
+                </div>
+
+                ${
+                  p.duoDeal
+                    ? `<div class="lth-pdp-offer"><strong>Smart Casuals Duo:</strong> Mix &amp; match any two eligible pieces for <strong>&pound;80</strong> (applied automatically in your bag).</div>`
+                    : ''
+                }
+
+                <div class="lth-pdp-selector">
+                  <span class="t-label" style="display:block; margin-bottom:10px; color:var(--lth-ink-muted);">
+                    Colour: <strong id="pdpColourName" style="color:var(--lth-ink-primary); font-weight:500;">${activeSw.name}</strong>
+                  </span>
+                  <div class="lth-swatch-row" id="pdpSwatches">
+                    ${p.swatches
+                      .map(
+                        (sw, idx) => `
+                      <button type="button" class="lth-swatch-dot ${p.activeSwatch === idx ? 'is-active' : ''}"
+                              style="background-color:${sw.hex}; width:24px; height:24px;"
+                              title="${sw.name}" aria-label="${sw.name}" data-pdp-sw="${idx}"></button>`
+                      )
+                      .join('')}
+                  </div>
+                </div>
+
+                <div class="lth-pdp-selector">
+                  <div class="lth-pdp-selector__head">
+                    <span class="t-label" style="color:var(--lth-ink-muted);">Select Size</span>
+                    <button type="button" class="lth-pdp-sizeguide-btn" id="openSizeGuideBtn">Size &amp; Length Guide</button>
+                  </div>
+                  <div class="lth-pdp__sizes" id="pdpSizes">
+                    ${p.sizes.map((sz) => `<button type="button" class="lth-size-box ${sz === activePdpSize ? 'is-active' : ''}" data-pdp-sz="${sz}">${sz}</button>`).join('')}
+                  </div>
+                </div>
+
+                ${
+                  isAbaya
+                    ? `
+                  <div class="lth-pdp-selector">
+                    <div class="lth-pdp-selector__head">
+                      <span class="t-label" style="color:var(--lth-ink-muted);">Abaya Length (in)</span>
+                      <span style="font-size:12.5px; color:var(--lth-gold-ink);">Custom hemming available</span>
+                    </div>
+                    <div class="lth-pdp__sizes" id="pdpLengths">
+                      ${['52"', '54"', '56"', '58"', '60"']
+                        .map((ln) => `<button type="button" class="lth-size-box ${ln === activePdpLength ? 'is-active' : ''}" data-pdp-len="${ln}">${ln}</button>`)
+                        .join('')}
+                    </div>
+                  </div>`
+                    : ''
+                }
+
+                <button type="button" class="lth-btn lth-btn--primary lth-pdp-buy__cta" id="mainPdpAddBtn">
+                  <span>Add to Bag &mdash; ${fmtGBP(p.price)}</span>
+                  ${ICONS.arrowRight}
+                </button>
+
+                <ul class="lth-pdp-specs">
+                  <li><strong>Fit &amp; Modesty:</strong> ${p.subtitle}. Full opacity tested in daylight; cut for composed coverage without cling.</li>
+                  <li><strong>Model Notes:</strong> Model is 5&prime;8&Prime; (173cm) wearing UK S (8&ndash;10)${isAbaya ? ' · Length 56&Prime;' : ''}.</li>
+                  <li><strong>Bradford Atelier:</strong> Need a custom hem or sleeve adjustment? Finished in-house in 5&ndash;7 working days.</li>
+                </ul>
+
+                <div class="lth-accordion">
+                  <details open>
+                    <summary><span>Description</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></summary>
+                    <div class="lth-accordion__body"><p>${p.desc}</p></div>
+                  </details>
+                  <details>
+                    <summary><span>Fabric &amp; Care</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></summary>
+                    <div class="lth-accordion__body">
+                      <ul>
+                        <li>Textile: ${p.fabric} (${p.subtitle}).</li>
+                        <li>Cool gentle wash at 30&deg;C; do not wring; steam lightly on reverse.</li>
+                        <li>Engineered for crease recovery across travel and full workdays.</li>
+                      </ul>
+                    </div>
+                  </details>
+                  <details>
+                    <summary><span>Bradford Atelier &amp; Studio</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></summary>
+                    <div class="lth-accordion__body">
+                      <p>54 Darley Street, Suite E, Bradford, BD1 3HN &middot; Mon&ndash;Fri, 09:00&ndash;17:00 GMT.</p>
+                      <button type="button" class="lth-pdp-sizeguide-btn" data-nav="ATELIER" style="margin-top:6px;">Book bespoke hemming or alterations &rarr;</button>
+                    </div>
+                  </details>
+                  <details>
+                    <summary><span>Delivery &amp; Returns</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></summary>
+                    <div class="lth-accordion__body">
+                      <p>Complimentary UK Tracked Royal Mail on orders &pound;50+ (&pound;3.95 standard). 30-day returns on unworn pieces.</p>
+                    </div>
+                  </details>
+                </div>
+              </div>
             </div>
           </div>
 
-          <button type="button" class="lth-btn lth-btn--primary" id="pdpAddBtn" style="width:100%; margin-top:6px;">
-            <span>Add to Shopping Bag &mdash; ${fmtGBP(p.price)}</span>
-            ${ICONS.arrowRight}
-          </button>
-
-          <div style="font-size: 13.5px; color: var(--lth-ink-muted); border-top: var(--lth-hairline) solid var(--lth-border-light); padding-top: 14px; display:flex; flex-direction:column; gap:6px;">
-            <span>&bull; Textile: ${p.fabric} (${p.subtitle})</span>
-            <span>&bull; Complimentary UK Tracked Royal Mail delivery over £50</span>
-            <span>&bull; Optional Bradford Atelier hemming available (5–7 working days)</span>
+          <div class="lth-pdp-related">
+            <h2 class="lth-pdp-related__title t-display">You Might Also Like</h2>
+            <div class="lth-product-grid lth-product-grid--4">
+              ${related
+                .map(
+                  (r) => `
+                <article class="lth-product-cell">
+                  <div class="lth-product-cell__media" data-pdp="${r.id}">
+                    <img src="${assetUrl(r.asset)}" alt="${r.name}" />
+                    ${r.duoDeal ? '<span class="lth-product-cell__tag">2 for £80</span>' : ''}
+                  </div>
+                  <div class="lth-product-cell__body">
+                    <div class="lth-product-cell__top">
+                      <h3 class="lth-product-cell__name" data-pdp="${r.id}">${r.name}</h3>
+                      <span class="lth-product-cell__price">${fmtGBP(r.price)}</span>
+                    </div>
+                    <p class="lth-product-cell__fabric">${r.fabric}</p>
+                  </div>
+                </article>`
+                )
+                .join('')}
+            </div>
           </div>
         </div>
-      </div>
-    `;
+      `;
 
-    $('#pdpSizes').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-pdp-sz]');
-      if (!btn) return;
-      selectedSize = btn.dataset.pdpSz;
-      $$('#pdpSizes .lth-size-box').forEach((b) => b.classList.toggle('is-active', b === btn));
-    });
+      // Bind PDP page interactions
+      const bind = (sel, evt, fn) => {
+        const el = $(sel);
+        if (el) el.addEventListener(evt, fn);
+      };
+      bind('#pdpSwatches', 'click', (e) => {
+        const b = e.target.closest('[data-pdp-sw]');
+        if (!b) return;
+        p.activeSwatch = Number(b.dataset.pdpSw);
+        $$('#pdpSwatches .lth-swatch-dot').forEach((x) => x.classList.toggle('is-active', x === b));
+        if ($('#pdpColourName')) $('#pdpColourName').textContent = p.swatches[p.activeSwatch].name;
+      });
+      bind('#pdpSizes', 'click', (e) => {
+        const b = e.target.closest('[data-pdp-sz]');
+        if (!b) return;
+        activePdpSize = b.dataset.pdpSz;
+        $$('#pdpSizes .lth-size-box').forEach((x) => x.classList.toggle('is-active', x === b));
+      });
+      bind('#pdpLengths', 'click', (e) => {
+        const b = e.target.closest('[data-pdp-len]');
+        if (!b) return;
+        activePdpLength = b.dataset.pdpLen;
+        $$('#pdpLengths .lth-size-box').forEach((x) => x.classList.toggle('is-active', x === b));
+      });
+      bind('#openSizeGuideBtn', 'click', () => openOverlay('sizeGuideOverlay'));
+      bind('#mainPdpAddBtn', 'click', () => {
+        const szLabel = isAbaya ? `${activePdpSize} / ${activePdpLength}` : activePdpSize;
+        addToCart(p, szLabel);
+      });
 
-    $('#pdpAddBtn').addEventListener('click', () => {
-      closeOverlay('pdpOverlay');
-      addToCart(p, selectedSize);
-    });
+      if ($('#stickyPdpTitle')) $('#stickyPdpTitle').textContent = p.name;
+      if ($('#stickyPdpPrice')) $('#stickyPdpPrice').textContent = fmtGBP(p.price);
 
+      navigate('PRODUCT');
+      return;
+    }
+
+    // Fallback modal if no full-page root
+    const box = $('#pdpContent');
+    if (!box) return;
+    box.innerHTML = `<div class="lth-pdp"><div class="lth-pdp__media"><img src="${assetUrl(p.asset)}" alt="${p.name}" /></div><div class="lth-pdp__info"><h2 class="t-serif">${p.name}</h2><p>${fmtGBP(p.price)}</p><p>${p.desc}</p></div></div>`;
     openOverlay('pdpOverlay');
   }
+
+  window.__LTH_OPEN_PDP__ = openPDP;
 
   function openArticle(id) {
     const a = ARTICLES.find((x) => x.id === id);
@@ -1422,4 +1645,210 @@
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+/* ==========================================================================
+   v7 CONTROLLERS — Mega-Menu · Region · Grid Density · Sticky PDP Bar ·
+                    Welcome Modal · Desktop Lenis + GSAP Sync
+   ========================================================================== */
+(function () {
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+  function initV7() {
+    // 1. Editorial Mega-Menu
+    const nav = $('.lth-nav--tiered');
+    const mega = $('#megaMenu');
+    if (nav && mega) {
+      let closeTimer = null;
+      const openPanel = (key) => {
+        clearTimeout(closeTimer);
+        $$('.lth-mega__panel', mega).forEach((p) => p.classList.toggle('is-active', p.dataset.megaPanel === key));
+        mega.classList.add('is-open');
+        mega.setAttribute('aria-hidden', 'false');
+      };
+      const closeMega = () => {
+        mega.classList.remove('is-open');
+        mega.setAttribute('aria-hidden', 'true');
+      };
+
+      $$('[data-mega-trigger]', nav).forEach((item) => {
+        item.addEventListener('mouseenter', () => openPanel(item.dataset.megaTrigger));
+        item.addEventListener('focusin', () => openPanel(item.dataset.megaTrigger));
+      });
+      mega.addEventListener('mouseenter', () => clearTimeout(closeTimer));
+      nav.addEventListener('mouseleave', () => {
+        closeTimer = setTimeout(closeMega, 140);
+      });
+      mega.addEventListener('click', (e) => {
+        const pdpBtn = e.target.closest('[data-open-pdp]');
+        if (pdpBtn) {
+          closeMega();
+          if (typeof window.__LTH_OPEN_PDP__ === "function") window.__LTH_OPEN_PDP__(pdpBtn.dataset.openPdp);
+          return;
+        }
+        if (e.target.closest('button, a')) closeMega();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMega();
+      });
+    }
+
+    // 2. Region Selector
+    const regionWrap = $('#regionWrap');
+    const regionBtn = $('#regionBtn');
+    const regionMenu = $('#regionMenu');
+    const regionLabel = $('#regionLabel');
+    if (regionWrap && regionBtn && regionMenu) {
+      regionBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = regionWrap.classList.toggle('is-open');
+        regionBtn.setAttribute('aria-expanded', String(open));
+      });
+      regionMenu.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-region]');
+        if (!b) return;
+        if (regionLabel) regionLabel.textContent = b.dataset.region;
+        regionWrap.classList.remove('is-open');
+        regionBtn.setAttribute('aria-expanded', 'false');
+      });
+      document.addEventListener('click', () => {
+        regionWrap.classList.remove('is-open');
+        regionBtn.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    // 3. Listing Grid Density Toggle (2-col vs 4-col)
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.lth-density__btn[data-grid-cols]');
+      if (!btn) return;
+      const cols = btn.dataset.gridCols;
+      const grid = $('#shopGrid');
+      if (!grid) return;
+      grid.classList.toggle('lth-product-grid--2', cols === '2');
+      $$('.lth-density__btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+    });
+
+    // 4. Sticky Bottom Add-to-Bag Bar on Single Product Page
+    const stickyBar = $('#stickyPdpBar');
+    const stickyBtn = $('#stickyPdpAddBtn');
+    if (stickyBar) {
+      const updateSticky = () => {
+        const pdpView = $('#view-PRODUCT');
+        const onPdp = !pdpView || pdpView.classList.contains('is-active');
+        const mainBtn = $('#mainPdpAddBtn');
+        if (!onPdp || !mainBtn) {
+          stickyBar.classList.remove('is-visible');
+          stickyBar.setAttribute('aria-hidden', 'true');
+          return;
+        }
+        const rect = mainBtn.getBoundingClientRect();
+        const show = rect.bottom < 80;
+        stickyBar.classList.toggle('is-visible', show);
+        stickyBar.setAttribute('aria-hidden', String(!show));
+      };
+      window.addEventListener('scroll', updateSticky, { passive: true });
+      document.addEventListener('click', () => setTimeout(updateSticky, 80));
+      if (stickyBtn) {
+        stickyBtn.addEventListener('click', () => {
+          const mainBtn = $('#mainPdpAddBtn');
+          if (mainBtn) mainBtn.click();
+        });
+      }
+    }
+
+    // 5. Split-Screen Welcome 10% Off Modal (Delayed, Dismissible & Minimizable)
+    const welcomeOverlay = $('#welcomeOverlay');
+    const welcomeTab = $('#welcomeTab');
+    const welcomeMin = $('#welcomeMinBtn');
+    const welcomeClose = $('#welcomeCloseBtn');
+    const welcomeForm = $('#welcomeForm');
+
+    if (welcomeOverlay) {
+      const STORAGE_KEY = 'lth_welcome_state_v1';
+      const stateVal = sessionStorage.getItem(STORAGE_KEY);
+
+      const openWelcome = () => {
+        if ($('.lth-overlay.is-open')) return;
+        welcomeOverlay.classList.add('is-open');
+        welcomeOverlay.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('is-locked');
+        if (welcomeTab) welcomeTab.classList.remove('is-visible');
+      };
+      const minimizeWelcome = () => {
+        welcomeOverlay.classList.remove('is-open');
+        welcomeOverlay.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('is-locked');
+        sessionStorage.setItem(STORAGE_KEY, 'min');
+        if (welcomeTab) welcomeTab.classList.add('is-visible');
+      };
+      const dismissWelcome = () => {
+        welcomeOverlay.classList.remove('is-open');
+        welcomeOverlay.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('is-locked');
+        sessionStorage.setItem(STORAGE_KEY, 'closed');
+        if (welcomeTab) welcomeTab.classList.remove('is-visible');
+      };
+
+      if (stateVal === 'min' && welcomeTab) {
+        welcomeTab.classList.add('is-visible');
+      } else if (!stateVal) {
+        setTimeout(openWelcome, 9000);
+      }
+
+      if (welcomeMin) welcomeMin.addEventListener('click', minimizeWelcome);
+      if (welcomeClose) welcomeClose.addEventListener('click', dismissWelcome);
+      if (welcomeTab) welcomeTab.addEventListener('click', openWelcome);
+      welcomeOverlay.addEventListener('click', (e) => {
+        if (e.target === welcomeOverlay) minimizeWelcome();
+      });
+      if (welcomeForm) {
+        welcomeForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          dismissWelcome();
+          const toast = $('#toast');
+          if (toast) {
+            toast.textContent = 'Welcome to Latheevah — use code LATHEEVAH10 for 10% off your first order.';
+            toast.classList.add('is-visible');
+            setTimeout(() => toast.classList.remove('is-visible'), 4200);
+          }
+        });
+      }
+    }
+
+    // 6. Subtle Desktop Lenis Smooth Scroll synced with GSAP ScrollTrigger
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isDesktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!reduce && isDesktopPointer && typeof window.Lenis === 'function') {
+      const lenis = new window.Lenis({
+        duration: 1.05,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        touchMultiplier: 1
+      });
+      window.__LTH_LENIS__ = lenis;
+
+      if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
+        lenis.on('scroll', window.ScrollTrigger.update);
+        window.gsap.ticker.add((time) => lenis.raf(time * 1000));
+        window.gsap.ticker.lagSmoothing(0);
+      } else {
+        const raf = (time) => {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        };
+        requestAnimationFrame(raf);
+      }
+
+      // Pause Lenis automatically when any drawer or modal locks body scroll
+      const mo = new MutationObserver(() => {
+        if (document.body.classList.contains('is-locked')) lenis.stop();
+        else lenis.start();
+      });
+      mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV7);
+  else initV7();
 })();

@@ -1,0 +1,97 @@
+<!-- Obsidian Editorial 5-Tile Discovery Gallery -->
+<section class="lth-discover" aria-label="{{ section.settings.heading | default: 'Discover More' }}">
+  <div class="lth-discover__head" data-reveal>
+    <h2 class="lth-discover__title t-display">{{ section.settings.heading | default: 'Discover More' }}</h2>
+  </div>
+
+  <div class="lth-discover__grid">
+    <!-- Tile 1: Signature Abayas -->
+    <a href="/collections/abayas" class="lth-discover__tile" data-clip="up" style="--i:0">
+      <div class="lth-discover__media">
+        <img src="{{ 'lth-prod-abaya-manaal.webp' | asset_url }}" alt="Signature Nida Crepe Abayas" loading="lazy">
+        <div class="lth-discover__veil"></div>
+        <div class="lth-discover__overlay">
+          <span class="lth-discover__big">NIDA CREPE</span>
+          <span class="lth-discover__sub">THE ABAYA EDIT</span>
+        </div>
+      </div>
+      <span class="lth-discover__cta">Shop Abayas <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
+    </a>
+
+    <!-- Tile 2: Accessories & Pins -->
+    <a href="/collections/accessories" class="lth-discover__tile" data-clip="up" style="--i:1">
+      <div class="lth-discover__media">
+        <img src="{{ 'lth-prod-pins-cloud.webp' | asset_url }}" alt="Magnetic Hijab Pins" loading="lazy">
+        <div class="lth-discover__veil lth-discover__veil--soft"></div>
+        <div class="lth-discover__overlay">
+          <span class="lth-discover__big">NO-SNAG</span>
+          <span class="lth-discover__sub">MAGNETIC PINS</span>
+        </div>
+      </div>
+      <span class="lth-discover__cta">Shop Accessories <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
+    </a>
+
+    <!-- Tile 3: Smart Casuals Duo Offer -->
+    <a href="/collections/smart-casuals" class="lth-discover__tile" data-clip="up" style="--i:2">
+      <div class="lth-discover__media">
+        <img src="{{ 'lth-prod-trouser-crimson.webp' | asset_url }}" alt="Smart Casuals Two for £80 Duo" loading="lazy">
+        <div class="lth-discover__veil"></div>
+        <div class="lth-discover__overlay lth-discover__overlay--editorial">
+          <span class="lth-discover__kicker">SMART CASUALS</span>
+          <span class="lth-discover__big">TWO FOR &pound;80</span>
+          <span class="lth-discover__sub">MIX &amp; MATCH OFFER</span>
+        </div>
+      </div>
+      <span class="lth-discover__cta">Shop Offer <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
+    </a>
+
+    <!-- Tile 4: Split 2-Up Editorial & Atelier -->
+    <a href="/pages/atelier" class="lth-discover__tile" data-clip="up" style="--i:3">
+      <div class="lth-discover__media lth-discover__media--split">
+        <div class="lth-discover__half">
+          <img src="{{ 'lth-editorial-confidence.webp' | asset_url }}" alt="Just Landed Lookbook" loading="lazy">
+          <div class="lth-discover__veil"></div>
+          <span class="lth-discover__split-label">JUST LANDED</span>
+        </div>
+        <div class="lth-discover__half">
+          <img src="{{ 'lth-atelier-workroom.webp' | asset_url }}" alt="Bradford Atelier Workroom" loading="lazy">
+          <div class="lth-discover__veil"></div>
+          <span class="lth-discover__split-label">BRADFORD ATELIER</span>
+        </div>
+      </div>
+      <span class="lth-discover__cta">Explore Atelier <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
+    </a>
+
+    <!-- Tile 5: Beechwood Modal Hijabs -->
+    <a href="/collections/hijabs" class="lth-discover__tile" data-clip="up" style="--i:4">
+      <div class="lth-discover__media">
+        <img src="{{ 'lth-prod-hijab-zaytoon.webp' | asset_url }}" alt="Beechwood Modal Hijabs" loading="lazy">
+        <div class="lth-discover__veil"></div>
+        <div class="lth-discover__overlay">
+          <span class="lth-discover__big">MODAL</span>
+          <span class="lth-discover__sub">NEW COLLECTION</span>
+        </div>
+      </div>
+      <span class="lth-discover__cta">Shop Hijabs <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Discover More Gallery",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Discover More"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Discover More Gallery"
+    }
+  ]
+}
+{% endschema %}

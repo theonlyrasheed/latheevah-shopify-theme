@@ -1,60 +1,140 @@
-<section class="lth-container" style="padding: var(--lth-section-space) var(--lth-gutter);">
-  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); border: var(--lth-hairline) solid var(--lth-border-light); background: var(--lth-surface-raised);">
-    <div style="aspect-ratio: 3/4; background:#E7E1D6; border-right: var(--lth-hairline) solid var(--lth-border-light);">
-      {% if product.featured_image %}
-        <img
-          src="{{ product.featured_image | image_url: width: 1200 }}"
-          alt="{{ product.title | escape }}"
-          style="width:100%; height:100%; object-fit:cover;"
-        >
-      {% endif %}
-    </div>
+<!-- Full Editorial Single Product Page — Sticky Buy-Box, Modesty & Length Specs, Accordions, Sticky Add-to-Bag -->
+<section class="lth-pdp-page" id="pdpPage">
+  <div class="lth-container">
+    <nav class="lth-crumb" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url | default: '/' }}">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ collection.url | default: '/collections/all' }}">{{ collection.title | default: product.type | default: 'Collection' }}</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ product.title }}</span>
+    </nav>
 
-    <div style="padding: clamp(28px, 4.5vw, 56px); display:flex; flex-direction:column; gap:20px;">
-      <span class="t-eyebrow">
-        {{ product.type }}
-        {% if product.tags contains 'duo-deal' %} &middot; 2 for £80 Duo Deal{% endif %}
-      </span>
-      <h1 class="t-display" style="font-size: clamp(28px, 3.2vw, 40px);">{{ product.title }}</h1>
-      <p class="t-serif" style="font-size: 24px;">{{ product.selected_or_first_available_variant.price | money }}</p>
-
-      {% render 'lth-divider', left: true %}
-
-      <div style="font-size: 15.5px; color: var(--lth-ink-muted); line-height: 1.8;">
-        {{ product.description }}
+    <div class="lth-pdp-page__grid">
+      <!-- Left: Tall Multi-Frame Editorial Gallery -->
+      <div class="lth-pdp-gallery">
+        {% if product.images.size > 0 %}
+          {% for image in product.images %}
+            <div class="lth-pdp-gallery__item">
+              <img src="{{ image | image_url: width: 1200 }}" alt="{{ image.alt | default: product.title | escape }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="lth-pdp-gallery__item">
+            <img src="{{ 'lth-prod-abaya-manaal.webp' | asset_url }}" alt="{{ product.title | escape }}">
+          </div>
+        {% endif %}
       </div>
 
-      {% form 'product', product %}
-        {% unless product.has_only_default_variant %}
-          <div class="lth-form-field" style="margin-top: 8px;">
-            <label class="t-label" for="VariantSelect-{{ section.id }}">Select Size / Option</label>
-            <select id="VariantSelect-{{ section.id }}" name="id" class="lth-form-input">
-              {% for variant in product.variants %}
-                <option value="{{ variant.id }}" {% unless variant.available %}disabled{% endunless %}>
-                  {{ variant.title }} &mdash; {{ variant.price | money }}
-                </option>
-              {% endfor %}
-            </select>
+      <!-- Right: Sticky Editorial Buy-Box -->
+      <div class="lth-pdp-buy">
+        <div class="lth-pdp-buy__sticky">
+          <div class="lth-pdp-buy__top">
+            <span class="t-eyebrow">{{ product.type | default: 'Latheevah Archive' }}</span>
+            <button type="button" class="lth-icon-btn" id="pdpSaveBtn" aria-label="Save to wardrobe" title="Save to wardrobe">
+              <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.5h9v13L9 12.2 4.5 15.5v-13z"/></svg>
+            </button>
           </div>
-        {% else %}
-          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-        {% endunless %}
 
-        <button type="submit" class="lth-btn lth-btn--primary" style="width:100%; margin-top:8px;">
-          Add to Bag &mdash; {{ product.selected_or_first_available_variant.price | money }}
-        </button>
-      {% endform %}
+          <h1 class="lth-pdp-buy__title">{{ product.title }}</h1>
 
-      <p style="font-size: 13.5px; color: var(--lth-ink-muted); border-top: var(--lth-hairline) solid var(--lth-border-light); padding-top: 16px;">
-        Free UK Tracked Delivery over £50 &middot; In-house Bradford Atelier tailoring available.
-      </p>
+          <div class="lth-pdp-buy__price-row">
+            <span class="lth-pdp-buy__price">{{ product.price | money }}</span>
+            {% if product.compare_at_price > product.price %}
+              <span class="lth-pdp-buy__compare">{{ product.compare_at_price | money }}</span>
+            {% endif %}
+            <span class="lth-pdp-buy__tax">UK VAT included &middot; Free delivery &pound;50+</span>
+          </div>
+
+          {% if product.tags contains 'duo-deal' %}
+            <div class="lth-pdp-offer">
+              <strong>Smart Casuals Duo:</strong> Mix &amp; match any two for <strong>&pound;80</strong> (applied automatically in your bag).
+            </div>
+          {% endif %}
+
+          {% form 'product', product, class: 'lth-pdp-form', id: 'mainPdpForm' %}
+            {% unless product.has_only_default_variant %}
+              <div class="lth-pdp-selector">
+                <div class="lth-pdp-selector__head">
+                  <label class="t-label" for="pdpVariantSelect">Select your size</label>
+                  <button type="button" class="lth-pdp-sizeguide-btn" id="openSizeGuideBtn">Size &amp; Length Guide</button>
+                </div>
+                <select name="id" id="pdpVariantSelect" class="lth-select" style="width:100%;">
+                  {% for variant in product.variants %}
+                    <option value="{{ variant.id }}" {% unless variant.available %}disabled{% endunless %}>
+                      {{ variant.title }} &mdash; {{ variant.price | money }}{% unless variant.available %} (Sold out){% endunless %}
+                    </option>
+                  {% endfor %}
+                </select>
+              </div>
+            {% else %}
+              <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            {% endunless %}
+
+            <button type="submit" class="lth-btn lth-btn--primary lth-pdp-buy__cta" id="mainPdpAddBtn">
+              <span>Add to Bag &mdash; {{ product.price | money }}</span>
+              <svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
+            </button>
+          {% endform %}
+
+          <ul class="lth-pdp-specs">
+            <li><strong>Fit &amp; Modesty:</strong> Full opacity tested in daylight; designed for effortless coverage without cling.</li>
+            <li><strong>Model Notes:</strong> Model is 5&prime;8&Prime; (173cm) wearing UK S (8&ndash;10).</li>
+            <li><strong>Custom Hemming:</strong> Need a custom length? Our Bradford Atelier finishes hems in 5&ndash;7 working days.</li>
+          </ul>
+
+          <!-- Structured Editorial Accordions -->
+          <div class="lth-accordion">
+            <details open>
+              <summary><span>Description</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></summary>
+              <div class="lth-accordion__body">{{ product.description }}</div>
+            </details>
+            <details>
+              <summary><span>Fabric &amp; Care</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></summary>
+              <div class="lth-accordion__body">
+                <ul>
+                  <li>Cool gentle wash at 30&deg;C or dry clean for structured tailoring.</li>
+                  <li>Hang dry on wide-shouldered hanger; steam lightly on reverse.</li>
+                  <li>Selected for natural crease recovery across travel and long workdays.</li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary><span>Bradford Atelier &amp; Studio</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></summary>
+              <div class="lth-accordion__body">
+                <p>54 Darley Street, Suite E, Bradford, BD1 3HN &middot; Mon&ndash;Fri, 09:00&ndash;17:00 GMT.</p>
+                <p><a href="/pages/atelier" style="color: var(--lth-gold-ink); text-decoration: underline;">Book custom hemming or sleeve tailoring &rarr;</a></p>
+              </div>
+            </details>
+            <details>
+              <summary><span>Delivery &amp; Returns</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></summary>
+              <div class="lth-accordion__body">
+                <p>Complimentary UK Tracked Royal Mail on orders &pound;50+ (&pound;3.95 standard). 30-day returns on unworn pieces in original packaging.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Bottom Add-to-Bag Bar -->
+  <div class="lth-sticky-bar" id="stickyPdpBar" aria-hidden="true">
+    <div class="lth-container lth-sticky-bar__inner">
+      <div class="lth-sticky-bar__info">
+        <span class="lth-sticky-bar__title">{{ product.title }}</span>
+        <span class="lth-sticky-bar__price">{{ product.price | money }}</span>
+      </div>
+      <button type="button" class="lth-btn lth-btn--primary" id="stickyPdpAddBtn">
+        <span>Add to Bag</span>
+        <svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
+      </button>
     </div>
   </div>
 </section>
 
 {% schema %}
 {
-  "name": "Main Product Detail",
+  "name": "Main Product Editorial",
   "settings": []
 }
 {% endschema %}

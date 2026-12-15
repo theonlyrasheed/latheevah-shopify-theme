@@ -64,13 +64,15 @@ def build():
         open(os.path.join(ASSETS_DIR, c), encoding="utf-8").read()
         for c in ["lth-tokens.css", "lth-base.css", "lth-sections.css"]
     )
-    js_bundle = open(os.path.join(ASSETS_DIR, "lth-storefront.js"), encoding="utf-8").read()
+    js_bundle = "\n;\n".join(
+        open(os.path.join(ASSETS_DIR, j), encoding="utf-8").read()
+        for j in ["gsap.min.js", "ScrollTrigger.min.js", "lenis.min.js", "lth-storefront.js"]
+    )
     html = open(PREVIEW_HTML, encoding="utf-8").read()
 
-    # Remove external Google Fonts & Cloudflare GSAP tags so strict iframe CSP produces zero errors
-    html = re.sub(r'<link[^>]+fonts\.googleapis\.com[^>]*>\s*', '', html)
-    html = re.sub(r'<link[^>]+fonts\.gstatic\.com[^>]*>\s*', '', html)
+    # Keep Google Fonts for GitHub Pages (docs/index.html), strip only CDN GSAP if any
     html = re.sub(r'<script[^>]+cdnjs\.cloudflare\.com[^>]*></script>\s*', '', html)
+    html = re.sub(r'<script src="\.\./assets/(?:gsap|ScrollTrigger|lenis)\.min\.js" defer></script>\s*', '', html)
 
     # Replace external CSS links with inline <style>
     html = re.sub(r'<link rel="stylesheet" href="\.\./assets/lth-[^"]+" />\s*', '', html)
@@ -87,7 +89,7 @@ def build():
         _d=base64.b64encode(open(os.path.join(ASSETS_DIR,_n),'rb').read()).decode() if 'base64' in globals() else _b.b64encode(open(os.path.join(ASSETS_DIR,_n),'rb').read()).decode()
         html=html.replace('../assets/'+_n,'data:image/svg+xml;base64,'+_d)
 
-    # Replace external script tag with inline asset map + synchronous hydration + lth-storefront.js
+    # Replace external script tag with inline asset map + synchronous hydration + bundled JS
     html = re.sub(
         r"<script>\s*window\.LTH_ASSET_BASE = '\.\./assets/';\s*</script>\s*<script src=\"\.\./assets/lth-storefront\.js\" defer></script>",
         "",

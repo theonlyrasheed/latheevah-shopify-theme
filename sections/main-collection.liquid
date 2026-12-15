@@ -1,29 +1,69 @@
-<section class="lth-page-head">
+<section class="lth-page-head lth-page-head--editorial">
   <div class="lth-container">
+    <nav class="lth-crumb" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url | default: '/' }}">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ collection.title | default: 'The Collection' }}</span>
+    </nav>
     <div class="lth-page-head__row">
       <div>
-        <p class="t-eyebrow">Latheevah Catalog</p>
         <h1 class="lth-page-head__title t-display">{{ collection.title | default: 'The Collection' }}</h1>
+        <p class="lth-page-head__lede t-serif">
+          {{ collection.description | default: 'From architectural Korean Nida abayas and structured Ponte Roma tailoring to everyday Smart Casuals — cut for opacity and composure.' }}
+        </p>
       </div>
-      <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+      <div class="lth-shop-meta">
         <span class="t-label" style="color: var(--lth-ink-muted);" id="shopCountLabel">
           {{ collection.products_count | default: 10 }} Pieces
         </span>
+        <div class="lth-density" role="group" aria-label="Grid density">
+          <button type="button" class="lth-density__btn" data-grid-cols="2" aria-label="2 columns" title="2 columns">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="5.5" height="12"/><rect x="9" y="2" width="5.5" height="12"/></svg>
+          </button>
+          <button type="button" class="lth-density__btn is-active" data-grid-cols="4" aria-label="4 columns" title="4 columns">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="2.6" height="12"/><rect x="4.8" y="2" width="2.6" height="12"/><rect x="8.6" y="2" width="2.6" height="12"/><rect x="12.4" y="2" width="2.6" height="12"/></svg>
+          </button>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <section class="lth-container">
-  {% paginate collection.products by 16 %}
-    <div class="lth-product-grid" id="shopGrid" data-server-rendered="true">
+  {% paginate collection.products by 12 %}
+    <div class="lth-product-grid lth-product-grid--4" id="shopGrid" data-server-rendered="true">
       {% for product in collection.products %}
         {% render 'product-card', product: product %}
+        {% if forloop.index == 2 %}
+          <a href="/pages/atelier" class="lth-grid-promo lth-grid-promo--cream">
+            <div class="lth-grid-promo__top">
+              <p class="lth-grid-promo__eyebrow">Need a <em>LITTLE HELP?</em></p>
+              <p class="lth-grid-promo__copy">Whether it&rsquo;s abaya length, sizing or bespoke tailoring, our Bradford Atelier is only a click away.</p>
+            </div>
+            <div class="lth-grid-promo__inset">
+              <img src="{{ 'lth-interior-salon.jpg' | asset_url }}" alt="Bradford Atelier Styling &amp; Alterations" loading="lazy">
+            </div>
+            <span class="lth-grid-promo__foot">Book an <strong>ATELIER APPOINTMENT</strong></span>
+          </a>
+        {% elsif forloop.index == 6 %}
+          <a href="/collections/smart-casuals" class="lth-grid-promo lth-grid-promo--full">
+            <img src="{{ 'lth-prod-trouser-crimson.webp' | asset_url }}" alt="Smart Casuals Two for £80 Duo" loading="lazy">
+            <div class="lth-grid-promo__veil"></div>
+            <div class="lth-grid-promo__center">
+              <span class="lth-grid-promo__display">TWO FOR &pound;80</span>
+              <span class="lth-grid-promo__sub">THE SMART CASUALS DUO</span>
+            </div>
+            <span class="lth-grid-promo__bottom-cta">Shop <strong>NOW</strong></span>
+          </a>
+        {% endif %}
       {% endfor %}
     </div>
-    {% if paginate.pages > 1 %}
-      <div style="padding-bottom: var(--lth-section-space); text-align:center;">
-        {{ paginate | default_pagination }}
+
+    {% if paginate.next %}
+      <div class="lth-loadmore" id="shopLoadMoreWrap" data-next-url="{{ paginate.next.url }}">
+        <p class="lth-loadmore__count">Showing {{ paginate.current_offset | plus: collection.products.size }} of {{ paginate.items }} pieces</p>
+        <div class="lth-loadmore__bar"><span style="width: {{ paginate.current_offset | plus: collection.products.size | times: 100 | divided_by: paginate.items }}%"></span></div>
+        <button type="button" class="lth-btn lth-btn--secondary" id="shopLoadMoreBtn"><span>Load More Pieces</span></button>
       </div>
     {% endif %}
   {% endpaginate %}

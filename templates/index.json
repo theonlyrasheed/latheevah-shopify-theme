@@ -65,57 +65,10 @@
       "type": "editorial-lookbook",
       "settings": { "eyebrow": "The Collection", "heading": "Signature Pieces" }
     },
-    "atelier_tariff": {
-      "type": "atelier-tariff-dark",
-      "blocks": {
-        "t1": { "type": "service", "settings": { "category": "LENGTH & HEMS", "title": "ABAYA HEMMING", "price": "from £25" } },
-        "t2": { "type": "service", "settings": { "category": "SMART CASUALS", "title": "TROUSER TAILORING", "price": "from £18" } },
-        "t3": { "type": "service", "settings": { "category": "CONTOUR FIT", "title": "BESPOKE FITTINGS", "price": "from £35" } },
-        "t4": { "type": "service", "settings": { "category": "STUDIO SALON", "title": "GARMENT REFINEMENT", "price": "from £22" } },
-        "t5": { "type": "service", "settings": { "category": "COVERAGE", "title": "CUSTOM MODESTY", "price": "from £45" } }
-      },
-      "block_order": ["t1", "t2", "t3", "t4", "t5"],
-      "settings": { "show_engraving": true }
-    },
-    "studio": {
-      "type": "bradford-studio",
-      "blocks": {
-        "f1": {
-          "type": "fabric",
-          "settings": {
-            "number": "01",
-            "name": "Nida Crepe",
-            "description": "Matte-finish woven fabric with a cool hand, fluid drape, and natural crease resistance for Abayas and modest dresses."
-          }
-        },
-        "f2": {
-          "type": "fabric",
-          "settings": {
-            "number": "02",
-            "name": "Chiffon",
-            "description": "Lightweight, airy georgette chosen for effortless movement and refined layering across Hijabs and occasion wear."
-          }
-        },
-        "f3": {
-          "type": "fabric",
-          "settings": {
-            "number": "03",
-            "name": "Ponte Roma",
-            "description": "Structured double-knit engineered for professional modest wear — holding sharp tailored lines through long workdays."
-          }
-        },
-        "f4": {
-          "type": "fabric",
-          "settings": {
-            "number": "04",
-            "name": "Jersey Knit",
-            "description": "High-recovery everyday knit selected to drape cleanly without pins and return to its original shape wash after wash."
-          }
-        }
-      },
-      "block_order": ["f1", "f2", "f3", "f4"],
-      "settings": {}
+    "discover_more": {
+      "type": "discover-more",
+      "settings": { "heading": "Discover More" }
     }
   },
-  "order": ["hero", "philosophy", "nameband", "lookbook", "atelier_tariff", "studio"]
+  "order": ["hero", "philosophy", "nameband", "lookbook", "discover_more"]
 }
