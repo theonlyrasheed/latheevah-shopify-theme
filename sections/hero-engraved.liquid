@@ -45,11 +45,11 @@
       </p>
 
       <div class="lth-hero__actions" data-hero>
-        <a href="{{ section.settings.primary_link | default: '/collections/all' }}" class="lth-btn lth-btn--gold">
+        <a href="{{ section.settings.primary_link | default: '/collections/all' }}" class="lth-btn lth-btn--primary">
           <span>{{ section.settings.primary_label }}</span>
           <svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
         </a>
-        <a href="{{ section.settings.secondary_link | default: '/pages/about' }}" class="lth-editorial-link lth-editorial-link--light">
+        <a href="{{ section.settings.secondary_link | default: '/pages/about' }}" class="lth-editorial-link">
           <span>{{ section.settings.secondary_label }}</span>
           <svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg>
         </a>

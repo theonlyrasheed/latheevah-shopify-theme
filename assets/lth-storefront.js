@@ -1408,7 +1408,7 @@
       if (e.target.dataset.count) countUp(e.target);
       io.unobserve(e.target);
     }), { threshold: 0.18 });
-    $$('[data-split],[data-clip],[data-count]').forEach((el) => io.observe(el));
+    $$('[data-split],[data-clip],[data-count],[data-wordmark]').forEach((el) => io.observe(el));
 
     // Soft magnetic pull on primary buttons (desktop pointers only)
     if (matchMedia('(hover:hover)').matches) {

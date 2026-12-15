@@ -2700,22 +2700,6 @@ textarea.lth-form-input:focus {
 /* ==========================================================================
    v5 — FULL-BLEED HERO · CLEAN FOOTER · ATELIER BAND · LOOKBOOK RAIL
    ========================================================================== */
-/* Hero: campaign image runs edge to edge, copy sits over it */
-.lth-hero{display:grid;grid-template-columns:100%;background:#16161a}
-.lth-hero__stage{grid-area:1/1;z-index:3;display:flex;align-items:flex-end;justify-content:center;min-height:clamp(560px,88vh,900px);padding:clamp(56px,8vw,120px) var(--lth-gutter) clamp(48px,6vw,96px);background:none;overflow:visible}
-.lth-hero__plate-wrap{grid-area:1/1;border:0;background:#16161a;z-index:1}
-.lth-hero__plate-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,12,.78) 0,rgba(10,10,12,.35) 45%,rgba(10,10,12,.12) 100%);pointer-events:none}
-.lth-hero__plate{height:100%;min-height:clamp(560px,88vh,900px);object-position:center 25%}
-.lth-hero__engraving-wrap{display:none}
-.lth-hero__facts{grid-row:2;grid-column:1}
-.lth-hero__copy{position:relative;z-index:4;color:#fff;text-align:center;max-width:860px}
-.lth-hero__copy .t-eyebrow{color:var(--lth-gold)}
-.lth-hero__title,.lth-hero__title span{color:#fff}
-.lth-hero__by{color:rgba(255,255,255,.88)}
-.lth-hero__tagline{color:rgba(255,255,255,.82);font-size:17px}
-.lth-hero__copy .lth-divider{color:var(--lth-gold)}
-.lth-hero__actions{justify-content:center}
-
 /* Footer: logo sits cleanly below the columns, centred, not oversized */
 .lth-footer__heading{font-size:12.5px}
 .lth-footer__join-copy p{font-size:15px}
@@ -2782,12 +2766,20 @@ textarea.lth-form-input:focus {
 body{font-size:16px;line-height:1.65}
 
 /* v5.1 fixes from QA */
-.lth-hero__stage,.lth-hero__plate{min-height:clamp(520px,calc(100svh - 112px),860px)}
-.lth-hero__stage{padding-bottom:clamp(36px,4.5vw,72px)}
-.lth-hero__copy .t-eyebrow{color:#E3C98B}
 .lth-tariff-band__foot p{color:rgba(255,255,255,.78)!important}
 .lth-tariff-band__foot .lth-btn--gold{color:#14110a}
 .lth-pay .lth-pay__visa svg,.lth-pay li:hover.lth-pay__visa svg{fill:#9DB2FF!important}
+
+/* v6 — hero engraving backdrop runs full width (former hero style kept) */
+.lth-hero__engraving{width:100%}
+.lth-hero__engraving-wrap{left:0;right:0}
+
+/* v6 — footer: no engraving; inline SVG wordmark spans exactly the link-grid width */
+.lth-footer__monument{padding:clamp(36px,5vw,72px) 0 clamp(24px,3vw,40px);margin:0;overflow:visible}
+.lth-footer__monument::after{display:none}
+.lth-footer__wordmark{display:block;width:100%;height:auto;fill:#fff;overflow:visible}
+.has-motion .lth-footer__wordmark path{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform 1.1s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i,0)*95ms)}
+.has-motion .lth-footer__wordmark.is-in path{opacity:1;transform:none}
 
 </style>
 </head>
@@ -2941,11 +2933,11 @@ body{font-size:16px;line-height:1.65}
           </p>
 
           <div class="lth-hero__actions" data-hero>
-            <button class="lth-btn lth-btn--gold" type="button" data-nav="SHOP">
+            <button class="lth-btn lth-btn--primary" type="button" data-nav="SHOP">
               <span>Explore Collection</span>
               <svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
             </button>
-            <button class="lth-editorial-link lth-editorial-link--light" type="button" data-nav="ABOUT">
+            <button class="lth-editorial-link" type="button" data-nav="ABOUT">
               <span>The Bradford House</span>
               <svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg>
             </button>
@@ -3383,7 +3375,7 @@ body{font-size:16px;line-height:1.65}
       <p class="lth-at-hero__lede" data-hero>A working Bradford tailoring room for Latheevah pieces and the wardrobe you already love. Quoted openly, returned in 5–7 working days.</p>
       <div class="lth-at-hero__cta" data-hero>
         <a class="lth-btn lth-btn--gold" href="#atelierBook"><span>Book an alteration</span><svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg></a>
-        <a class="lth-editorial-link lth-editorial-link--light" href="#atelierProcess">How it works</a>
+        <a class="lth-editorial-link" href="#atelierProcess">How it works</a>
       </div>
     </div>
     <div class="lth-at-hero__media">
@@ -3563,21 +3555,12 @@ body{font-size:16px;line-height:1.65}
     </div>
 
   <div class="lth-footer__monument" aria-label="Latheevah">
-      <div class="lth-footer__wordmark-crown">
-        <img class="lth-footer__logo" src="https://latheevah.com/wp-content/uploads/2026/03/LatheevahWhite_logo.svg" alt="Latheevah" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-      <img class="lth-footer__logo lth-footer__logo--fallback" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMiIgZGF0YS1uYW1lPSJMYXllciAyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTAuMDUgNjMuODciPgogIDxkZWZzPgogICAgPHN0eWxlPgogICAgICAuY2xzLTEgewogICAgICAgIGZpbGw6ICNmZmY7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgPC9kZWZzPgogIDxnIGlkPSJMYXllcl8xLTIiIGRhdGEtbmFtZT0iTGF5ZXIgMSI+CiAgICA8Zz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMCw0Mi45OGgyLjM1VjMuNDlIMHYtLjU3aDEwLjQ3di41N2gtMi4zNXYzOS40OWgxMS4yMmMyLjE4LDAsNC4wMy0uNjIsNS41NS0xLjg2LDEuNTMtMS4yNCwyLjQ4LTIuOTMsMi44Ni01LjA3bC4xMS0uNjNoLjU3bC0xLjE0LDguMTNIMHYtLjU3WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0zNS40MywyMC4wOWMuNTctLjM0LDEuMTYtLjUzLDEuNzctLjU3LjYxLS4wNCwxLjE2LjA1LDEuNjYuMjYuNS4yMS45MS41NCwxLjIzLDEsLjMyLjQ2LjQ5LDEuMDMuNDksMS43MiwwLC44NC0uMjUsMS41My0uNzQsMi4wNi0uNS41NC0xLjE2LjgtMiwuOC0uOTksMC0xLjc2LS4zNS0yLjI5LTEuMDZzLS44LTEuNzEtLjgtM2MwLTEuMTguMjQtMi4yMi43MS0zLjEyczEuMTItMS42NSwxLjk1LTIuMjZjLjgyLS42MSwxLjgtMS4wOCwyLjk1LTEuNCwxLjE1LS4zMiwyLjM4LS40OSwzLjcyLS40OSwzLjM2LDAsNS45Ni45LDcuODEsMi42OSwxLjg1LDEuNzksMi43OCw0LjE4LDIuNzgsNy4xNXYxOS4xMmgyLjM1di41N2gtOC4xOHYtNC4yOWMtLjg4LDEuNTMtMi4wNiwyLjcyLTMuNTUsMy41OC0xLjQ5Ljg2LTMuMjMsMS4yOS01LjIxLDEuMjktMi43MSwwLTQuODctLjc4LTYuNS0yLjM1LTEuNjItMS41Ni0yLjQzLTMuNjEtMi40My02LjEyLDAtMS4zMy4yMy0yLjU0LjY5LTMuNjEuNDYtMS4wNywxLjEyLTEuOTgsMS45Ny0yLjc1Ljg2LS43NiwxLjg5LTEuMzUsMy4wOS0xLjc3LDEuMi0uNDIsMi41NS0uNjMsNC4wMy0uNjMsMS44NywwLDMuNDkuMzMsNC44Ny45N3MyLjM4LDEuNTgsMy4wMywyLjh2LTYuNThjMC0yLjY3LS42Mi00LjgzLTEuODYtNi40Ny0xLjI0LTEuNjQtMi45Ny0yLjQ2LTUuMTgtMi40Ni0uNjEsMC0xLjI1LjA4LTEuOTIuMjMtLjY3LjE1LTEuMjkuNDItMS44Ni44LS41Ny4zOC0xLjA5Ljg5LTEuNTQsMS41MnMtLjgsMS40Mi0xLjAzLDIuMzhaTTQyLjY0LDQyLjQxYzEuMjIsMCwyLjM5LS4zOSwzLjUyLTEuMTcsMS4xMi0uNzgsMi4wMS0xLjg0LDIuNjYtMy4xOHYtNS4wNGMtLjExLS43Ni0uMzctMS40OC0uNzctMi4xNXMtLjktMS4yNS0xLjQ5LTEuNzVjLS41OS0uNS0xLjI1LS44OC0xLjk3LTEuMTQtLjcyLS4yNy0xLjQ1LS40LTIuMTctLjQtMS42NCwwLTIuOTcuNjUtMy45OCwxLjk1LTEuMDEsMS4zLTEuNTIsMy4wMy0xLjUyLDUuMjFzLjUzLDQuMDksMS42LDUuNTJjMS4wNywxLjQzLDIuNDQsMi4xNSw0LjEyLDIuMTVaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTEwOS45NSw1MS41MWMtMi40NCwwLTUuMDcuMzQtNy45LDEuMDMtMi44Mi42OS01LjY4LDEuNDQtOC41NiwyLjI2LTIuODguODItNS43MiwxLjU3LTguNTMsMi4yNi0yLjguNjktNS40NSwxLjAzLTcuOTMsMS4wMy0yLjIxLDAtNC4yMy0uMzMtNi4wNC0xLTEuODEtLjY3LTMuMzYtMS42LTQuNjQtMi44cy0yLjI2LTIuNjUtMi45NS00LjM1Yy0uNjktMS43LTEuMDMtMy41OC0xLjAzLTUuNjRWMTUuMTFoLTIuMzV2LS41N2MxLjAzLDAsMi0uMjIsMi45Mi0uNjYuOTItLjQ0LDEuNzItMS4wMywyLjQtMS43Ny42OS0uNzQsMS4yMy0xLjYxLDEuNjMtMi42cy42LTIuMDIuNi0zLjA5aC41N3Y4LjEzaDcuOTZ2LjU3aC03Ljk2djI4LjYyYzAsMi4wMi4yNCwzLjg0LjcyLDUuNDcuNDgsMS42MiwxLjE2LDMsMi4wNiw0LjE1LjksMS4xNCwxLjk3LDIuMDIsMy4yMywyLjYzLDEuMjYuNjEsMi42OS45Miw0LjI5LjkyczMuMTUtLjI4LDQuNzUtLjgzYzEuNi0uNTUsMy4yMi0xLjI0LDQuODYtMi4wNiwxLjY0LS44MiwzLjMxLTEuNzIsNS4wMS0yLjY5LDEuNy0uOTcsMy40MS0xLjg3LDUuMTUtMi42OSwxLjc0LS44MiwzLjUtMS41MSw1LjI5LTIuMDYsMS43OS0uNTUsMy42MS0uODMsNS40NC0uODMsMS42NCwwLDMuMTMuMjQsNC40Ni43MiwxLjM0LjQ4LDIuNDgsMS4xNCwzLjQzLDIsLjk1Ljg2LDEuNywxLjg5LDIuMjMsMy4wOS41MywxLjIuOCwyLjU1LjgsNC4wMywwLDIuNTItLjcyLDQuNTMtMi4xNSw2LjA0LTEuNDMsMS41MS0zLjMzLDIuMjYtNS42OSwyLjI2LTEuNDEsMC0yLjQ4LS4yNy0zLjIxLS44LS43My0uNTQtMS4wOS0xLjMtMS4wOS0yLjI5LDAtLjg0LjI3LTEuNTEuOC0yLC41My0uNSwxLjI0LS43NCwyLjEyLS43NC42OSwwLDEuMjYuMTYsMS43Mi40OS40Ni4zMi43OS43MywxLDEuMjMuMjEuNS4yOSwxLjA1LjIzLDEuNjYtLjA2LjYxLS4yNiwxLjItLjYsMS43Ny44OC0uMDgsMS42OS0uMywyLjQzLS42Ni43NC0uMzYsMS4zOS0uODEsMS45NS0xLjM0LjU1LS41NC45OC0xLjE0LDEuMjktMS44My4zMS0uNjkuNDYtMS40MS40Ni0yLjE4LDAtMS43Mi0uODItMy4wOS0yLjQ2LTQuMTItMS42NC0xLjAzLTMuODktMS41NS02Ljc1LTEuNTVaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTk4LjI3LDIzLjY0YzAtLjk5LS4xMy0xLjk2LS40LTIuODktLjI3LS45My0uNjUtMS43NS0xLjE0LTIuNDYtLjUtLjcxLTEuMTEtMS4yOC0xLjgzLTEuNzItLjczLS40NC0xLjUzLS42Ni0yLjQtLjY2LTEuNjQsMC0zLC43MS00LjA2LDIuMTUtMS4wNywxLjQzLTEuNjYsMy4yOS0xLjc3LDUuNTh2MTkuMzRoMi4zNXYuNTdoLTEwLjQ3di0uNTdoMi4zNVYyLjU4bC0yLjE3Ljc0LS4xNy0uNTEsNy43OC0yLjguMzQuNDZ2MTkuOGMuNjUtMS45NSwxLjczLTMuNDksMy4yMy00LjY0LDEuNTEtMS4xNCwzLjM1LTEuNzIsNS41Mi0xLjcyLDIuNjMsMCw0LjczLjg0LDYuMywyLjUyLDEuNTYsMS42OCwyLjM1LDMuODksMi4zNSw2LjY0djE5LjkyaDIuMzV2LjU3aC0xMC40N3YtLjU3aDIuMzV2LTE5LjM0WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMjMuNTEsMTQuMTRjMS44NywwLDMuNTYuMzIsNS4wNy45NywxLjUxLjY1LDIuNzksMS41NywzLjg2LDIuNzgsMS4wNywxLjIsMS44OSwyLjY1LDIuNDYsNC4zNS41NywxLjcuODYsMy41OC44Niw1LjY0di41N2gtMTkuNGMuMDgsNC4zOS45OCw3LjgxLDIuNzIsMTAuMjcsMS43NCwyLjQ2LDQuMDIsMy42OSw2Ljg0LDMuNjksMS45NSwwLDMuNzItLjU2LDUuMzItMS42OSwxLjYtMS4xMiwyLjc3LTIuNjIsMy40OS00LjQ5bC41Ny4xN2MtMi4xLDUuMTUtNS44OCw3LjczLTExLjMzLDcuNzMtMi4wMiwwLTMuODUtLjM1LTUuNDktMS4wNi0xLjY0LS43MS0zLjA1LTEuNzItNC4yNC0zLjAzLTEuMTgtMS4zMi0yLjA5LTIuODktMi43Mi00LjcyLS42My0xLjgzLS45NC0zLjg5LS45NC02LjE4cy4zMS00LjI5Ljk0LTYuMTIsMS41MS0zLjQxLDIuNjMtNC43MmMxLjEyLTEuMzIsMi40OC0yLjM0LDQuMDYtMy4wNiwxLjU4LS43MiwzLjM1LTEuMDksNS4yOS0xLjA5Wk0xMjkuOTgsMjcuODdjMC0xLjk1LS4xNi0zLjcyLS40OS01LjMyLS4zMy0xLjYtLjc4LTIuOTgtMS4zNy00LjEyLS41OS0xLjE1LTEuMy0yLjAzLTIuMTItMi42Ni0uODItLjYzLTEuNzUtLjk0LTIuNzgtLjk0cy0xLjk3LjMyLTIuOC45NGMtLjg0LjYzLTEuNTUsMS41Mi0yLjE1LDIuNjYtLjU5LDEuMTQtMS4wNiwyLjUyLTEuNCw0LjEyLS4zNCwxLjYtLjUyLDMuMzgtLjUyLDUuMzJoMTMuNjJaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE1My4zOCwxNC4xNGMxLjg3LDAsMy41Ni4zMiw1LjA3Ljk3LDEuNTEuNjUsMi43OSwxLjU3LDMuODYsMi43OCwxLjA3LDEuMiwxLjg5LDIuNjUsMi40Niw0LjM1LjU3LDEuNy44NiwzLjU4Ljg2LDUuNjR2LjU3aC0xOS40Yy4wOCw0LjM5Ljk4LDcuODEsMi43MiwxMC4yNywxLjc0LDIuNDYsNC4wMiwzLjY5LDYuODQsMy42OSwxLjk1LDAsMy43Mi0uNTYsNS4zMi0xLjY5LDEuNi0xLjEyLDIuNzctMi42MiwzLjQ5LTQuNDlsLjU3LjE3Yy0yLjEsNS4xNS01Ljg4LDcuNzMtMTEuMzMsNy43My0yLjAyLDAtMy44NS0uMzUtNS40OS0xLjA2LTEuNjQtLjcxLTMuMDUtMS43Mi00LjI0LTMuMDMtMS4xOC0xLjMyLTIuMDktMi44OS0yLjcyLTQuNzItLjYzLTEuODMtLjk0LTMuODktLjk0LTYuMThzLjMxLTQuMjkuOTQtNi4xMiwxLjUxLTMuNDEsMi42My00LjcyYzEuMTItMS4zMiwyLjQ4LTIuMzQsNC4wNi0zLjA2LDEuNTgtLjcyLDMuMzUtMS4wOSw1LjI5LTEuMDlaTTE1OS44NSwyNy44N2MwLTEuOTUtLjE2LTMuNzItLjQ5LTUuMzItLjMzLTEuNi0uNzgtMi45OC0xLjM3LTQuMTItLjU5LTEuMTUtMS4zLTIuMDMtMi4xMi0yLjY2LS44Mi0uNjMtMS43NS0uOTQtMi43OC0uOTRzLTEuOTcuMzItMi44Ljk0Yy0uODQuNjMtMS41NSwxLjUyLTIuMTUsMi42Ni0uNTksMS4xNC0xLjA2LDIuNTItMS40LDQuMTItLjM0LDEuNi0uNTIsMy4zOC0uNTIsNS4zMmgxMy42MloiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTg2LjU4LDE5LjEyYy4zNC0xLjIyLjI2LTIuMTktLjI2LTIuOTItLjUyLS43Mi0xLjQyLTEuMDktMi43Mi0xLjA5aC0uNjl2LS41N2gxMC40N3YuNTdoLS43NGMtMS4yNiwwLTIuNC4zNi0zLjQzLDEuMDlzLTEuNzIsMS43LTIuMDYsMi45MmwtNy4zOCwyNC40NGgtLjg2bC05LjY3LTI4LjQ1aC0yLjE3di0uNTdoMTAuNDd2LjU3aC0yLjE3bDYuNTIsMTkuNjMsNC42OS0xNS42MloiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTk2Ljk0LDIwLjA5Yy41Ny0uMzQsMS4xNi0uNTMsMS43Ny0uNTcuNjEtLjA0LDEuMTYuMDUsMS42Ni4yNi41LjIxLjkxLjU0LDEuMjMsMSwuMzIuNDYuNDksMS4wMy40OSwxLjcyLDAsLjg0LS4yNSwxLjUzLS43NCwyLjA2LS41LjU0LTEuMTYuOC0yLC44LS45OSwwLTEuNzYtLjM1LTIuMjktMS4wNnMtLjgtMS43MS0uOC0zYzAtMS4xOC4yNC0yLjIyLjcxLTMuMTJzMS4xMi0xLjY1LDEuOTUtMi4yNmMuODItLjYxLDEuOC0xLjA4LDIuOTUtMS40LDEuMTUtLjMyLDIuMzgtLjQ5LDMuNzItLjQ5LDMuMzYsMCw1Ljk2LjksNy44MSwyLjY5LDEuODUsMS43OSwyLjc4LDQuMTgsMi43OCw3LjE1djE5LjEyaDIuMzV2LjU3aC04LjE4di00LjI5Yy0uODgsMS41My0yLjA2LDIuNzItMy41NSwzLjU4LTEuNDkuODYtMy4yMywxLjI5LTUuMjEsMS4yOS0yLjcxLDAtNC44Ny0uNzgtNi41LTIuMzUtMS42Mi0xLjU2LTIuNDMtMy42MS0yLjQzLTYuMTIsMC0xLjMzLjIzLTIuNTQuNjktMy42MS40Ni0xLjA3LDEuMTItMS45OCwxLjk3LTIuNzUuODYtLjc2LDEuODktMS4zNSwzLjA5LTEuNzcsMS4yLS40MiwyLjU1LS42Myw0LjAzLS42MywxLjg3LDAsMy40OS4zMyw0Ljg3Ljk3czIuMzgsMS41OCwzLjAzLDIuOHYtNi41OGMwLTIuNjctLjYyLTQuODMtMS44Ni02LjQ3LTEuMjQtMS42NC0yLjk3LTIuNDYtNS4xOC0yLjQ2LS42MSwwLTEuMjUuMDgtMS45Mi4yMy0uNjcuMTUtMS4yOS40Mi0xLjg2LjgtLjU3LjM4LTEuMDkuODktMS41NCwxLjUycy0uOCwxLjQyLTEuMDMsMi4zOFpNMjA0LjE1LDQyLjQxYzEuMjIsMCwyLjM5LS4zOSwzLjUyLTEuMTcsMS4xMi0uNzgsMi4wMS0xLjg0LDIuNjYtMy4xOHYtNS4wNGMtLjExLS43Ni0uMzctMS40OC0uNzctMi4xNXMtLjktMS4yNS0xLjQ5LTEuNzVjLS41OS0uNS0xLjI1LS44OC0xLjk3LTEuMTQtLjcyLS4yNy0xLjQ1LS40LTIuMTctLjQtMS42NCwwLTIuOTcuNjUtMy45OCwxLjk1LTEuMDEsMS4zLTEuNTIsMy4wMy0xLjUyLDUuMjFzLjUzLDQuMDksMS42LDUuNTJjMS4wNywxLjQzLDIuNDQsMi4xNSw0LjEyLDIuMTVaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTI0MS45MiwyMy42NGMwLS45OS0uMTMtMS45Ni0uNC0yLjg5LS4yNy0uOTMtLjY1LTEuNzUtMS4xNC0yLjQ2LS41LS43MS0xLjExLTEuMjgtMS44My0xLjcyLS43My0uNDQtMS41My0uNjYtMi40LS42Ni0xLjY0LDAtMywuNzEtNC4wNiwyLjE1LTEuMDcsMS40My0xLjY2LDMuMjktMS43Nyw1LjU4djE5LjM0aDIuMzV2LjU3aC0xMC40N3YtLjU3aDIuMzVWMi41OGwtMi4xNy43NC0uMTctLjUxLDcuNzgtMi44LjM0LjQ2djE5LjhjLjY1LTEuOTUsMS43My0zLjQ5LDMuMjMtNC42NCwxLjUxLTEuMTQsMy4zNS0xLjcyLDUuNTItMS43MiwyLjYzLDAsNC43My44NCw2LjMsMi41MiwxLjU2LDEuNjgsMi4zNSwzLjg5LDIuMzUsNi42NHYxOS45MmgyLjM1di41N2gtMTAuNDd2LS41N2gyLjM1di0xOS4zNFoiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPg==" alt="Latheevah" style="display:none" />
-      </div>
-
-      <div class="lth-footer__engraving-horizon" aria-hidden="true">
-        <img
-          data-asset="lth-footer-engraving-dark.webp"
-          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-          alt=""
-        />
-      </div>
-    </div>
-
     <div class="lth-container">
+      <svg class="lth-footer__wordmark" data-wordmark viewBox="0 0 250.05 63.87" role="img" aria-label="Latheevah" xmlns="http://www.w3.org/2000/svg"><path style="--i:0" d="M0,42.98h2.35V3.49H0v-.57h10.47v.57h-2.35v39.49h11.22c2.18,0,4.03-.62,5.55-1.86,1.53-1.24,2.48-2.93,2.86-5.07l.11-.63h.57l-1.14,8.13H0v-.57Z"/><path style="--i:1" d="M35.43,20.09c.57-.34,1.16-.53,1.77-.57.61-.04,1.16.05,1.66.26.5.21.91.54,1.23,1,.32.46.49,1.03.49,1.72,0,.84-.25,1.53-.74,2.06-.5.54-1.16.8-2,.8-.99,0-1.76-.35-2.29-1.06s-.8-1.71-.8-3c0-1.18.24-2.22.71-3.12s1.12-1.65,1.95-2.26c.82-.61,1.8-1.08,2.95-1.4,1.15-.32,2.38-.49,3.72-.49,3.36,0,5.96.9,7.81,2.69,1.85,1.79,2.78,4.18,2.78,7.15v19.12h2.35v.57h-8.18v-4.29c-.88,1.53-2.06,2.72-3.55,3.58-1.49.86-3.23,1.29-5.21,1.29-2.71,0-4.87-.78-6.5-2.35-1.62-1.56-2.43-3.61-2.43-6.12,0-1.33.23-2.54.69-3.61.46-1.07,1.12-1.98,1.97-2.75.86-.76,1.89-1.35,3.09-1.77,1.2-.42,2.55-.63,4.03-.63,1.87,0,3.49.33,4.87.97s2.38,1.58,3.03,2.8v-6.58c0-2.67-.62-4.83-1.86-6.47-1.24-1.64-2.97-2.46-5.18-2.46-.61,0-1.25.08-1.92.23-.67.15-1.29.42-1.86.8-.57.38-1.09.89-1.54,1.52s-.8,1.42-1.03,2.38ZM42.64,42.41c1.22,0,2.39-.39,3.52-1.17,1.12-.78,2.01-1.84,2.66-3.18v-5.04c-.11-.76-.37-1.48-.77-2.15s-.9-1.25-1.49-1.75c-.59-.5-1.25-.88-1.97-1.14-.72-.27-1.45-.4-2.17-.4-1.64,0-2.97.65-3.98,1.95-1.01,1.3-1.52,3.03-1.52,5.21s.53,4.09,1.6,5.52c1.07,1.43,2.44,2.15,4.12,2.15Z"/><path style="--i:2" d="M109.95,51.51c-2.44,0-5.07.34-7.9,1.03-2.82.69-5.68,1.44-8.56,2.26-2.88.82-5.72,1.57-8.53,2.26-2.8.69-5.45,1.03-7.93,1.03-2.21,0-4.23-.33-6.04-1-1.81-.67-3.36-1.6-4.64-2.8s-2.26-2.65-2.95-4.35c-.69-1.7-1.03-3.58-1.03-5.64V15.11h-2.35v-.57c1.03,0,2-.22,2.92-.66.92-.44,1.72-1.03,2.4-1.77.69-.74,1.23-1.61,1.63-2.6s.6-2.02.6-3.09h.57v8.13h7.96v.57h-7.96v28.62c0,2.02.24,3.84.72,5.47.48,1.62,1.16,3,2.06,4.15.9,1.14,1.97,2.02,3.23,2.63,1.26.61,2.69.92,4.29.92s3.15-.28,4.75-.83c1.6-.55,3.22-1.24,4.86-2.06,1.64-.82,3.31-1.72,5.01-2.69,1.7-.97,3.41-1.87,5.15-2.69,1.74-.82,3.5-1.51,5.29-2.06,1.79-.55,3.61-.83,5.44-.83,1.64,0,3.13.24,4.46.72,1.34.48,2.48,1.14,3.43,2,.95.86,1.7,1.89,2.23,3.09.53,1.2.8,2.55.8,4.03,0,2.52-.72,4.53-2.15,6.04-1.43,1.51-3.33,2.26-5.69,2.26-1.41,0-2.48-.27-3.21-.8-.73-.54-1.09-1.3-1.09-2.29,0-.84.27-1.51.8-2,.53-.5,1.24-.74,2.12-.74.69,0,1.26.16,1.72.49.46.32.79.73,1,1.23.21.5.29,1.05.23,1.66-.06.61-.26,1.2-.6,1.77.88-.08,1.69-.3,2.43-.66.74-.36,1.39-.81,1.95-1.34.55-.54.98-1.14,1.29-1.83.31-.69.46-1.41.46-2.18,0-1.72-.82-3.09-2.46-4.12-1.64-1.03-3.89-1.55-6.75-1.55Z"/><path style="--i:3" d="M98.27,23.64c0-.99-.13-1.96-.4-2.89-.27-.93-.65-1.75-1.14-2.46-.5-.71-1.11-1.28-1.83-1.72-.73-.44-1.53-.66-2.4-.66-1.64,0-3,.71-4.06,2.15-1.07,1.43-1.66,3.29-1.77,5.58v19.34h2.35v.57h-10.47v-.57h2.35V2.58l-2.17.74-.17-.51,7.78-2.8.34.46v19.8c.65-1.95,1.73-3.49,3.23-4.64,1.51-1.14,3.35-1.72,5.52-1.72,2.63,0,4.73.84,6.3,2.52,1.56,1.68,2.35,3.89,2.35,6.64v19.92h2.35v.57h-10.47v-.57h2.35v-19.34Z"/><path style="--i:4" d="M123.51,14.14c1.87,0,3.56.32,5.07.97,1.51.65,2.79,1.57,3.86,2.78,1.07,1.2,1.89,2.65,2.46,4.35.57,1.7.86,3.58.86,5.64v.57h-19.4c.08,4.39.98,7.81,2.72,10.27,1.74,2.46,4.02,3.69,6.84,3.69,1.95,0,3.72-.56,5.32-1.69,1.6-1.12,2.77-2.62,3.49-4.49l.57.17c-2.1,5.15-5.88,7.73-11.33,7.73-2.02,0-3.85-.35-5.49-1.06-1.64-.71-3.05-1.72-4.24-3.03-1.18-1.32-2.09-2.89-2.72-4.72-.63-1.83-.94-3.89-.94-6.18s.31-4.29.94-6.12,1.51-3.41,2.63-4.72c1.12-1.32,2.48-2.34,4.06-3.06,1.58-.72,3.35-1.09,5.29-1.09ZM129.98,27.87c0-1.95-.16-3.72-.49-5.32-.33-1.6-.78-2.98-1.37-4.12-.59-1.15-1.3-2.03-2.12-2.66-.82-.63-1.75-.94-2.78-.94s-1.97.32-2.8.94c-.84.63-1.55,1.52-2.15,2.66-.59,1.14-1.06,2.52-1.4,4.12-.34,1.6-.52,3.38-.52,5.32h13.62Z"/><path style="--i:5" d="M153.38,14.14c1.87,0,3.56.32,5.07.97,1.51.65,2.79,1.57,3.86,2.78,1.07,1.2,1.89,2.65,2.46,4.35.57,1.7.86,3.58.86,5.64v.57h-19.4c.08,4.39.98,7.81,2.72,10.27,1.74,2.46,4.02,3.69,6.84,3.69,1.95,0,3.72-.56,5.32-1.69,1.6-1.12,2.77-2.62,3.49-4.49l.57.17c-2.1,5.15-5.88,7.73-11.33,7.73-2.02,0-3.85-.35-5.49-1.06-1.64-.71-3.05-1.72-4.24-3.03-1.18-1.32-2.09-2.89-2.72-4.72-.63-1.83-.94-3.89-.94-6.18s.31-4.29.94-6.12,1.51-3.41,2.63-4.72c1.12-1.32,2.48-2.34,4.06-3.06,1.58-.72,3.35-1.09,5.29-1.09ZM159.85,27.87c0-1.95-.16-3.72-.49-5.32-.33-1.6-.78-2.98-1.37-4.12-.59-1.15-1.3-2.03-2.12-2.66-.82-.63-1.75-.94-2.78-.94s-1.97.32-2.8.94c-.84.63-1.55,1.52-2.15,2.66-.59,1.14-1.06,2.52-1.4,4.12-.34,1.6-.52,3.38-.52,5.32h13.62Z"/><path style="--i:6" d="M186.58,19.12c.34-1.22.26-2.19-.26-2.92-.52-.72-1.42-1.09-2.72-1.09h-.69v-.57h10.47v.57h-.74c-1.26,0-2.4.36-3.43,1.09s-1.72,1.7-2.06,2.92l-7.38,24.44h-.86l-9.67-28.45h-2.17v-.57h10.47v.57h-2.17l6.52,19.63,4.69-15.62Z"/><path style="--i:7" d="M196.94,20.09c.57-.34,1.16-.53,1.77-.57.61-.04,1.16.05,1.66.26.5.21.91.54,1.23,1,.32.46.49,1.03.49,1.72,0,.84-.25,1.53-.74,2.06-.5.54-1.16.8-2,.8-.99,0-1.76-.35-2.29-1.06s-.8-1.71-.8-3c0-1.18.24-2.22.71-3.12s1.12-1.65,1.95-2.26c.82-.61,1.8-1.08,2.95-1.4,1.15-.32,2.38-.49,3.72-.49,3.36,0,5.96.9,7.81,2.69,1.85,1.79,2.78,4.18,2.78,7.15v19.12h2.35v.57h-8.18v-4.29c-.88,1.53-2.06,2.72-3.55,3.58-1.49.86-3.23,1.29-5.21,1.29-2.71,0-4.87-.78-6.5-2.35-1.62-1.56-2.43-3.61-2.43-6.12,0-1.33.23-2.54.69-3.61.46-1.07,1.12-1.98,1.97-2.75.86-.76,1.89-1.35,3.09-1.77,1.2-.42,2.55-.63,4.03-.63,1.87,0,3.49.33,4.87.97s2.38,1.58,3.03,2.8v-6.58c0-2.67-.62-4.83-1.86-6.47-1.24-1.64-2.97-2.46-5.18-2.46-.61,0-1.25.08-1.92.23-.67.15-1.29.42-1.86.8-.57.38-1.09.89-1.54,1.52s-.8,1.42-1.03,2.38ZM204.15,42.41c1.22,0,2.39-.39,3.52-1.17,1.12-.78,2.01-1.84,2.66-3.18v-5.04c-.11-.76-.37-1.48-.77-2.15s-.9-1.25-1.49-1.75c-.59-.5-1.25-.88-1.97-1.14-.72-.27-1.45-.4-2.17-.4-1.64,0-2.97.65-3.98,1.95-1.01,1.3-1.52,3.03-1.52,5.21s.53,4.09,1.6,5.52c1.07,1.43,2.44,2.15,4.12,2.15Z"/><path style="--i:8" d="M241.92,23.64c0-.99-.13-1.96-.4-2.89-.27-.93-.65-1.75-1.14-2.46-.5-.71-1.11-1.28-1.83-1.72-.73-.44-1.53-.66-2.4-.66-1.64,0-3,.71-4.06,2.15-1.07,1.43-1.66,3.29-1.77,5.58v19.34h2.35v.57h-10.47v-.57h2.35V2.58l-2.17.74-.17-.51,7.78-2.8.34.46v19.8c.65-1.95,1.73-3.49,3.23-4.64,1.51-1.14,3.35-1.72,5.52-1.72,2.63,0,4.73.84,6.3,2.52,1.56,1.68,2.35,3.89,2.35,6.64v19.92h2.35v.57h-10.47v-.57h2.35v-19.34Z"/></svg>
+    </div>
+  </div>
+
+  <div class="lth-container">
       <div class="lth-footer__bottom">
         <p class="lth-footer__legal">&copy; 2026 Latheevah Limited. Registered in England &amp; Wales.</p>
         <div class="lth-footer__bottom-right">
@@ -5161,7 +5144,7 @@ document.querySelectorAll('img[data-asset]').forEach(function(i){var u=window.__
       if (e.target.dataset.count) countUp(e.target);
       io.unobserve(e.target);
     }), { threshold: 0.18 });
-    $$('[data-split],[data-clip],[data-count]').forEach((el) => io.observe(el));
+    $$('[data-split],[data-clip],[data-count],[data-wordmark]').forEach((el) => io.observe(el));
 
     // Soft magnetic pull on primary buttons (desktop pointers only)
     if (matchMedia('(hover:hover)').matches) {
