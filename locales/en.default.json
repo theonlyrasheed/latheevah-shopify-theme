@@ -1,0 +1,13 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close"
+    },
+    "cart": {
+      "title": "Shopping Bag",
+      "empty": "Your bag is currently empty.",
+      "checkout": "Proceed to Checkout"
+    }
+  }
+}

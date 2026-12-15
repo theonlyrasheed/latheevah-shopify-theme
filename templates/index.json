@@ -1,0 +1,121 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-engraved",
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": { "eyebrow": "Duo Deal", "value": "2 for £80", "subtext": "Mix & Match Smart Casuals" }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": { "eyebrow": "UK Delivery", "value": "Free £50+", "subtext": "Tracked Royal Mail" }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": { "eyebrow": "Atelier", "value": "5–7 Days", "subtext": "In-House Bradford Tailoring" }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": { "eyebrow": "Signature", "value": "Est. 2025", "subtext": "Independent UK Studio" }
+        }
+      },
+      "block_order": ["fact_1", "fact_2", "fact_3", "fact_4"],
+      "settings": {
+        "show_engraving": true,
+        "engraving_plate": "palace",
+        "engraving_opacity": 34
+      }
+    },
+    "philosophy": {
+      "type": "philosophy-split",
+      "blocks": {
+        "p1": {
+          "type": "pillar",
+          "settings": {
+            "eyebrow": "I · Intentional Craft",
+            "title": "Selected, Never Merely Sourced",
+            "text": "Every textile — from matte Korean Nida Crepe to structured Ponte Roma and Lenzing Modal — is assessed for drape, opacity, and wash longevity before entering our Bradford studio."
+          }
+        },
+        "p2": {
+          "type": "pillar",
+          "settings": {
+            "eyebrow": "II · Quiet Confidence",
+            "title": "Structure Meets Fluidity",
+            "text": "Designed for the woman whose standard does not shift between the boardroom and family gatherings. Earthy neutrals, deep obsidian, and considered tailoring built to endure."
+          }
+        }
+      },
+      "block_order": ["p1", "p2"],
+      "settings": {}
+    },
+    "nameband": {
+      "type": "monumental-nameband",
+      "blocks": {
+        "c1": { "type": "category_cell", "settings": { "subtitle": "Korean Nida Crepe", "label": "Abayas", "link": "/collections/abayas" } },
+        "c2": { "type": "category_cell", "settings": { "subtitle": "Lenzing Beechwood Modal", "label": "Hijabs", "link": "/collections/hijabs" } },
+        "c3": { "type": "category_cell", "settings": { "subtitle": "Two for £80 Duo", "label": "Smart Casuals", "link": "/collections/smart-casuals" } },
+        "c4": { "type": "category_cell", "settings": { "subtitle": "Darley Street · Bradford", "label": "Bespoke Atelier", "link": "/pages/atelier" } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4"],
+      "settings": {}
+    },
+    "lookbook": {
+      "type": "editorial-lookbook",
+      "settings": { "eyebrow": "The Collection", "heading": "Signature Pieces" }
+    },
+    "atelier_tariff": {
+      "type": "atelier-tariff-dark",
+      "blocks": {
+        "t1": { "type": "service", "settings": { "category": "LENGTH & HEMS", "title": "ABAYA HEMMING", "price": "from £25" } },
+        "t2": { "type": "service", "settings": { "category": "SMART CASUALS", "title": "TROUSER TAILORING", "price": "from £18" } },
+        "t3": { "type": "service", "settings": { "category": "CONTOUR FIT", "title": "BESPOKE FITTINGS", "price": "from £35" } },
+        "t4": { "type": "service", "settings": { "category": "STUDIO SALON", "title": "GARMENT REFINEMENT", "price": "from £22" } },
+        "t5": { "type": "service", "settings": { "category": "COVERAGE", "title": "CUSTOM MODESTY", "price": "from £45" } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4", "t5"],
+      "settings": { "show_engraving": true }
+    },
+    "studio": {
+      "type": "bradford-studio",
+      "blocks": {
+        "f1": {
+          "type": "fabric",
+          "settings": {
+            "number": "01",
+            "name": "Nida Crepe",
+            "description": "Matte-finish woven fabric with a cool hand, fluid drape, and natural crease resistance for Abayas and modest dresses."
+          }
+        },
+        "f2": {
+          "type": "fabric",
+          "settings": {
+            "number": "02",
+            "name": "Chiffon",
+            "description": "Lightweight, airy georgette chosen for effortless movement and refined layering across Hijabs and occasion wear."
+          }
+        },
+        "f3": {
+          "type": "fabric",
+          "settings": {
+            "number": "03",
+            "name": "Ponte Roma",
+            "description": "Structured double-knit engineered for professional modest wear — holding sharp tailored lines through long workdays."
+          }
+        },
+        "f4": {
+          "type": "fabric",
+          "settings": {
+            "number": "04",
+            "name": "Jersey Knit",
+            "description": "High-recovery everyday knit selected to drape cleanly without pins and return to its original shape wash after wash."
+          }
+        }
+      },
+      "block_order": ["f1", "f2", "f3", "f4"],
+      "settings": {}
+    }
+  },
+  "order": ["hero", "philosophy", "nameband", "lookbook", "atelier_tariff", "studio"]
+}

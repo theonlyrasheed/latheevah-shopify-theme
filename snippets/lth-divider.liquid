@@ -1,0 +1,9 @@
+{% comment %}
+  Double-Rule Diamond Divider (.lth-divider)
+  Accepts optional: dark (boolean), wide (boolean), left (boolean), attr (string)
+{% endcomment %}
+<div class="lth-divider{% if dark %} lth-divider--on-dark{% endif %}{% if wide %} lth-divider--wide{% endif %}{% if left %} lth-divider--left{% endif %}" {{ attr }}>
+  <span class="lth-divider__rule"></span>
+  <span class="lth-divider__diamond"></span>
+  <span class="lth-divider__rule"></span>
+</div>

@@ -1,0 +1,43 @@
+{% if section.settings.enable_bar %}
+<div class="lth-announcement" role="region" aria-label="Announcement">
+  <div class="lth-announcement__inner">
+    <p class="lth-announcement__text">{{ section.settings.message }}</p>
+    {% if section.settings.cta_label != blank %}
+      <a href="{{ section.settings.cta_link | default: '/collections/all' }}" class="lth-announcement__cta">
+        {{ section.settings.cta_label }}
+      </a>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_bar",
+      "label": "Show announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Announcement message",
+      "default": "Duo Deal: 2 Smart Casuals for £80 · Complimentary UK Tracked Delivery £50+"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "EXPLORE"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link"
+    }
+  ]
+}
+{% endschema %}

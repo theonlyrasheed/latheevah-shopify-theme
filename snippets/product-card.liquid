@@ -1,0 +1,37 @@
+{% comment %}
+  Hairline-Bordered Architectural Product Cell
+  Expects: product (Shopify product drop)
+{% endcomment %}
+{% assign is_duo = false %}
+{% if product.tags contains 'duo-deal' or product.type == 'Smart Casuals' %}
+  {% assign is_duo = true %}
+{% endif %}
+
+<article class="lth-product-cell">
+  <a href="{{ product.url }}" class="lth-product-cell__media">
+    {% if product.featured_image %}
+      <img
+        src="{{ product.featured_image | image_url: width: 900 }}"
+        alt="{{ product.featured_image.alt | default: product.title | escape }}"
+        width="600"
+        height="800"
+        loading="lazy"
+      >
+    {% endif %}
+    {% if is_duo %}
+      <span class="lth-product-cell__tag">2 for £80</span>
+    {% endif %}
+  </a>
+
+  <div class="lth-product-cell__body">
+    <div class="lth-product-cell__top">
+      <h3 class="lth-product-cell__name">
+        <a href="{{ product.url }}">{{ product.title }}</a>
+      </h3>
+      <span class="lth-product-cell__price">{{ product.price | money }}</span>
+    </div>
+    <p class="lth-product-cell__fabric">
+      {{ product.metafields.custom.fabric | default: product.type }}
+    </p>
+  </div>
+</article>

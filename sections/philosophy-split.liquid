@@ -1,0 +1,83 @@
+<section class="lth-philosophy">
+  <div class="lth-philosophy__head" data-reveal>
+    <h2 class="lth-philosophy__statement">{{ section.settings.statement }}</h2>
+    {% render 'lth-divider' %}
+    <p class="lth-philosophy__lede t-serif">{{ section.settings.lede }}</p>
+  </div>
+
+  <div class="lth-philosophy__split">
+    <div class="lth-philosophy__media">
+      {% if section.settings.media != blank %}
+        <img
+          src="{{ section.settings.media | image_url: width: 1400 }}"
+          alt="{{ section.settings.media.alt | default: 'Quiet Confidence Editorial' | escape }}"
+          loading="lazy"
+        >
+      {% else %}
+        <img
+          src="{{ 'lth-editorial-confidence.webp' | asset_url }}"
+          alt="Quiet Confidence Editorial"
+          loading="lazy"
+        >
+      {% endif %}
+      <div class="lth-callout-pin lth-callout-pin--one" aria-hidden="true">
+        <span class="lth-callout-pin__ring"><span class="lth-callout-pin__dot"></span></span>
+        <span class="lth-callout-pin__line"></span>
+      </div>
+      <div class="lth-callout-pin lth-callout-pin--two" aria-hidden="true">
+        <span class="lth-callout-pin__ring"><span class="lth-callout-pin__dot"></span></span>
+        <span class="lth-callout-pin__line"></span>
+      </div>
+    </div>
+
+    <div class="lth-philosophy__panel">
+      {% for block in section.blocks %}
+        <div class="lth-philosophy__item" data-reveal {{ block.shopify_attributes }}>
+          <span class="t-eyebrow t-eyebrow--on-dark">{{ block.settings.eyebrow }}</span>
+          <h3 class="lth-philosophy__item-title">{{ block.settings.title }}</h3>
+          <p class="lth-philosophy__item-text">{{ block.settings.text }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Philosophy Split",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "statement",
+      "label": "Editorial statement",
+      "default": "Modest dressing deserves the same standard of design, fabric, and attention as any luxury house."
+    },
+    {
+      "type": "textarea",
+      "id": "lede",
+      "label": "Supporting lede",
+      "default": "We are not a fast-fashion label with a modest filter applied. Every silhouette is cut for composure, opacity, and movement across real daily life."
+    },
+    {
+      "type": "image_picker",
+      "id": "media",
+      "label": "Left editorial photograph"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Philosophy Item",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "I · Intentional Craft" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Selected, Never Merely Sourced" },
+        { "type": "textarea", "id": "text", "label": "Description", "default": "Every textile — from matte Korean Nida Crepe to structured Ponte Roma and Lenzing Modal — is assessed for drape, opacity, and wash longevity before entering our Bradford studio." }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Philosophy Split" }
+  ]
+}
+{% endschema %}

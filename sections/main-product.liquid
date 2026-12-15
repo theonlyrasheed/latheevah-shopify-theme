@@ -1,0 +1,60 @@
+<section class="lth-container" style="padding: var(--lth-section-space) var(--lth-gutter);">
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); border: var(--lth-hairline) solid var(--lth-border-light); background: var(--lth-surface-raised);">
+    <div style="aspect-ratio: 3/4; background:#E7E1D6; border-right: var(--lth-hairline) solid var(--lth-border-light);">
+      {% if product.featured_image %}
+        <img
+          src="{{ product.featured_image | image_url: width: 1200 }}"
+          alt="{{ product.title | escape }}"
+          style="width:100%; height:100%; object-fit:cover;"
+        >
+      {% endif %}
+    </div>
+
+    <div style="padding: clamp(28px, 4.5vw, 56px); display:flex; flex-direction:column; gap:20px;">
+      <span class="t-eyebrow">
+        {{ product.type }}
+        {% if product.tags contains 'duo-deal' %} &middot; 2 for £80 Duo Deal{% endif %}
+      </span>
+      <h1 class="t-display" style="font-size: clamp(28px, 3.2vw, 40px);">{{ product.title }}</h1>
+      <p class="t-serif" style="font-size: 24px;">{{ product.selected_or_first_available_variant.price | money }}</p>
+
+      {% render 'lth-divider', left: true %}
+
+      <div style="font-size: 14px; color: var(--lth-ink-muted); line-height: 1.8;">
+        {{ product.description }}
+      </div>
+
+      {% form 'product', product %}
+        {% unless product.has_only_default_variant %}
+          <div class="lth-form-field" style="margin-top: 8px;">
+            <label class="t-label" for="VariantSelect-{{ section.id }}">Select Size / Option</label>
+            <select id="VariantSelect-{{ section.id }}" name="id" class="lth-form-input">
+              {% for variant in product.variants %}
+                <option value="{{ variant.id }}" {% unless variant.available %}disabled{% endunless %}>
+                  {{ variant.title }} &mdash; {{ variant.price | money }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+        {% else %}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        {% endunless %}
+
+        <button type="submit" class="lth-btn lth-btn--primary" style="width:100%; margin-top:8px;">
+          Add to Bag &mdash; {{ product.selected_or_first_available_variant.price | money }}
+        </button>
+      {% endform %}
+
+      <p style="font-size: 12px; color: var(--lth-ink-muted); border-top: var(--lth-hairline) solid var(--lth-border-light); padding-top: 16px;">
+        Free UK Tracked Delivery over £50 &middot; In-house Bradford Atelier tailoring available.
+      </p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main Product Detail",
+  "settings": []
+}
+{% endschema %}

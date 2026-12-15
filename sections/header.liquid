@@ -1,0 +1,104 @@
+<header class="lth-nav" id="top">
+  <div class="lth-nav__inner">
+    <nav class="lth-nav__left" aria-label="Primary Navigation">
+      <button class="lth-nav__burger" type="button" id="mobileMenuBtn" aria-label="Open menu">
+        <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true">
+          <path d="M2 5.5h14M2 12.5h10"/>
+        </svg>
+        <span class="t-label">Menu</span>
+      </button>
+      <a href="/collections/all" class="lth-nav__link">Collection</a>
+      <a href="/pages/atelier" class="lth-nav__link">Atelier</a>
+      <a href="/blogs/the-edit" class="lth-nav__link">The Edit</a>
+      <a href="/pages/about" class="lth-nav__link">Our House</a>
+    </nav>
+
+    <a href="{{ routes.root_url | default: '/' }}" class="lth-nav__brand" aria-label="{{ shop.name | default: 'Latheevah' }}">
+      {% if section.settings.logo != blank %}
+        <img src="{{ section.settings.logo | image_url: width: 320 }}" alt="{{ shop.name | escape }}" width="160" height="34">
+      {% else %}
+        <img class="lth-nav__logo" src="https://latheevah.com/wp-content/uploads/2026/03/Latheevahblack_logo.svg" alt="Latheevah" width="170" height="43" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <img class="lth-nav__logo lth-nav__logo--fallback" src="{{ 'lth-logo-black.svg' | asset_url }}" alt="Latheevah" width="170" height="43" style="display:none" />
+      {% endif %}
+    </a>
+
+    <div class="lth-nav__right">
+      <button class="lth-icon-btn" type="button" id="openSearchBtn" aria-label="Search collection" title="Search">
+        <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true">
+          <circle cx="7.8" cy="7.8" r="5.2"/>
+          <path d="M11.8 11.8L16 16"/>
+        </svg>
+      </button>
+
+      <a href="/pages/contact" class="lth-icon-btn lth-nav__hide-sm" aria-label="Contact Bradford Studio" title="Contact Studio">
+        <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true">
+          <rect x="2" y="4" width="14" height="10"/>
+          <path d="M2.5 4.5L9 9.8l6.5-5.3"/>
+        </svg>
+      </a>
+
+      <a href="{{ routes.account_url | default: '/account' }}" class="lth-icon-btn lth-nav__hide-sm" aria-label="Client Account" title="Account">
+        <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true">
+          <circle cx="9" cy="5.5" r="3"/>
+          <path d="M3 15.5c0-3 2.7-4.8 6-4.8s6 1.8 6 4.8"/>
+        </svg>
+      </a>
+
+      <button class="lth-icon-btn lth-nav__hide-sm" type="button" id="openWishlistBtn" aria-label="Saved Pieces">
+        <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true">
+          <path d="M4.5 2.5h9v13L9 12.2 4.5 15.5v-13z"/>
+        </svg>
+        <span class="lth-icon-btn__badge lth-icon-btn__badge--subtle" id="wishCount">1</span>
+      </button>
+
+      <button class="lth-icon-btn" type="button" id="openCartBtn" aria-label="Shopping Bag">
+        <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true">
+          <path d="M3.5 6h11l-.9 9.5H4.4L3.5 6z"/>
+          <path d="M6.2 6V4.6a2.8 2.8 0 0 1 5.6 0V6"/>
+        </svg>
+        <span class="lth-icon-btn__label">Bag</span>
+        <span class="lth-icon-btn__badge" id="bagCount">{{ cart.item_count | default: 1 }}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Slide-Down Predictive Search Panel -->
+  <div class="lth-search-panel" id="searchPanel">
+    <div class="lth-search-panel__bar">
+      <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true">
+        <circle cx="7.8" cy="7.8" r="5.2"/>
+        <path d="M11.8 11.8L16 16"/>
+      </svg>
+      <input id="searchInput" type="search" class="lth-search-panel__input" placeholder="Search abayas, modal hijabs, Ponte Roma tailoring..." aria-label="Search catalog">
+      <button type="button" class="lth-drawer__close" id="closeSearchBtn" aria-label="Close search">
+        <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>
+      </button>
+    </div>
+    <div class="lth-search-results" id="searchResults"></div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="lth-nav__mobile-menu" id="mobileMenu">
+    <div class="lth-nav__mobile-list">
+      <a class="lth-nav__mobile-item" href="/collections/all"><span>Collection</span><span>&rarr;</span></a>
+      <a class="lth-nav__mobile-item" href="/collections/abayas"><span>Abayas</span><span>&rarr;</span></a>
+      <a class="lth-nav__mobile-item" href="/pages/atelier"><span>Bradford Atelier</span><span>&rarr;</span></a>
+      <a class="lth-nav__mobile-item" href="/blogs/the-edit"><span>The Edit</span><span>&rarr;</span></a>
+      <a class="lth-nav__mobile-item" href="/pages/about"><span>Our House</span><span>&rarr;</span></a>
+      <a class="lth-nav__mobile-item" href="/pages/contact"><span>Client Care</span><span>&rarr;</span></a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header Navigation",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Optional Custom Brand Logo SVG/PNG"
+    }
+  ]
+}
+{% endschema %}

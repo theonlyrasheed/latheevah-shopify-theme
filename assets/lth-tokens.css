@@ -1,0 +1,46 @@
+/* ==========================================================================
+   LATHEEVAH — SHOPIFY OS 2.0 DESIGN TOKENS (assets/lth-tokens.css)
+   Typography: Cinzel (Display) · Sorts Mill Goudy (Editorial Serif) · Montserrat (UI/Body Sans)
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --lth-canvas-light: #FAF8F3;          /* Warm Palace Alabaster */
+  --lth-surface-raised: #FFFFFF;        /* Raised Cards & Toolbar Surfaces */
+  --lth-obsidian-dark: #16161A;         /* Atelier & Monumental Footer */
+  --lth-announcement-bg: #040404;       /* Announcement Bar */
+
+  /* Ink & Text */
+  --lth-ink-primary: #1A1917;           /* Primary Headings & Body on Light */
+  --lth-ink-muted: #5C5850;             /* Muted Ink on Light */
+  --lth-ink-on-dark: #FAF8F3;           /* Primary Text on Obsidian Dark */
+  --lth-ink-muted-dark: rgba(255, 255, 255, 0.60); /* Muted Ink on Dark */
+  --lth-pure-white: #FFFFFF;
+
+  /* Champagne Gold Accents */
+  --lth-gold: #C6A664;                  /* Warm Champagne Gold (CTAs, Eyebrows, Diamonds) */
+  --lth-gold-hover: #B59452;            /* Champagne Gold Hover */
+  --lth-gold-ink: #8E7035;              /* Accessible Antique Gold on Light Alabaster */
+
+  /* Hairline Borders */
+  --lth-border-light: #D9D4C7;
+  --lth-border-strong: #8C877C;
+  --lth-border-dark: rgba(255, 255, 255, 0.14);
+  --lth-border-dark-strong: rgba(255, 255, 255, 0.28);
+
+  /* Typography Stack */
+  --lth-font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
+  --lth-font-serif: 'Sorts Mill Goudy', Georgia, serif;
+  --lth-font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout Rhythm & Geometry */
+  --lth-max-width: 1440px;
+  --lth-gutter: clamp(20px, 5.556vw, 80px);
+  --lth-section-space: clamp(56px, 6vw, 88px);
+  --lth-hairline: 1px;
+  --lth-radius-sharp: 0px;
+  --lth-radius-pill: 9999px;
+
+  /* Motion */
+  --lth-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

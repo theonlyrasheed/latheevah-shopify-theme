@@ -1,0 +1,70 @@
+<section class="lth-page-head">
+  <div class="lth-container">
+    <p class="t-eyebrow">Client Care</p>
+    <h1 class="lth-page-head__title t-display">We&rsquo;d Love to Hear From You</h1>
+  </div>
+</section>
+
+<section class="lth-container">
+  <div class="lth-split-layout">
+    <div>
+      <p class="t-serif" style="color: var(--lth-ink-muted); margin-bottom: 32px;">
+        Whether it is an order query, Atelier tailoring consultation, or styling advice — our Bradford studio responds personally within one UK working day.
+      </p>
+      <div style="border-top: var(--lth-hairline) solid var(--lth-border-light);">
+        <div style="padding: 20px 0; border-bottom: var(--lth-hairline) solid var(--lth-border-light);">
+          <span class="t-eyebrow">Email</span>
+          <p class="t-serif" style="margin-top: 6px;"><a href="mailto:hello@latheevah.com">hello@latheevah.com</a></p>
+        </div>
+        <div style="padding: 20px 0; border-bottom: var(--lth-hairline) solid var(--lth-border-light);">
+          <span class="t-eyebrow">Phone</span>
+          <p class="t-serif" style="margin-top: 6px;">0333 220 2440</p>
+        </div>
+        <div style="padding: 20px 0; border-bottom: var(--lth-hairline) solid var(--lth-border-light);">
+          <span class="t-eyebrow">Registered Office</span>
+          <p class="t-serif" style="margin-top: 6px;">Offices 2 and 3, Suite E, 54 Darley Street, Bradford, West Yorkshire, BD1 3HN</p>
+        </div>
+        <div style="padding: 20px 0; border-bottom: var(--lth-hairline) solid var(--lth-border-light);">
+          <span class="t-eyebrow">Studio Hours</span>
+          <p class="t-serif" style="margin-top: 6px;">Monday – Friday, 9:00am – 5:00pm GMT</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lth-form-card">
+      <p class="t-eyebrow">Direct Message</p>
+      <h2 class="t-display" style="font-size: 24px; margin: 10px 0 24px;">Send Us a Message</h2>
+      {% form 'contact', id: 'contactForm' %}
+        <div class="lth-form-field">
+          <label class="t-label" for="cName">Full Name</label>
+          <input id="cName" name="contact[name]" type="text" required class="lth-form-input" placeholder="Your full name">
+        </div>
+        <div class="lth-form-field">
+          <label class="t-label" for="cEmail">Email Address</label>
+          <input id="cEmail" name="contact[email]" type="email" required class="lth-form-input" placeholder="hello@example.co.uk">
+        </div>
+        <div class="lth-form-field">
+          <label class="t-label" for="cTopic">Subject</label>
+          <select id="cTopic" name="contact[subject]" class="lth-form-input">
+            <option>Order Query</option>
+            <option>Atelier Tailoring</option>
+            <option>Styling Advice</option>
+            <option>Press &amp; Collaboration</option>
+          </select>
+        </div>
+        <div class="lth-form-field">
+          <label class="t-label" for="cMsg">Message</label>
+          <textarea id="cMsg" name="contact[body]" rows="4" required class="lth-form-input" placeholder="How may our studio assist you?"></textarea>
+        </div>
+        <button type="submit" class="lth-btn lth-btn--primary" style="width: 100%;">Send Message</button>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact Studio Page",
+  "settings": []
+}
+{% endschema %}

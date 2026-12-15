@@ -1,0 +1,35 @@
+<section class="lth-page-head">
+  <div class="lth-container">
+    <p class="t-eyebrow">The Edit &middot; Journal</p>
+    <h1 class="lth-page-head__title t-display">{{ blog.title | default: 'Style Notes & Guides' }}</h1>
+  </div>
+</section>
+
+<section class="lth-container">
+  <div class="lth-journal-grid" id="journalGrid">
+    {% if blog != blank and blog.articles_count > 0 %}
+      {% for article in blog.articles %}
+        <a href="{{ article.url }}" class="lth-journal-card">
+          <div class="lth-journal-card__img">
+            {% if article.image %}
+              <img src="{{ article.image | image_url: width: 1000 }}" alt="{{ article.title | escape }}" loading="lazy">
+            {% endif %}
+          </div>
+          <div class="lth-journal-card__body">
+            <span class="t-eyebrow">{{ article.tags.first | default: 'The Edit' }}</span>
+            <h2 class="t-display" style="font-size: 22px; line-height: 1.25;">{{ article.title }}</h2>
+            <p class="t-serif" style="font-size: 17px; color: var(--lth-ink-muted);">{{ article.excerpt_or_content | strip_html | truncatewords: 24 }}</p>
+            <span class="t-label" style="margin-top: 8px; color: var(--lth-gold-ink);">Read Story &rarr;</span>
+          </div>
+        </a>
+      {% endfor %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "The Edit Journal",
+  "settings": []
+}
+{% endschema %}

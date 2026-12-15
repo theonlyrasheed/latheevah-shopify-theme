@@ -1,0 +1,110 @@
+<!-- Obsidian Dark (#16161A) Atelier Tariff Panel with Woven Gold Salon Engraving & Cursor-Trailing 4:5 Photo -->
+<section class="lth-tariff-band" id="homeTariffBand">
+  {% if section.settings.show_engraving %}
+    <img
+      class="lth-tariff-band__engraving"
+      src="{{ 'lth-salon-engraving-gold.webp' | asset_url }}"
+      alt=""
+      loading="lazy"
+      aria-hidden="true"
+    >
+  {% endif %}
+
+  <div class="lth-tariff-float" id="tariffFloat" aria-hidden="true">
+    <img id="tariffFloatImg" src="{{ 'lth-interior-salon.jpg' | asset_url }}" alt="">
+  </div>
+
+  <div class="lth-container">
+    <div class="lth-tariff-band__header" data-reveal>
+      <span class="t-eyebrow t-eyebrow--on-dark">{{ section.settings.eyebrow }}</span>
+      <span class="t-label" style="color: var(--lth-ink-muted-dark);">{{ section.settings.turnaround }}</span>
+    </div>
+
+    <div class="lth-tariff-band__list" id="homeTariffList">
+      {% for block in section.blocks %}
+        {% assign preview_img = 'lth-interior-salon.jpg' | asset_url %}
+        {% if block.settings.image != blank %}
+          {% assign preview_img = block.settings.image | image_url: width: 700 %}
+        {% endif %}
+        <a href="{{ section.settings.cta_link | default: '/pages/atelier' }}" class="lth-tariff-row" data-tariff-img="{{ preview_img }}" {{ block.shopify_attributes }}>
+          <div class="lth-tariff-row__left">
+            <span>{{ block.settings.category }}</span>
+            <span class="lth-tariff-row__rule"></span>
+          </div>
+          <div class="lth-tariff-row__title">{{ block.settings.title }}</div>
+          <div class="lth-tariff-row__right">
+            <span class="lth-tariff-row__rule"></span>
+            <span>{{ block.settings.price }}</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+
+    <div class="lth-tariff-band__foot" data-reveal>
+      <p class="t-serif" style="color: var(--lth-ink-muted-dark);">
+        {{ section.settings.foot_note }}
+      </p>
+      <a href="{{ section.settings.cta_link | default: '/pages/atelier' }}" class="lth-btn lth-btn--gold">
+        {{ section.settings.cta_label }}
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Obsidian Atelier Tariff",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_engraving",
+      "label": "Show woven gold salon engraving texture",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Atelier by Latheevah"
+    },
+    {
+      "type": "text",
+      "id": "turnaround",
+      "label": "Turnaround badge",
+      "default": "5–7 Working Day Turnaround"
+    },
+    {
+      "type": "text",
+      "id": "foot_note",
+      "label": "Footer note",
+      "default": "Available to all clients — for Latheevah garments and your existing wardrobe."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA label",
+      "default": "Request an Alteration"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "service",
+      "name": "Tariff Row",
+      "settings": [
+        { "type": "text", "id": "category", "label": "Category", "default": "LENGTH & HEMS" },
+        { "type": "text", "id": "title", "label": "Service Title", "default": "ABAYA HEMMING" },
+        { "type": "text", "id": "price", "label": "Price Label", "default": "from £25" },
+        { "type": "image_picker", "id": "image", "label": "Cursor-Trailing 4:5 Studio Photo" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Obsidian Atelier Tariff" }
+  ]
+}
+{% endschema %}

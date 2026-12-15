@@ -1,0 +1,84 @@
+<section class="lth-hero" style="border-bottom: var(--lth-hairline) solid var(--lth-border-light);">
+  <div class="lth-hero__stage">
+    <div class="lth-hero__engraving-wrap" aria-hidden="true">
+      <img
+        class="lth-hero__engraving"
+        data-hero-engraving
+        src="{{ 'lth-salon-engraving.webp' | asset_url }}"
+        alt=""
+      >
+      <div class="lth-hero__engraving-veil"></div>
+    </div>
+
+    <div class="lth-hero__copy">
+      <p class="t-eyebrow" data-hero>Bradford &middot; Est. 2025</p>
+      <h1 class="lth-hero__title t-display" data-hero>
+        <span>DRESSED WITH</span>
+        <span>INTENTION</span>
+      </h1>
+      <p class="lth-hero__by t-quote" data-hero>Built to last.</p>
+      {% render 'lth-divider', attr: 'data-hero' %}
+      <p class="lth-hero__tagline t-serif" data-hero>
+        Latheevah is a modest fashion studio for the woman who dresses with purpose — not trend.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="lth-studio">
+  <div class="lth-container">
+    <div class="lth-studio__grid">
+      <div data-reveal>
+        <p class="t-eyebrow">Our Story</p>
+        <h2 class="t-display" style="font-size: clamp(28px, 3.4vw, 42px); margin: 12px 0 24px;">Where we began.</h2>
+        <p class="lth-studio__prose t-serif">
+          We launched Latheevah in 2025 with a single conviction: that modest dressing deserves the same standard of design, fabric, and attention that any luxury fashion house would give its work.
+        </p>
+        <p class="lth-studio__prose" style="font-size: 14px;">
+          We are not a fast fashion brand with a modest filter applied. We are a studio — built from the ground up around the specific needs of the modern modest woman.
+        </p>
+        <p class="lth-studio__prose" style="font-size: 14px;">
+          Based in Bradford, we operate as a considered, independent label — incorporated in 2025 and building for the long term. Not chasing seasons. Building something that will still be here in twenty years.
+        </p>
+      </div>
+
+      <div class="lth-matted-frame" data-reveal>
+        <div class="lth-matted-frame__inner">
+          <img src="{{ 'lth-interior-salon.jpg' | asset_url }}" alt="Bradford Studio Salon" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lth-dark-band">
+  <img class="lth-dark-band__engraving" src="{{ 'lth-hero-engraving-gold.webp' | asset_url }}" alt="" loading="lazy" aria-hidden="true">
+  <div class="lth-container">
+    <p class="t-eyebrow t-eyebrow--on-dark">What We Stand For</p>
+    <h2 class="t-display" style="font-size: clamp(28px, 3.6vw, 46px); margin-top: 12px;">Three Non-Negotiable Pillars</h2>
+    <div class="lth-pillars-grid">
+      <div class="lth-pillar-cell">
+        <span class="lth-pillar-cell__num">01</span>
+        <h3 class="lth-pillar-cell__title">Intentional Craftsmanship</h3>
+        <p class="lth-pillar-cell__text">Nothing in our collection is here by accident. Every fabric, cut, and seam is assessed against a single question: does this serve the woman wearing it?</p>
+      </div>
+      <div class="lth-pillar-cell">
+        <span class="lth-pillar-cell__num">02</span>
+        <h3 class="lth-pillar-cell__title">Structured Elegance</h3>
+        <p class="lth-pillar-cell__text">Elegance is not decoration. It is structure — the way a garment holds its shape through a long day and carries itself without effort.</p>
+      </div>
+      <div class="lth-pillar-cell">
+        <span class="lth-pillar-cell__num">03</span>
+        <h3 class="lth-pillar-cell__title">Longevity Over Trend</h3>
+        <p class="lth-pillar-cell__text">We do not design for disposable seasons. A Latheevah piece should remain in your wardrobe five years from now looking as composed as day one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Studio Page",
+  "settings": []
+}
+{% endschema %}

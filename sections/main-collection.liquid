@@ -1,0 +1,37 @@
+<section class="lth-page-head">
+  <div class="lth-container">
+    <div class="lth-page-head__row">
+      <div>
+        <p class="t-eyebrow">Latheevah Catalog</p>
+        <h1 class="lth-page-head__title t-display">{{ collection.title | default: 'The Collection' }}</h1>
+      </div>
+      <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+        <span class="t-label" style="color: var(--lth-ink-muted);" id="shopCountLabel">
+          {{ collection.products_count | default: 10 }} Pieces
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lth-container">
+  {% paginate collection.products by 16 %}
+    <div class="lth-product-grid" id="shopGrid" data-server-rendered="true">
+      {% for product in collection.products %}
+        {% render 'product-card', product: product %}
+      {% endfor %}
+    </div>
+    {% if paginate.pages > 1 %}
+      <div style="padding-bottom: var(--lth-section-space); text-align:center;">
+        {{ paginate | default_pagination }}
+      </div>
+    {% endif %}
+  {% endpaginate %}
+</section>
+
+{% schema %}
+{
+  "name": "Main Collection Grid",
+  "settings": []
+}
+{% endschema %}

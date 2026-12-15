@@ -1,0 +1,65 @@
+<!-- Tailored Shopping Bag Drawer (3:4 Portrait Thumbnails, UK VAT, Duo Deal & Delivery Gauge) -->
+<div class="lth-overlay" id="cartOverlay">
+  <div class="lth-drawer" role="dialog" aria-modal="true" aria-label="Shopping Bag">
+    <div class="lth-drawer__head">
+      <div class="lth-drawer__title-group">
+        <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true">
+          <path d="M3.5 6h11l-.9 9.5H4.4L3.5 6z"/>
+          <path d="M6.2 6V4.6a2.8 2.8 0 0 1 5.6 0V6"/>
+        </svg>
+        <span class="lth-drawer__title">Shopping Bag (<span id="drawerBagCount">{{ cart.item_count | default: 1 }}</span>)</span>
+      </div>
+      <button class="lth-drawer__close" type="button" data-close="cartOverlay" aria-label="Close bag">
+        <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>
+      </button>
+    </div>
+
+    <div class="lth-drawer__shipping">
+      <div class="lth-drawer__shipping-row">
+        <span id="shipLabel">Complimentary UK Tracked Delivery</span>
+      </div>
+      <div class="lth-drawer__shipping-track">
+        <div class="lth-drawer__shipping-fill" id="shipBar"></div>
+      </div>
+      <p class="lth-drawer__duo-note" id="duoBanner"></p>
+    </div>
+
+    <div class="lth-drawer__body" id="cartItems"></div>
+
+    <div class="lth-drawer__foot" id="cartFoot">
+      <div style="margin-bottom: 14px;">
+        <button type="button" class="lth-cart-item__remove" id="toggleOrderNoteBtn" style="text-decoration:none; font-size:11.5px;">
+          + Add Atelier tailoring or gift note
+        </button>
+        <div id="orderNoteWrap" style="display:none; margin-top:8px;">
+          <textarea class="lth-form-input" rows="2" placeholder="Optional hem note or gift message..."></textarea>
+        </div>
+      </div>
+
+      <div class="lth-ledger-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">{{ cart.original_total_price | default: 0 | money }}</span>
+      </div>
+      <div class="lth-ledger-row lth-ledger-row--gold" id="cartDiscountRow" style="display:none;">
+        <span>Smart Casuals Duo (2 for £80)</span>
+        <span id="cartDiscount">−£16.00</span>
+      </div>
+      <div class="lth-ledger-row">
+        <span>UK Tracked Royal Mail</span>
+        <span id="cartShippingVal">Complimentary</span>
+      </div>
+      <div class="lth-ledger-row lth-ledger-row--total">
+        <span>Total (UK VAT Included)</span>
+        <span id="cartTotal">{{ cart.total_price | default: 0 | money }}</span>
+      </div>
+
+      <button class="lth-btn lth-btn--primary" type="button" style="width:100%;" id="checkoutBtn">
+        <svg class="lth-icon lth-icon--sm" viewBox="0 0 18 18" aria-hidden="true"><rect x="3.5" y="8" width="11" height="7.5"/><path d="M6 8V5.5a3 3 0 0 1 6 0V8"/></svg>
+        <span>Proceed to Checkout</span>
+        <svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
+      </button>
+
+      <p class="lth-drawer__trust">Visa &middot; Mastercard &middot; Amex &middot; Apple Pay &middot; Shop Pay</p>
+    </div>
+  </div>
+</div>

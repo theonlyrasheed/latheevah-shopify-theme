@@ -1,0 +1,131 @@
+{% assign engraving_asset = 'lth-hero-engraving.webp' %}
+{% if section.settings.engraving_plate == 'salon' %}
+  {% assign engraving_asset = 'lth-salon-engraving.webp' %}
+{% endif %}
+
+<section class="lth-hero">
+  <div class="lth-hero__stage">
+    {% if section.settings.show_engraving %}
+      <div class="lth-hero__engraving-wrap" aria-hidden="true">
+        {% if section.settings.custom_engraving != blank %}
+          <img
+            id="heroEngravingImg"
+            class="lth-hero__engraving"
+            data-hero-engraving
+            style="opacity: {{ section.settings.engraving_opacity | divided_by: 100.0 }};"
+            src="{{ section.settings.custom_engraving | image_url: width: 1800 }}"
+            alt=""
+          >
+        {% else %}
+          <img
+            id="heroEngravingImg"
+            class="lth-hero__engraving"
+            data-hero-engraving
+            style="opacity: {{ section.settings.engraving_opacity | divided_by: 100.0 }};"
+            src="{{ engraving_asset | asset_url }}"
+            alt=""
+          >
+        {% endif %}
+        <div class="lth-hero__engraving-veil"></div>
+      </div>
+    {% endif %}
+
+    <div class="lth-hero__copy">
+      <p class="t-eyebrow" data-hero>{{ section.settings.eyebrow }}</p>
+      <h1 class="lth-hero__title t-display" data-hero>
+        <span>{{ section.settings.heading_line_1 }}</span>
+        <span>{{ section.settings.heading_line_2 }}</span>
+      </h1>
+      <p class="lth-hero__by t-quote" data-hero>{{ section.settings.italic_subhead }}</p>
+
+      {% render 'lth-divider', attr: 'data-hero' %}
+
+      <p class="lth-hero__tagline t-serif" data-hero>
+        {{ section.settings.tagline }}
+      </p>
+
+      <div class="lth-hero__actions" data-hero>
+        <a href="{{ section.settings.primary_link | default: '/collections/all' }}" class="lth-btn lth-btn--primary">
+          <span>{{ section.settings.primary_label }}</span>
+          <svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
+        </a>
+        <a href="{{ section.settings.secondary_link | default: '/pages/about' }}" class="lth-editorial-link">
+          <span>{{ section.settings.secondary_label }}</span>
+          <svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="lth-hero__plate-wrap">
+    {% if section.settings.hero_image != blank %}
+      <img
+        id="heroPlate"
+        class="lth-hero__plate"
+        src="{{ section.settings.hero_image | image_url: width: 2000 }}"
+        alt="{{ section.settings.hero_image.alt | default: 'Latheevah Editorial' | escape }}"
+      >
+    {% else %}
+      <img
+        id="heroPlate"
+        class="lth-hero__plate"
+        src="{{ 'lth-hero-campaign.webp' | asset_url }}"
+        alt="Latheevah Refined Modesty Campaign"
+      >
+    {% endif %}
+  </div>
+
+  <div class="lth-hero__facts">
+    {% for block in section.blocks %}
+      <div class="lth-hero__fact" data-reveal {{ block.shopify_attributes }}>
+        {% assign lth_fi = forloop.index0 | modulo: 4 %}<svg class="lth-icon lth-fact-icon" viewBox="0 0 24 24" aria-hidden="true">{% if lth_fi == 0 %}<path d="M3 12.5V4h8.5l9 9-8.5 8.5-9-9zM8 8.5h.01"/>{% elsif lth_fi == 1 %}<path d="M2 6h12v10H2zM14 9h4l4 4v3h-8zM6.5 19a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6zM17.5 19a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6z"/>{% elsif lth_fi == 2 %}<path d="M20 3L8 15M5 14l5 5M4 20l4-1M14 8l2 2"/>{% elsif lth_fi == 3 %}<path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15zM5 19l8-8"/>{% endif %}</svg><span class="t-eyebrow">{{ block.settings.eyebrow }}</span>
+        <span class="lth-hero__fact-val">{{ block.settings.value }}</span>
+        <span class="lth-hero__fact-sub">{{ block.settings.subtext }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Architectural Hero",
+  "settings": [
+    { "type": "checkbox", "id": "show_engraving", "label": "Show architectural intaglio engraving", "default": true },
+    {
+      "type": "select",
+      "id": "engraving_plate",
+      "label": "Engraving plate preset",
+      "options": [
+        { "value": "palace", "label": "Grand Salon Chandelier Intaglio" },
+        { "value": "salon", "label": "Bradford Salon Intaglio" }
+      ],
+      "default": "palace"
+    },
+    { "type": "image_picker", "id": "custom_engraving", "label": "Optional custom engraving override" },
+    { "type": "range", "id": "engraving_opacity", "min": 12, "max": 60, "step": 2, "unit": "%", "label": "Engraving opacity", "default": 34 },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Bradford · Est. 2025" },
+    { "type": "text", "id": "heading_line_1", "label": "Display heading line 1", "default": "REFINED" },
+    { "type": "text", "id": "heading_line_2", "label": "Display heading line 2", "default": "MODESTY" },
+    { "type": "text", "id": "italic_subhead", "label": "Italic editorial subhead", "default": "Tailored for everyday confidence." },
+    { "type": "textarea", "id": "tagline", "label": "Tagline", "default": "Considered modest silhouettes cut for opacity, structure, and composure across daily life. Designed in West Yorkshire." },
+    { "type": "text", "id": "primary_label", "label": "Primary CTA label", "default": "Explore Collection" },
+    { "type": "url", "id": "primary_link", "label": "Primary CTA link" },
+    { "type": "text", "id": "secondary_label", "label": "Editorial link label", "default": "The Bradford House" },
+    { "type": "url", "id": "secondary_link", "label": "Editorial link URL" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero campaign photograph" }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Value Column",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Smart Casuals" },
+        { "type": "text", "id": "value", "label": "Value", "default": "Two for £80" },
+        { "type": "text", "id": "subtext", "label": "Subtext", "default": "Automatic Duo rate at bag" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Architectural Hero" }]
+}
+{% endschema %}

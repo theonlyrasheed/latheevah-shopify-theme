@@ -1,0 +1,66 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Latheevah Architectural Luxury (OS 2.0)",
+    "theme_version": "2.0.0",
+    "theme_author": "Latheevah Bradford Studio",
+    "theme_documentation_url": "https://latheevah.com",
+    "theme_support_url": "https://latheevah.com/pages/contact"
+  },
+  {
+    "name": "Palette & Architectural Tokens",
+    "settings": [
+      {
+        "type": "color",
+        "id": "canvas_light",
+        "label": "Canvas Light (Palace Alabaster)",
+        "default": "#FAF8F3"
+      },
+      {
+        "type": "color",
+        "id": "ink_primary",
+        "label": "Primary Ink",
+        "default": "#1A1917"
+      },
+      {
+        "type": "color",
+        "id": "champagne_gold",
+        "label": "Warm Champagne Gold",
+        "default": "#C6A664"
+      },
+      {
+        "type": "color",
+        "id": "obsidian_dark",
+        "label": "Obsidian Dark (Atelier & Footer)",
+        "default": "#16161A"
+      },
+      {
+        "type": "range",
+        "id": "hero_engraving_opacity",
+        "min": 10,
+        "max": 60,
+        "step": 2,
+        "unit": "%",
+        "label": "Hero Architectural Engraving Opacity",
+        "default": 34
+      }
+    ]
+  },
+  {
+    "name": "Commercial Rules (UK)",
+    "settings": [
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free UK Tracked Delivery Threshold (£)",
+        "default": 50
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_duo_deal",
+        "label": "Enable Smart Casuals 2 for £80 Duo Deal",
+        "default": true
+      }
+    ]
+  }
+]
