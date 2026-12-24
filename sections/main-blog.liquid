@@ -1,4 +1,10 @@
-<!-- The Edit — Editorial Magazine with Category Filter Tags (Latheevah Women, Styling Notes, Textiles) -->
+<!-- The Edit — Editorial Magazine with Category Filter Tags -->
+{%- liquid
+  assign blog_url = blog.url | default: '/blogs/the-edit'
+  assign all_label = section.settings.all_label | default: 'All'
+  assign read_more_label = section.settings.read_more_label | default: 'Read More'
+  assign fallback_eyebrow = section.settings.fallback_eyebrow | default: 'The Edit'
+-%}
 <section class="lth-plp-head">
   <div class="lth-container">
     <nav class="lth-crumb lth-crumb--center" aria-label="Breadcrumb">
@@ -7,30 +13,44 @@
       <span>{{ blog.title | default: 'The Edit' }}</span>
     </nav>
     <h1 class="lth-plp-head__title t-display">{{ blog.title | default: 'The Edit' }}</h1>
-    <p class="lth-plp-head__lede t-serif">Conversations with Latheevah women, textile notes from Bradford, and calm styling guides for real life.</p>
+    <p class="lth-plp-head__lede t-serif">{{ section.settings.lede | default: 'Conversations with Latheevah women, textile notes from Bradford, and calm styling guides for real life.' }}</p>
     <div class="lth-edit-tags" id="editTagBar">
-      <a href="{{ blog.url | default: '/blogs/the-edit' }}" class="lth-edit-tag is-active">All</a>
-      <a href="{{ blog.url | default: '/blogs/the-edit' }}/tagged/latheevah-women" class="lth-edit-tag">Latheevah Women</a>
-      <a href="{{ blog.url | default: '/blogs/the-edit' }}/tagged/styling-notes" class="lth-edit-tag">Styling Notes</a>
-      <a href="{{ blog.url | default: '/blogs/the-edit' }}/tagged/textiles" class="lth-edit-tag">Textiles</a>
+      <a href="{{ blog_url }}" class="lth-edit-tag{% if current_tags == blank %} is-active{% endif %}">{{ all_label }}</a>
+      {%- if section.settings.featured_tags != blank -%}
+        {%- assign tag_list = section.settings.featured_tags | split: ',' -%}
+        {%- for raw_tag in tag_list -%}
+          {%- assign tag_name = raw_tag | strip -%}
+          {%- if tag_name != blank -%}
+            <a href="{{ blog_url }}/tagged/{{ tag_name | handleize }}" class="lth-edit-tag{% if current_tags contains tag_name %} is-active{% endif %}">{{ tag_name }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- elsif blog.all_tags.size > 0 -%}
+        {%- for tag_name in blog.all_tags -%}
+          <a href="{{ blog_url }}/tagged/{{ tag_name | handleize }}" class="lth-edit-tag{% if current_tags contains tag_name %} is-active{% endif %}">{{ tag_name }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        <a href="{{ blog_url }}/tagged/latheevah-women" class="lth-edit-tag">Latheevah Women</a>
+        <a href="{{ blog_url }}/tagged/styling-notes" class="lth-edit-tag">Styling Notes</a>
+        <a href="{{ blog_url }}/tagged/textiles" class="lth-edit-tag">Textiles</a>
+      {%- endif -%}
     </div>
   </div>
 </section>
 
 <section class="lth-container" style="padding-bottom: var(--lth-section-space);">
-  <div class="lth-journal-grid lth-journal-grid--mag" id="journalGrid">
+  <div class="lth-journal-grid lth-journal-grid--mag" id="journalGrid" data-server-rendered="true">
     {% for article in blog.articles %}
       <article class="lth-article-card">
         <a href="{{ article.url }}" class="lth-article-card__img">
           {% if article.image %}
-            <img src="{{ article.image | image_url: width: 900 }}" alt="{{ article.title | escape }}" loading="lazy">
+            <img src="{{ article.image | image_url: width: 900 }}" alt="{{ article.title | escape }}" width="{{ article.image.width | default: 900 }}" height="{{ article.image.height | default: 600 }}" loading="lazy">
           {% endif %}
         </a>
         <div class="lth-article-card__body">
-          <span class="t-eyebrow">{{ article.tags.first | default: 'The Edit' }}</span>
+          <span class="t-eyebrow">{{ article.tags.first | default: fallback_eyebrow }}</span>
           <h2 class="lth-article-card__title"><a href="{{ article.url }}">{{ article.title }}</a></h2>
           <p class="lth-article-card__excerpt">{{ article.excerpt_or_content | strip_html | truncate: 150 }}</p>
-          <a href="{{ article.url }}" class="lth-about__link">Read More</a>
+          <a href="{{ article.url }}" class="lth-about__link">{{ read_more_label }}</a>
         </div>
       </article>
     {% endfor %}
@@ -40,6 +60,36 @@
 {% schema %}
 {
   "name": "The Edit Magazine",
-  "settings": []
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "lede",
+      "label": "Intro Description",
+      "default": "Conversations with Latheevah women, textile notes from Bradford, and calm styling guides for real life."
+    },
+    {
+      "type": "text",
+      "id": "all_label",
+      "label": "All Tags Filter Label",
+      "default": "All"
+    },
+    {
+      "type": "text",
+      "id": "featured_tags",
+      "label": "Featured Tags (comma-separated, leave blank for all blog tags)"
+    },
+    {
+      "type": "text",
+      "id": "read_more_label",
+      "label": "Read More Link Label",
+      "default": "Read More"
+    },
+    {
+      "type": "text",
+      "id": "fallback_eyebrow",
+      "label": "Fallback Article Eyebrow",
+      "default": "The Edit"
+    }
+  ]
 }
 {% endschema %}

@@ -1,62 +1,87 @@
+{%- liquid
+  assign subject_raw = section.settings.subject_options | default: 'Order Query, Atelier Tailoring, Styling Advice, Press & Collaboration'
+  assign subject_list = subject_raw | split: ','
+  assign detail_blocks = section.blocks | where: 'type', 'contact_detail'
+-%}
 <section class="lth-page-head">
   <div class="lth-container">
-    <p class="t-eyebrow">Client Care</p>
-    <h1 class="lth-page-head__title t-display">We&rsquo;d Love to Hear From You</h1>
+    <p class="t-eyebrow">{{ section.settings.eyebrow | default: 'Client Care' }}</p>
+    <h1 class="lth-page-head__title t-display">{{ section.settings.heading | default: "We’d Love to Hear From You" }}</h1>
   </div>
 </section>
 
 <section class="lth-container">
   <div class="lth-split-layout">
     <div>
-      <p class="t-serif" style="color: var(--lth-ink-muted); margin-bottom: 32px;">
-        Whether it is an order query, Atelier tailoring consultation, or styling advice — our Bradford studio responds personally within one UK working day.
+      <p class="t-serif lth-contact-lede">
+        {{ section.settings.lede | default: 'Whether it is an order query, Atelier tailoring consultation, or styling advice — our Bradford studio responds personally within one UK working day.' }}
       </p>
-      <div style="border-top: var(--lth-hairline) solid var(--lth-border-light);">
-        <div style="padding: 20px 0; border-bottom: var(--lth-hairline) solid var(--lth-border-light);">
-          <span class="t-eyebrow">Email</span>
-          <p class="t-serif" style="margin-top: 6px;"><a href="mailto:hello@latheevah.com">hello@latheevah.com</a></p>
-        </div>
-        <div style="padding: 20px 0; border-bottom: var(--lth-hairline) solid var(--lth-border-light);">
-          <span class="t-eyebrow">Phone</span>
-          <p class="t-serif" style="margin-top: 6px;">0333 220 2440</p>
-        </div>
-        <div style="padding: 20px 0; border-bottom: var(--lth-hairline) solid var(--lth-border-light);">
-          <span class="t-eyebrow">Registered Office</span>
-          <p class="t-serif" style="margin-top: 6px;">Offices 2 and 3, Suite E, 54 Darley Street, Bradford, West Yorkshire, BD1 3HN</p>
-        </div>
-        <div style="padding: 20px 0; border-bottom: var(--lth-hairline) solid var(--lth-border-light);">
-          <span class="t-eyebrow">Studio Hours</span>
-          <p class="t-serif" style="margin-top: 6px;">Monday – Friday, 9:00am – 5:00pm GMT</p>
-        </div>
+      <div class="lth-contact-list">
+        {%- if detail_blocks.size > 0 -%}
+          {%- for block in detail_blocks -%}
+            <div class="lth-contact-row" {{ block.shopify_attributes }}>
+              <span class="t-eyebrow">{{ block.settings.label }}</span>
+              {%- if block.settings.is_email -%}
+                <p class="t-serif lth-contact-row__val"><a href="mailto:{{ block.settings.value | escape }}">{{ block.settings.value }}</a></p>
+              {%- else -%}
+                <p class="t-serif lth-contact-row__val">{{ block.settings.value }}</p>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          <div class="lth-contact-row">
+            <span class="t-eyebrow">Email</span>
+            <p class="t-serif lth-contact-row__val"><a href="mailto:hello@latheevah.com">hello@latheevah.com</a></p>
+          </div>
+          <div class="lth-contact-row">
+            <span class="t-eyebrow">Phone</span>
+            <p class="t-serif lth-contact-row__val">0333 220 2440</p>
+          </div>
+          <div class="lth-contact-row">
+            <span class="t-eyebrow">Registered Office</span>
+            <p class="t-serif lth-contact-row__val">Offices 2 and 3, Suite E, 54 Darley Street, Bradford, West Yorkshire, BD1 3HN</p>
+          </div>
+          <div class="lth-contact-row">
+            <span class="t-eyebrow">Studio Hours</span>
+            <p class="t-serif lth-contact-row__val">Monday – Friday, 9:00am – 5:00pm GMT</p>
+          </div>
+        {%- endif -%}
       </div>
     </div>
 
     <div class="lth-form-card">
-      <p class="t-eyebrow">Direct Message</p>
-      <h2 class="t-display" style="font-size: 24px; margin: 10px 0 24px;">Send Us a Message</h2>
+      <p class="t-eyebrow">{{ section.settings.form_eyebrow | default: 'Direct Message' }}</p>
+      <h2 class="t-display lth-form-card__title">{{ section.settings.form_heading | default: 'Send Us a Message' }}</h2>
       {% form 'contact', id: 'contactForm' %}
+        {%- if form.posted_successfully? -%}
+          <p class="t-serif" role="status" style="margin-bottom:16px;color:var(--lth-gold-ink);">Thank you &mdash; our Bradford studio has received your message and will respond within one working day.</p>
+        {%- elsif form.errors -%}
+          <div role="alert" style="margin-bottom:16px;color:#8A2D2D;">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
         <div class="lth-form-field">
-          <label class="t-label" for="cName">Full Name</label>
-          <input id="cName" name="contact[name]" type="text" required class="lth-form-input" placeholder="Your full name">
+          <label class="t-label" for="cName">{{ section.settings.name_label | default: 'Full Name' }}</label>
+          <input id="cName" name="contact[name]" type="text" required class="lth-form-input" placeholder="{{ section.settings.name_placeholder | default: 'Your full name' | escape }}">
         </div>
         <div class="lth-form-field">
-          <label class="t-label" for="cEmail">Email Address</label>
-          <input id="cEmail" name="contact[email]" type="email" required class="lth-form-input" placeholder="hello@example.co.uk">
+          <label class="t-label" for="cEmail">{{ section.settings.email_label | default: 'Email Address' }}</label>
+          <input id="cEmail" name="contact[email]" type="email" required class="lth-form-input" placeholder="{{ section.settings.email_placeholder | default: 'hello@example.co.uk' | escape }}">
         </div>
         <div class="lth-form-field">
-          <label class="t-label" for="cTopic">Subject</label>
+          <label class="t-label" for="cTopic">{{ section.settings.subject_label | default: 'Subject' }}</label>
           <select id="cTopic" name="contact[subject]" class="lth-form-input">
-            <option>Order Query</option>
-            <option>Atelier Tailoring</option>
-            <option>Styling Advice</option>
-            <option>Press &amp; Collaboration</option>
+            {%- for item in subject_list -%}
+              {%- assign opt = item | strip -%}
+              {%- if opt != blank -%}
+                <option>{{ opt }}</option>
+              {%- endif -%}
+            {%- endfor -%}
           </select>
         </div>
         <div class="lth-form-field">
-          <label class="t-label" for="cMsg">Message</label>
-          <textarea id="cMsg" name="contact[body]" rows="4" required class="lth-form-input" placeholder="How may our studio assist you?"></textarea>
+          <label class="t-label" for="cMsg">{{ section.settings.message_label | default: 'Message' }}</label>
+          <textarea id="cMsg" name="contact[body]" rows="4" required class="lth-form-input" placeholder="{{ section.settings.message_placeholder | default: 'How may our studio assist you?' | escape }}"></textarea>
         </div>
-        <button type="submit" class="lth-btn lth-btn--primary" style="width: 100%;">Send Message</button>
+        <button type="submit" class="lth-btn lth-btn--primary lth-btn--full">{{ section.settings.submit_label | default: 'Send Message' }}</button>
       {% endform %}
     </div>
   </div>
@@ -65,6 +90,46 @@
 {% schema %}
 {
   "name": "Contact Studio Page",
-  "settings": []
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Page Eyebrow", "default": "Client Care" },
+    { "type": "text", "id": "heading", "label": "Page Heading", "default": "We’d Love to Hear From You" },
+    {
+      "type": "textarea",
+      "id": "lede",
+      "label": "Intro Copy",
+      "default": "Whether it is an order query, Atelier tailoring consultation, or styling advice — our Bradford studio responds personally within one UK working day."
+    },
+    {
+      "type": "header",
+      "content": "Contact Form"
+    },
+    { "type": "text", "id": "form_eyebrow", "label": "Form Eyebrow", "default": "Direct Message" },
+    { "type": "text", "id": "form_heading", "label": "Form Heading", "default": "Send Us a Message" },
+    { "type": "text", "id": "name_label", "label": "Name Label", "default": "Full Name" },
+    { "type": "text", "id": "name_placeholder", "label": "Name Placeholder", "default": "Your full name" },
+    { "type": "text", "id": "email_label", "label": "Email Label", "default": "Email Address" },
+    { "type": "text", "id": "email_placeholder", "label": "Email Placeholder", "default": "hello@example.co.uk" },
+    { "type": "text", "id": "subject_label", "label": "Subject Label", "default": "Subject" },
+    {
+      "type": "text",
+      "id": "subject_options",
+      "label": "Subject Options (comma-separated)",
+      "default": "Order Query, Atelier Tailoring, Styling Advice, Press & Collaboration"
+    },
+    { "type": "text", "id": "message_label", "label": "Message Label", "default": "Message" },
+    { "type": "text", "id": "message_placeholder", "label": "Message Placeholder", "default": "How may our studio assist you?" },
+    { "type": "text", "id": "submit_label", "label": "Submit Button Label", "default": "Send Message" }
+  ],
+  "blocks": [
+    {
+      "type": "contact_detail",
+      "name": "Contact Detail Row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Email" },
+        { "type": "text", "id": "value", "label": "Value", "default": "hello@latheevah.com" },
+        { "type": "checkbox", "id": "is_email", "label": "Link as Email Address", "default": false }
+      ]
+    }
+  ]
 }
 {% endschema %}

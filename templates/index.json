@@ -92,6 +92,63 @@
     },
     "discover_more": {
       "type": "discover-more",
+      "blocks": {
+        "dm1": {
+          "type": "tile",
+          "settings": {
+            "fallback_asset": "lth-prod-abaya-manaal.webp",
+            "big_title": "NIDA CREPE",
+            "subtitle": "THE ABAYA EDIT",
+            "cta_label": "Shop Abayas",
+            "url": "/collections/abayas"
+          }
+        },
+        "dm2": {
+          "type": "tile",
+          "settings": {
+            "fallback_asset": "lth-prod-pins-cloud.webp",
+            "big_title": "NO-SNAG",
+            "subtitle": "MAGNETIC PINS",
+            "soft_veil": true,
+            "cta_label": "Shop Accessories",
+            "url": "/collections/accessories"
+          }
+        },
+        "dm3": {
+          "type": "tile",
+          "settings": {
+            "fallback_asset": "lth-prod-trouser-crimson.webp",
+            "kicker": "SMART CASUALS",
+            "big_title": "TWO FOR £80",
+            "subtitle": "MIX & MATCH OFFER",
+            "editorial_overlay": true,
+            "cta_label": "Shop Offer",
+            "url": "/collections/smart-casuals"
+          }
+        },
+        "dm4": {
+          "type": "split_tile",
+          "settings": {
+            "fallback_asset_1": "lth-editorial-confidence.webp",
+            "label_1": "JUST LANDED",
+            "fallback_asset_2": "lth-atelier-workroom.webp",
+            "label_2": "BRADFORD ATELIER",
+            "cta_label": "Explore Atelier",
+            "url": "/pages/atelier"
+          }
+        },
+        "dm5": {
+          "type": "tile",
+          "settings": {
+            "fallback_asset": "lth-prod-hijab-zaytoon.webp",
+            "big_title": "MODAL",
+            "subtitle": "NEW COLLECTION",
+            "cta_label": "Shop Hijabs",
+            "url": "/collections/hijabs"
+          }
+        }
+      },
+      "block_order": ["dm1", "dm2", "dm3", "dm4", "dm5"],
       "settings": {
         "heading": "Discover More"
       }

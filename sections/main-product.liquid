@@ -1,4 +1,11 @@
 <!-- Editorial Single Product Page — Left-Thumbnail Gallery Previewer + Lightbox, Vertical Accordions, Sticky Add-to-Bag Bar -->
+{%- liquid
+  assign fallback_type = section.settings.fallback_type | default: settings.default_product_type | default: 'Latheevah Archive'
+  assign duo_tag = settings.duo_deal_tag | default: 'duo-deal'
+  assign add_to_bag_label = section.settings.add_to_bag_label | default: 'Add to Bag'
+  assign sold_out_label = section.settings.sold_out_label | default: 'Sold Out'
+  assign sticky_add_label = section.settings.sticky_add_label | default: 'Add to Bag'
+-%}
 <section class="lth-pdp-page" id="pdpPage">
   <div class="lth-container">
     <nav class="lth-crumb" aria-label="Breadcrumb">
@@ -10,18 +17,18 @@
     </nav>
 
     <div class="lth-pdp-page__grid lth-pdp-page__grid--previewer">
-      <!-- Left: Vertical Thumbnail Rail + Main Portrait Stage (Image 2 Style) -->
+      <!-- Left: Vertical Thumbnail Rail + Main Portrait Stage -->
       <div class="lth-pdp-viewer" data-pdp-viewer>
         <div class="lth-pdp-thumbs" role="tablist" aria-label="Product gallery thumbnails">
           {% if product.images.size > 0 %}
             {% for image in product.images %}
-              <button type="button" class="lth-pdp-thumb {% if forloop.first %}is-active{% endif %}" data-pdp-thumb="{{ forloop.index0 }}" aria-label="View image {{ forloop.index }}">
-                <img src="{{ image | image_url: width: 240 }}" alt="{{ image.alt | default: product.title | escape }}">
+              <button type="button" class="lth-pdp-thumb {% if forloop.first %}is-active{% endif %}" data-pdp-thumb="{{ forloop.index0 }}" data-pdp-src="{{ image | image_url: width: 1400 }}" aria-label="View image {{ forloop.index }}">
+                <img src="{{ image | image_url: width: 240 }}" alt="{{ image.alt | default: product.title | escape }}" width="{{ image.width | default: 240 }}" height="{{ image.height | default: 320 }}">
               </button>
             {% endfor %}
           {% else %}
-            <button type="button" class="lth-pdp-thumb is-active" data-pdp-thumb="0" aria-label="View image 1">
-              <img src="{{ 'lth-prod-abaya-manaal.webp' | asset_url }}" alt="{{ product.title | escape }}">
+            <button type="button" class="lth-pdp-thumb is-active" data-pdp-thumb="0" data-pdp-src="{{ 'lth-prod-abaya-manaal.webp' | asset_url }}" aria-label="View image 1">
+              <img src="{{ 'lth-prod-abaya-manaal.webp' | asset_url }}" alt="{{ product.title | escape }}" width="760" height="1013">
             </button>
           {% endif %}
         </div>
@@ -33,6 +40,8 @@
               class="lth-pdp-stage__img"
               src="{% if product.featured_image %}{{ product.featured_image | image_url: width: 1400 }}{% else %}{{ 'lth-prod-abaya-manaal.webp' | asset_url }}{% endif %}"
               alt="{{ product.title | escape }}"
+              width="{{ product.featured_image.width | default: 760 }}"
+              height="{{ product.featured_image.height | default: 1013 }}"
             >
             <button type="button" class="lth-pdp-stage__arrow lth-pdp-stage__arrow--prev" data-pdp-prev aria-label="Previous image">
               <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3.5L6 9l5.5 5.5"/></svg>
@@ -56,8 +65,20 @@
       <div class="lth-pdp-buy">
         <div class="lth-pdp-buy__sticky">
           <div class="lth-pdp-buy__top">
-            <span class="t-eyebrow">{{ product.type | default: 'Latheevah Archive' }}</span>
-            <button type="button" class="lth-icon-btn" id="pdpSaveBtn" aria-label="Save to wardrobe" title="Save to wardrobe">
+            <span class="t-eyebrow">{{ product.type | default: fallback_type }}</span>
+            <button
+              type="button"
+              class="lth-icon-btn"
+              id="pdpSaveBtn"
+              data-wish-handle="{{ product.handle | escape }}"
+              data-wish-title="{{ product.title | escape }}"
+              data-wish-price="{{ product.price | money | escape }}"
+              data-wish-image="{% if product.featured_image %}{{ product.featured_image | image_url: width: 400 }}{% endif %}"
+              data-wish-type="{{ product.type | default: fallback_type | escape }}"
+              data-wish-url="{{ product.url }}"
+              aria-label="Save to wardrobe"
+              title="Save to wardrobe"
+            >
               <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.5h9v13L9 12.2 4.5 15.5v-13z"/></svg>
             </button>
           </div>
@@ -69,12 +90,12 @@
             {% if product.compare_at_price > product.price %}
               <span class="lth-pdp-buy__compare">{{ product.compare_at_price | money }}</span>
             {% endif %}
-            <span class="lth-pdp-buy__tax">UK VAT included &middot; Free delivery &pound;50+</span>
+            <span class="lth-pdp-buy__tax">{{ section.settings.tax_shipping_note | default: 'UK VAT included · Free delivery £50+' }}</span>
           </div>
 
-          {% if product.tags contains 'duo-deal' %}
+          {% if product.tags contains duo_tag %}
             <div class="lth-pdp-offer">
-              <strong>Smart Casuals Duo:</strong> Mix &amp; match any two for <strong>&pound;80</strong> (applied automatically in your bag).
+              <strong>{{ section.settings.duo_deal_title | default: 'Smart Casuals Duo:' }}</strong> {{ section.settings.duo_deal_copy | default: 'Mix & match any two for <strong>£80</strong> (applied automatically in your bag).' }}
             </div>
           {% endif %}
 
@@ -82,13 +103,13 @@
             {% unless product.has_only_default_variant %}
               <div class="lth-pdp-selector">
                 <div class="lth-pdp-selector__head">
-                  <label class="t-label" for="pdpVariantSelect">Select your size</label>
-                  <button type="button" class="lth-pdp-sizeguide-btn" id="openSizeGuideBtn">Size &amp; Length Guide</button>
+                  <label class="t-label" for="pdpVariantSelect">{{ section.settings.size_label | default: 'Select your size' }}</label>
+                  <button type="button" class="lth-pdp-sizeguide-btn" id="openSizeGuideBtn">{{ section.settings.size_guide_label | default: 'Size & Length Guide' }}</button>
                 </div>
                 <select name="id" id="pdpVariantSelect" class="lth-select" style="width:100%;">
                   {% for variant in product.variants %}
                     <option value="{{ variant.id }}" {% unless variant.available %}disabled{% endunless %}>
-                      {{ variant.title }} &mdash; {{ variant.price | money }}{% unless variant.available %} (Sold out){% endunless %}
+                      {{ variant.title }} &mdash; {{ variant.price | money }}{% unless variant.available %} ({{ sold_out_label }}){% endunless %}
                     </option>
                   {% endfor %}
                 </select>
@@ -97,59 +118,98 @@
               <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
             {% endunless %}
 
-            <button type="submit" class="lth-btn lth-btn--primary lth-pdp-buy__cta" id="mainPdpAddBtn">
-              <span>Add to Bag &mdash; {{ product.price | money }}</span>
-              <svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
+            <button type="submit" class="lth-btn lth-btn--primary lth-pdp-buy__cta" id="mainPdpAddBtn"{% unless product.available %} disabled{% endunless %}>
+              {%- if product.available -%}
+                <span>{{ add_to_bag_label }} &mdash; {{ product.price | money }}</span>
+                <svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
+              {%- else -%}
+                <span>{{ sold_out_label }}</span>
+              {%- endif -%}
             </button>
           {% endform %}
 
           <ul class="lth-pdp-specs">
-            <li><strong>Fit &amp; Modesty:</strong> {{ product.metafields.custom.opacity_note | default: 'Full opacity tested in daylight; designed for effortless coverage without cling.' }}</li>
-            <li><strong>Model Notes:</strong> {{ product.metafields.custom.model_notes | default: "Model is 5'8\" (173cm) wearing UK S (8–10)." }}</li>
-            <li><strong>Custom Hemming:</strong> Need a custom length? Our Bradford Atelier finishes hems in 5&ndash;7 working days.</li>
+            <li><strong>{{ section.settings.spec_fit_label | default: 'Fit & Modesty:' }}</strong> {{ product.metafields.custom.opacity_note | default: section.settings.spec_fit_fallback | default: 'Full opacity tested in daylight; designed for effortless coverage without cling.' }}</li>
+            <li><strong>{{ section.settings.spec_model_label | default: 'Model Notes:' }}</strong> {{ product.metafields.custom.model_notes | default: section.settings.spec_model_fallback | default: 'Model is 5′8″ (173cm) wearing UK S (8–10).' }}</li>
+            <li><strong>{{ section.settings.spec_hem_label | default: 'Custom Hemming:' }}</strong> {{ section.settings.spec_hem_copy | default: 'Need a custom length? Our Bradford Atelier finishes hems in 5–7 working days.' }}</li>
           </ul>
 
-          <!-- Vertical Accordions (Kept per user preference) -->
+          <!-- Vertical Accordions -->
           <div class="lth-accordion">
-            <details open>
-              <summary><span>Description</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></summary>
-              <div class="lth-accordion__body">{{ product.description }}</div>
-            </details>
-            <details>
-              <summary><span>Fabric &amp; Care</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></summary>
-              <div class="lth-accordion__body">
-                {{ product.metafields.custom.fabric_care | default: '<ul><li>Cool gentle wash at 30°C or dry clean for structured tailoring.</li><li>Hang dry on wide-shouldered hanger; steam lightly on reverse.</li><li>Selected for natural crease recovery across travel and long workdays.</li></ul>' }}
-              </div>
-            </details>
-            <details>
-              <summary><span>Bradford Atelier &amp; Studio</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></summary>
-              <div class="lth-accordion__body">
-                <p>54 Darley Street, Suite E, Bradford, BD1 3HN &middot; Mon&ndash;Fri, 09:00&ndash;17:00 GMT.</p>
-                <p><a href="/pages/atelier" style="color: var(--lth-gold-ink); text-decoration: underline;">Book custom hemming or sleeve tailoring &rarr;</a></p>
-              </div>
-            </details>
-            <details>
-              <summary><span>Delivery &amp; Returns</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></summary>
-              <div class="lth-accordion__body">
-                <p>Complimentary UK Tracked Royal Mail on orders &pound;50+ (&pound;3.95 standard). 30-day returns on unworn pieces in original packaging. <a href="/pages/client-care" style="color:var(--lth-gold-ink); text-decoration:underline;">Full Delivery &amp; Returns Guide &rarr;</a></p>
-              </div>
-            </details>
+            {%- if section.blocks.size > 0 -%}
+              {%- for block in section.blocks -%}
+                {%- case block.type -%}
+                  {%- when 'description_tab' -%}
+                    <details{% if block.settings.open_default %} open{% endif %} {{ block.shopify_attributes }}>
+                      <summary><span>{{ block.settings.heading | default: 'Description' }}</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></summary>
+                      <div class="lth-accordion__body">{{ product.description }}</div>
+                    </details>
+                  {%- when 'fabric_care_tab' -%}
+                    <details{% if block.settings.open_default %} open{% endif %} {{ block.shopify_attributes }}>
+                      <summary><span>{{ block.settings.heading | default: 'Fabric & Care' }}</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></summary>
+                      <div class="lth-accordion__body">
+                        {{ product.metafields.custom.fabric_care | default: block.settings.fallback_content | default: '<ul><li>Cool gentle wash at 30°C or dry clean for structured tailoring.</li><li>Hang dry on wide-shouldered hanger; steam lightly on reverse.</li><li>Selected for natural crease recovery across travel and long workdays.</li></ul>' }}
+                      </div>
+                    </details>
+                  {%- when 'custom_tab' -%}
+                    <details{% if block.settings.open_default %} open{% endif %} {{ block.shopify_attributes }}>
+                      <summary><span>{{ block.settings.heading | default: 'Details' }}</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></summary>
+                      <div class="lth-accordion__body">
+                        {%- if block.settings.page != blank -%}
+                          {{ block.settings.page.content }}
+                        {%- elsif block.settings.content != blank -%}
+                          <p>{{ block.settings.content }}</p>
+                        {%- endif -%}
+                        {%- if block.settings.link_label != blank and block.settings.link_url != blank -%}
+                          <p><a href="{{ block.settings.link_url }}" style="color: var(--lth-gold-ink); text-decoration: underline;">{{ block.settings.link_label }} &rarr;</a></p>
+                        {%- endif -%}
+                      </div>
+                    </details>
+                {%- endcase -%}
+              {%- endfor -%}
+            {%- else -%}
+              <details open>
+                <summary><span>Description</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></summary>
+                <div class="lth-accordion__body">{{ product.description }}</div>
+              </details>
+              <details>
+                <summary><span>Fabric &amp; Care</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></summary>
+                <div class="lth-accordion__body">
+                  {{ product.metafields.custom.fabric_care | default: '<ul><li>Cool gentle wash at 30°C or dry clean for structured tailoring.</li><li>Hang dry on wide-shouldered hanger; steam lightly on reverse.</li><li>Selected for natural crease recovery across travel and long workdays.</li></ul>' }}
+                </div>
+              </details>
+              <details>
+                <summary><span>Bradford Atelier &amp; Studio</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></summary>
+                <div class="lth-accordion__body">
+                  <p>54 Darley Street, Suite E, Bradford, BD1 3HN &middot; Mon&ndash;Fri, 09:00&ndash;17:00 GMT.</p>
+                  <p><a href="/pages/atelier" style="color: var(--lth-gold-ink); text-decoration: underline;">Book custom hemming or sleeve tailoring &rarr;</a></p>
+                </div>
+              </details>
+              <details>
+                <summary><span>Delivery &amp; Returns</span><svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></summary>
+                <div class="lth-accordion__body">
+                  <p>Complimentary UK Tracked Royal Mail on orders &pound;50+ (&pound;3.95 standard). 30-day returns on unworn pieces in original packaging. <a href="/pages/client-care" style="color:var(--lth-gold-ink); text-decoration:underline;">Full Delivery &amp; Returns Guide &rarr;</a></p>
+                </div>
+              </details>
+            {%- endif -%}
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Sticky Bottom Add-to-Bag Bar (Kept per Image 3) -->
+  <!-- Sticky Bottom Add-to-Bag Bar -->
   <div class="lth-sticky-bar" id="stickyPdpBar" aria-hidden="true">
     <div class="lth-container lth-sticky-bar__inner">
       <div class="lth-sticky-bar__info">
         <span class="lth-sticky-bar__title">{{ product.title }}</span>
         <span class="lth-sticky-bar__price">{{ product.price | money }}</span>
       </div>
-      <button type="button" class="lth-btn lth-btn--primary" id="stickyPdpAddBtn">
-        <span>Add to Bag</span>
-        <svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
+      <button type="button" class="lth-btn lth-btn--primary" id="stickyPdpAddBtn"{% unless product.available %} disabled{% endunless %}>
+        <span>{% if product.available %}{{ sticky_add_label }}{% else %}{{ sold_out_label }}{% endif %}</span>
+        {% if product.available %}
+          <svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
+        {% endif %}
       </button>
     </div>
   </div>
@@ -158,6 +218,138 @@
 {% schema %}
 {
   "name": "Main Product Editorial",
-  "settings": []
+  "settings": [
+    {
+      "type": "text",
+      "id": "fallback_type",
+      "label": "Fallback Product Type"
+    },
+    {
+      "type": "text",
+      "id": "tax_shipping_note",
+      "label": "Tax & Shipping Note",
+      "default": "UK VAT included · Free delivery £50+"
+    },
+    {
+      "type": "text",
+      "id": "duo_deal_title",
+      "label": "Duo Deal Title",
+      "default": "Smart Casuals Duo:"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "duo_deal_copy",
+      "label": "Duo Deal Copy",
+      "default": "Mix & match any two for <strong>£80</strong> (applied automatically in your bag)."
+    },
+    {
+      "type": "text",
+      "id": "size_label",
+      "label": "Size Selector Label",
+      "default": "Select your size"
+    },
+    {
+      "type": "text",
+      "id": "size_guide_label",
+      "label": "Size Guide Button Label",
+      "default": "Size & Length Guide"
+    },
+    {
+      "type": "text",
+      "id": "add_to_bag_label",
+      "label": "Add to Bag Label",
+      "default": "Add to Bag"
+    },
+    {
+      "type": "text",
+      "id": "sold_out_label",
+      "label": "Sold Out Label",
+      "default": "Sold Out"
+    },
+    {
+      "type": "text",
+      "id": "sticky_add_label",
+      "label": "Sticky Bar Button Label",
+      "default": "Add to Bag"
+    },
+    {
+      "type": "header",
+      "content": "Product Spec Bullets"
+    },
+    {
+      "type": "text",
+      "id": "spec_fit_label",
+      "label": "Fit Bullet Label",
+      "default": "Fit & Modesty:"
+    },
+    {
+      "type": "textarea",
+      "id": "spec_fit_fallback",
+      "label": "Fit Bullet Fallback",
+      "default": "Full opacity tested in daylight; designed for effortless coverage without cling."
+    },
+    {
+      "type": "text",
+      "id": "spec_model_label",
+      "label": "Model Bullet Label",
+      "default": "Model Notes:"
+    },
+    {
+      "type": "text",
+      "id": "spec_model_fallback",
+      "label": "Model Bullet Fallback",
+      "default": "Model is 5′8″ (173cm) wearing UK S (8–10)."
+    },
+    {
+      "type": "text",
+      "id": "spec_hem_label",
+      "label": "Custom Hemming Label",
+      "default": "Custom Hemming:"
+    },
+    {
+      "type": "textarea",
+      "id": "spec_hem_copy",
+      "label": "Custom Hemming Copy",
+      "default": "Need a custom length? Our Bradford Atelier finishes hems in 5–7 working days."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "description_tab",
+      "name": "Description Tab",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Tab Heading", "default": "Description" },
+        { "type": "checkbox", "id": "open_default", "label": "Open by Default", "default": true }
+      ]
+    },
+    {
+      "type": "fabric_care_tab",
+      "name": "Fabric & Care Tab",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Tab Heading", "default": "Fabric & Care" },
+        {
+          "type": "textarea",
+          "id": "fallback_content",
+          "label": "Fallback HTML Content",
+          "default": "<ul><li>Cool gentle wash at 30°C or dry clean for structured tailoring.</li><li>Hang dry on wide-shouldered hanger; steam lightly on reverse.</li><li>Selected for natural crease recovery across travel and long workdays.</li></ul>"
+        },
+        { "type": "checkbox", "id": "open_default", "label": "Open by Default", "default": false }
+      ]
+    },
+    {
+      "type": "custom_tab",
+      "name": "Custom Accordion Tab",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Tab Heading", "default": "Delivery & Returns" },
+        { "type": "textarea", "id": "content", "label": "Tab Copy" },
+        { "type": "page", "id": "page", "label": "Or Load Content From Page" },
+        { "type": "text", "id": "link_label", "label": "Optional Link Label" },
+        { "type": "url", "id": "link_url", "label": "Optional Link URL" },
+        { "type": "checkbox", "id": "open_default", "label": "Open by Default", "default": false }
+      ]
+    }
+  ]
 }
 {% endschema %}

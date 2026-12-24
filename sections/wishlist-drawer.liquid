@@ -1,0 +1,54 @@
+<!-- Saved Wardrobe Slide-Over Drawer (Static OS 2.0 Section, localStorage-backed via assets/lth-overlays.js) -->
+{%- assign drawer_title = section.settings.title | default: 'Saved Wardrobe' -%}
+<div class="lth-overlay" id="wishlistOverlay" aria-hidden="true">
+  <div class="lth-drawer" role="dialog" aria-modal="true" aria-label="{{ drawer_title | escape }}">
+    <div class="lth-drawer__head">
+      <div class="lth-drawer__title-group">
+        <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.5h9v13L9 12.2 4.5 15.5v-13z"/></svg>
+        <span class="lth-drawer__title">{{ drawer_title }}</span>
+      </div>
+      <button class="lth-drawer__close" type="button" data-close="wishlistOverlay" aria-label="Close saved items">
+        <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>
+      </button>
+    </div>
+    <div
+      class="lth-drawer__body"
+      id="wishlistItems"
+      data-empty-text="{{ section.settings.empty_text | default: 'No saved pieces in your wardrobe list yet.' | escape }}"
+      data-view-label="{{ section.settings.view_label | default: 'View Piece' | escape }}"
+      data-remove-label="{{ section.settings.remove_label | default: 'Remove' | escape }}"
+    ></div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Saved Wardrobe Drawer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Drawer Title",
+      "default": "Saved Wardrobe"
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Empty State Copy",
+      "default": "No saved pieces in your wardrobe list yet."
+    },
+    {
+      "type": "text",
+      "id": "view_label",
+      "label": "View Link Label",
+      "default": "View Piece"
+    },
+    {
+      "type": "text",
+      "id": "remove_label",
+      "label": "Remove Button Label",
+      "default": "Remove"
+    }
+  ]
+}
+{% endschema %}

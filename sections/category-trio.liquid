@@ -9,9 +9,9 @@
             {% if block.settings.video != blank %}
               {{ block.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false }}
             {% elsif block.settings.image != blank %}
-              <img src="{{ block.settings.image | image_url: width: 900 }}" alt="{{ block.settings.label | escape }}" loading="lazy">
+              <img src="{{ block.settings.image | image_url: width: 900 }}" alt="{{ block.settings.label | escape }}" width="{{ block.settings.image.width | default: 760 }}" height="{{ block.settings.image.height | default: 1013 }}" loading="lazy">
             {% elsif block.settings.fallback_asset != blank %}
-              <img src="{{ block.settings.fallback_asset | asset_url }}" alt="{{ block.settings.label | escape }}" loading="lazy">
+              <img src="{{ block.settings.fallback_asset | asset_url }}" alt="{{ block.settings.label | escape }}" width="760" height="1013" loading="lazy">
             {% endif %}
           </div>
           {% if block.settings.caption != blank %}

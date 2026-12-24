@@ -1,23 +1,27 @@
 <!-- Clean Editorial Collection Listing: Minimal View/Sort-Filter Bar, Per-Collection Dynamic Metaobject Promos, True Infinite Scroll -->
+{%- liquid
+  assign col_title = collection.title | default: section.settings.fallback_title | default: 'The Collection'
+  assign col_desc = collection.description | default: section.settings.fallback_description | default: 'From architectural Korean Nida abayas and structured Ponte Roma tailoring to everyday Smart Casuals — cut for opacity and composure.'
+  assign per_page = section.settings.products_per_page | default: 12
+  assign promo_blocks = section.blocks | where: 'type', 'in_grid_promo'
+-%}
 <section class="lth-plp-head">
   <div class="lth-container">
     <nav class="lth-crumb lth-crumb--center" aria-label="Breadcrumb">
       <a href="{{ routes.root_url | default: '/' }}">Home</a>
       <span aria-hidden="true">/</span>
-      <span>{{ collection.title | default: 'The Collection' }}</span>
+      <span>{{ col_title }}</span>
     </nav>
-    <h1 class="lth-plp-head__title t-display">{{ collection.title | default: 'The Collection' }}</h1>
-    <p class="lth-plp-head__lede t-serif">
-      {{ collection.description | default: 'From architectural Korean Nida abayas and structured Ponte Roma tailoring to everyday Smart Casuals — cut for opacity and composure.' }}
-    </p>
+    <h1 class="lth-plp-head__title t-display">{{ col_title }}</h1>
+    <p class="lth-plp-head__lede t-serif">{{ col_desc }}</p>
   </div>
 </section>
 
-<!-- Minimal Single-Row Utility Bar (Image 1 Style: View [4][2] left · Sort/Filter right) -->
+<!-- Minimal Single-Row Utility Bar (View [4][2] left · Sort/Filter right) -->
 <section class="lth-plp-bar">
   <div class="lth-container lth-plp-bar__inner">
     <div class="lth-plp-bar__left">
-      <span class="lth-plp-bar__label">View</span>
+      <span class="lth-plp-bar__label">{{ section.settings.view_label | default: 'View' }}</span>
       <div class="lth-density lth-density--bare" role="group" aria-label="Grid density">
         <button type="button" class="lth-density__btn is-active" data-grid-cols="4" aria-label="4 columns" title="4 columns">
           <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="2.6" height="12"/><rect x="4.8" y="2" width="2.6" height="12"/><rect x="8.6" y="2" width="2.6" height="12"/><rect x="12.4" y="2" width="2.6" height="12"/></svg>
@@ -29,7 +33,7 @@
     </div>
 
     <button type="button" class="lth-plp-bar__filter" id="openFilterDrawerBtn">
-      <span>Sort / Filter</span>
+      <span>{{ section.settings.filter_button_label | default: 'Sort / Filter' }}</span>
       <span class="lth-filter-badge" id="filterBarCount" style="display:none;">0</span>
     </button>
   </div>
@@ -37,14 +41,14 @@
 
 <section class="lth-container">
   {% assign custom_promos = collection.metafields.custom.in_grid_promos.value %}
-  {% paginate collection.products by 12 %}
+  {% paginate collection.products by per_page %}
     <div class="lth-product-grid lth-product-grid--4" id="shopGrid" data-server-rendered="true" data-next-url="{{ paginate.next.url }}">
       {% for product in collection.products %}
         {% render 'product-card', product: product %}
 
         {%- comment -%}
-          Per-Collection Dynamic In-Grid Ads via Shopify Metaobject Collection Metafield (custom.in_grid_promos).
-          Each Metaobject defines: style ('cream' | 'full'), grid_slot (number), eyebrow, heading, subtext, image, video, cta_label, cta_link.
+          Per-Collection Dynamic In-Grid Ads via Shopify Metaobject Collection Metafield (custom.in_grid_promos),
+          falling back to Theme Editor blocks, then default editorial promos at slots 2 & 6.
         {%- endcomment -%}
         {% if custom_promos != blank %}
           {% for promo in custom_promos %}
@@ -60,7 +64,7 @@
                     {% if promo.video.value != blank %}
                       {{ promo.video.value | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false }}
                     {% elsif promo.image.value != blank %}
-                      <img src="{{ promo.image.value | image_url: width: 800 }}" alt="{{ promo.heading.value | escape }}" loading="lazy">
+                      <img src="{{ promo.image.value | image_url: width: 800 }}" alt="{{ promo.heading.value | escape }}" width="{{ promo.image.value.width | default: 800 }}" height="{{ promo.image.value.height | default: 900 }}" loading="lazy">
                     {% endif %}
                   </div>
                   <span class="lth-grid-promo__foot"><strong>{{ promo.cta_label.value | default: 'Explore' }}</strong></span>
@@ -70,7 +74,7 @@
                   {% if promo.video.value != blank %}
                     {{ promo.video.value | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false }}
                   {% elsif promo.image.value != blank %}
-                    <img src="{{ promo.image.value | image_url: width: 900 }}" alt="{{ promo.heading.value | escape }}" loading="lazy">
+                    <img src="{{ promo.image.value | image_url: width: 900 }}" alt="{{ promo.heading.value | escape }}" width="{{ promo.image.value.width | default: 760 }}" height="{{ promo.image.value.height | default: 1013 }}" loading="lazy">
                   {% endif %}
                   <div class="lth-grid-promo__veil"></div>
                   <div class="lth-grid-promo__center">
@@ -82,8 +86,48 @@
               {% endif %}
             {% endif %}
           {% endfor %}
+        {% elsif promo_blocks.size > 0 %}
+          {% for block in promo_blocks %}
+            {% assign target_slot = block.settings.grid_slot | plus: 0 %}
+            {% if target_slot == forloop.parentloop.index %}
+              {% if block.settings.style == 'cream' %}
+                <a href="{{ block.settings.cta_link | default: '/pages/atelier' }}" class="lth-grid-promo lth-grid-promo--cream" {{ block.shopify_attributes }}>
+                  <div class="lth-grid-promo__top">
+                    <p class="lth-grid-promo__eyebrow">{{ block.settings.eyebrow }}</p>
+                    <p class="lth-grid-promo__copy">{{ block.settings.subtext }}</p>
+                  </div>
+                  <div class="lth-grid-promo__inset">
+                    {% if block.settings.image != blank %}
+                      <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.heading | default: block.settings.eyebrow | escape }}" width="{{ block.settings.image.width | default: 800 }}" height="{{ block.settings.image.height | default: 900 }}" loading="lazy">
+                    {% elsif block.settings.fallback_asset != blank %}
+                      <img src="{{ block.settings.fallback_asset | asset_url }}" alt="{{ block.settings.heading | default: block.settings.eyebrow | escape }}" width="1024" height="783" loading="lazy">
+                    {% else %}
+                      <img src="{{ 'lth-interior-salon.jpg' | asset_url }}" alt="{{ block.settings.heading | default: block.settings.eyebrow | escape }}" width="1024" height="783" loading="lazy">
+                    {% endif %}
+                  </div>
+                  <span class="lth-grid-promo__foot"><strong>{{ block.settings.cta_label | default: 'Explore' }}</strong></span>
+                </a>
+              {% else %}
+                <a href="{{ block.settings.cta_link | default: '/collections/all' }}" class="lth-grid-promo lth-grid-promo--full" {{ block.shopify_attributes }}>
+                  {% if block.settings.image != blank %}
+                    <img src="{{ block.settings.image | image_url: width: 900 }}" alt="{{ block.settings.heading | escape }}" width="{{ block.settings.image.width | default: 760 }}" height="{{ block.settings.image.height | default: 1013 }}" loading="lazy">
+                  {% elsif block.settings.fallback_asset != blank %}
+                    <img src="{{ block.settings.fallback_asset | asset_url }}" alt="{{ block.settings.heading | escape }}" width="760" height="1013" loading="lazy">
+                  {% else %}
+                    <img src="{{ 'lth-prod-trouser-crimson.webp' | asset_url }}" alt="{{ block.settings.heading | escape }}" width="760" height="1013" loading="lazy">
+                  {% endif %}
+                  <div class="lth-grid-promo__veil"></div>
+                  <div class="lth-grid-promo__center">
+                    <span class="lth-grid-promo__display">{{ block.settings.heading }}</span>
+                    <span class="lth-grid-promo__sub">{{ block.settings.subtext }}</span>
+                  </div>
+                  <span class="lth-grid-promo__bottom-cta"><strong>{{ block.settings.cta_label | default: 'Shop Now' }}</strong></span>
+                </a>
+              {% endif %}
+            {% endif %}
+          {% endfor %}
         {% else %}
-          {%- comment -%} Default Editorial Promos when no Collection Metafield is configured yet {%- endcomment -%}
+          {%- comment -%} Default Editorial Promos when no Collection Metafield or Blocks are configured yet {%- endcomment -%}
           {% if forloop.index == 2 %}
             <a href="/pages/atelier" class="lth-grid-promo lth-grid-promo--cream">
               <div class="lth-grid-promo__top">
@@ -91,13 +135,13 @@
                 <p class="lth-grid-promo__copy">Whether it&rsquo;s abaya length, sizing or bespoke tailoring, our Bradford Atelier is only a click away.</p>
               </div>
               <div class="lth-grid-promo__inset">
-                <img src="{{ 'lth-interior-salon.jpg' | asset_url }}" alt="Bradford Atelier Styling" loading="lazy">
+                <img src="{{ 'lth-interior-salon.jpg' | asset_url }}" alt="Bradford Atelier Styling" width="1024" height="783" loading="lazy">
               </div>
               <span class="lth-grid-promo__foot">Book an <strong>ATELIER APPOINTMENT</strong></span>
             </a>
           {% elsif forloop.index == 6 %}
-            <a href="/collections/smart-casuals" class="lth-grid-promo lth-grid-promo--full">
-              <img src="{{ 'lth-prod-trouser-crimson.webp' | asset_url }}" alt="Smart Casuals Two for £80 Duo" loading="lazy">
+            <a href="{{ routes.collections_url }}/smart-casuals" class="lth-grid-promo lth-grid-promo--full">
+              <img src="{{ 'lth-prod-trouser-crimson.webp' | asset_url }}" alt="Smart Casuals Two for £80 Duo" width="760" height="1013" loading="lazy">
               <div class="lth-grid-promo__veil"></div>
               <div class="lth-grid-promo__center">
                 <span class="lth-grid-promo__display">TWO FOR &pound;80</span>
@@ -110,16 +154,151 @@
       {% endfor %}
     </div>
 
-    <!-- Silent Infinite Scroll Sentinel (No Load More button or count clutter) -->
+    <!-- Silent Infinite Scroll Sentinel -->
     <div class="lth-infinite-sentinel" id="shopInfiniteSentinel" aria-hidden="true"></div>
   {% endpaginate %}
 </section>
 
-{% render 'filter-drawer' %}
+{% render 'filter-drawer', section: section %}
 
 {% schema %}
 {
   "name": "Main Collection Grid",
-  "settings": []
+  "settings": [
+    {
+      "type": "text",
+      "id": "fallback_title",
+      "label": "Fallback Collection Title",
+      "default": "The Collection"
+    },
+    {
+      "type": "textarea",
+      "id": "fallback_description",
+      "label": "Fallback Collection Description",
+      "default": "From architectural Korean Nida abayas and structured Ponte Roma tailoring to everyday Smart Casuals — cut for opacity and composure."
+    },
+    {
+      "type": "text",
+      "id": "view_label",
+      "label": "Grid View Label",
+      "default": "View"
+    },
+    {
+      "type": "text",
+      "id": "filter_button_label",
+      "label": "Filter Button Label",
+      "default": "Sort / Filter"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 4,
+      "max": 24,
+      "step": 2,
+      "label": "Products Per Page",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Filter Drawer Labels"
+    },
+    {
+      "type": "text",
+      "id": "filter_drawer_title",
+      "label": "Drawer Title",
+      "default": "Sort & Filter"
+    },
+    {
+      "type": "text",
+      "id": "sort_heading",
+      "label": "Sort Heading",
+      "default": "Sort By"
+    },
+    {
+      "type": "text",
+      "id": "category_heading",
+      "label": "Category Heading",
+      "default": "Category"
+    },
+    {
+      "type": "text",
+      "id": "colour_heading",
+      "label": "Colour Heading",
+      "default": "Colour"
+    },
+    {
+      "type": "text",
+      "id": "size_heading",
+      "label": "Size Heading",
+      "default": "UK Size"
+    },
+    {
+      "type": "text",
+      "id": "textile_heading",
+      "label": "Textile Heading",
+      "default": "Textile"
+    },
+    {
+      "type": "textarea",
+      "id": "fallback_colours",
+      "label": "Fallback Colours (Name:#Hex, comma-separated)",
+      "default": "Obsidian:#16161A, Champagne:#D9C9AE, Olive:#545E4A, Crimson:#6E262E, Navy:#1F2A3C"
+    },
+    {
+      "type": "text",
+      "id": "fallback_sizes",
+      "label": "Fallback Sizes (comma-separated)",
+      "default": "XS, S, M, L, XL, One Size"
+    },
+    {
+      "type": "textarea",
+      "id": "fallback_textiles",
+      "label": "Fallback Textiles (Value:Label, comma-separated)",
+      "default": "Nida Crepe:Nida Crepe, Modal:Beechwood Modal, Structured Cotton:Structured Cotton, Ponte Roma:Ponte Roma, Chiffon Safe:Magnetic Pins"
+    },
+    {
+      "type": "text",
+      "id": "reset_label",
+      "label": "Reset Button Label",
+      "default": "Reset"
+    },
+    {
+      "type": "text",
+      "id": "apply_label",
+      "label": "Apply Button Label",
+      "default": "View Pieces"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "in_grid_promo",
+      "name": "In-Grid Promo Card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Card Style",
+          "default": "cream",
+          "options": [
+            { "value": "cream", "label": "Cream Editorial Card" },
+            { "value": "full", "label": "Full-Bleed Image Card" }
+          ]
+        },
+        {
+          "type": "number",
+          "id": "grid_slot",
+          "label": "Insert After Product #",
+          "default": 2
+        },
+        { "type": "image_picker", "id": "image", "label": "Promo Image" },
+        { "type": "text", "id": "fallback_asset", "label": "Fallback Asset Filename" },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow (Cream Style)", "default": "Need a LITTLE HELP?" },
+        { "type": "text", "id": "heading", "label": "Heading (Full Style)", "default": "TWO FOR £80" },
+        { "type": "textarea", "id": "subtext", "label": "Subtext / Copy" },
+        { "type": "text", "id": "cta_label", "label": "CTA Label", "default": "Explore" },
+        { "type": "url", "id": "cta_link", "label": "CTA Link" }
+      ]
+    }
+  ]
 }
 {% endschema %}

@@ -1,9 +1,14 @@
+{%- liquid
+  assign limit_count = section.settings.products_to_show | default: 6
+  assign featured_col = collections[section.settings.collection]
+  assign cta_href = section.settings.cta_link | default: featured_col.url | default: '/collections/all'
+-%}
 <section class="lth-lookbook">
   <div class="lth-container">
     <div class="lth-lookbook__head" data-reveal>
       <div>
-        <p class="t-eyebrow">{{ section.settings.eyebrow }}</p>
-        <h2 class="lth-lookbook__title t-display">{{ section.settings.heading }}</h2>
+        <p class="t-eyebrow">{{ section.settings.eyebrow | default: 'The Collection' }}</p>
+        <h2 class="lth-lookbook__title t-display">{{ section.settings.heading | default: 'Signature Pieces' }}</h2>
       </div>
       <div class="lth-lookbook__controls">
         <button class="lth-lookbook__arrow" type="button" id="lookbookPrev" aria-label="Previous">&larr;</button>
@@ -13,9 +18,8 @@
   </div>
 
   <div class="lth-lookbook__track" id="lookbookTrack">
-    {% assign featured_col = collections[section.settings.collection] %}
     {% if featured_col != blank and featured_col.products_count > 0 %}
-      {% for product in featured_col.products limit: 6 %}
+      {% for product in featured_col.products limit: limit_count %}
         {% assign mod = forloop.index0 | modulo: 2 %}
         <a href="{{ product.url }}" class="lth-lookbook__card {% if mod == 0 %}lth-lookbook__card--wide{% else %}lth-lookbook__card--tall{% endif %}">
           <div class="lth-lookbook__frame">
@@ -23,13 +27,15 @@
               <img
                 src="{{ product.featured_image | image_url: width: 1000 }}"
                 alt="{{ product.title | escape }}"
+                width="{{ product.featured_image.width | default: 760 }}"
+                height="{{ product.featured_image.height | default: 1013 }}"
                 loading="lazy"
               >
             {% endif %}
           </div>
           <div class="lth-lookbook__meta">
             <div>
-              <span class="lth-lookbook__num">0{{ forloop.index }} &middot; {{ product.type | upcase }}</span>
+              <span class="lth-lookbook__num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }} &middot; {{ product.type | upcase }}</span>
               <h3 class="lth-lookbook__name">{{ product.title }}</h3>
             </div>
             <span class="lth-lookbook__price">{{ product.price | money }}</span>
@@ -41,10 +47,10 @@
 
   <div class="lth-container">
     <div class="lth-lookbook__rail">
-          <span class="lth-lookbook__counter" id="lookbookCounter"><b>01</b><i>/ 06</i></span>
-          <div class="lth-lookbook__bar"><div class="lth-lookbook__bar-fill" id="lookbookFill"></div></div>
-          <a class="lth-btn lth-btn--secondary lth-lookbook__all" href="{{ featured_col.url | default: '/collections/all' }}"><span>View all pieces</span><svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg></a>
-        </div>
+      <span class="lth-lookbook__counter" id="lookbookCounter"><b>01</b><i>/ {% if limit_count < 10 %}0{% endif %}{{ limit_count }}</i></span>
+      <div class="lth-lookbook__bar"><div class="lth-lookbook__bar-fill" id="lookbookFill"></div></div>
+      <a class="lth-btn lth-btn--secondary lth-lookbook__all" href="{{ cta_href }}"><span>{{ section.settings.cta_label | default: 'View all pieces' }}</span><svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg></a>
+    </div>
   </div>
 </section>
 
@@ -54,7 +60,27 @@
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Collection" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Signature Pieces" },
-    { "type": "collection", "id": "collection", "label": "Collection" }
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "label": "Products to Show",
+      "default": 6
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button Label",
+      "default": "View all pieces"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button Link (defaults to selected collection)"
+    }
   ],
   "presets": [
     { "name": "Editorial Lookbook" }

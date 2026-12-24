@@ -24,11 +24,25 @@
 
   {{ 'lth-tokens.css' | asset_url | stylesheet_tag }}
   {{ 'lth-base.css' | asset_url | stylesheet_tag }}
-  {{ 'lth-sections.css' | asset_url | stylesheet_tag }}
+  {{ 'lth-chrome.css' | asset_url | stylesheet_tag }}
+  {{ 'lth-home.css' | asset_url | stylesheet_tag }}
+  {{ 'lth-commerce.css' | asset_url | stylesheet_tag }}
+  {{ 'lth-editorial.css' | asset_url | stylesheet_tag }}
+  {{ 'lth-atelier.css' | asset_url | stylesheet_tag }}
+  {{ 'lth-overlays.css' | asset_url | stylesheet_tag }}
 
   <style>
     :root {
-      --lth-obsidian-engraving-url: url('{{ "lth-salon-engraving-gold.webp" | asset_url }}');
+      --lth-canvas-light: {{ settings.canvas_light | default: '#FAF8F3' }};
+      --lth-ink-primary: {{ settings.ink_primary | default: '#1A1917' }};
+      --lth-gold: {{ settings.champagne_gold | default: '#C6A664' }};
+      --lth-obsidian-dark: {{ settings.obsidian_dark | default: '#16161A' }};
+      --lth-hero-engraving-opacity: {{ settings.hero_engraving_opacity | default: 34 | divided_by: 100.0 }};
+      {%- if settings.salon_engraving_image != blank -%}
+        --lth-obsidian-engraving-url: url('{{ settings.salon_engraving_image | image_url: width: 1280 }}');
+      {%- else -%}
+        --lth-obsidian-engraving-url: url('{{ "lth-salon-engraving-gold.webp" | asset_url }}');
+      {%- endif -%}
     }
   </style>
 
@@ -38,8 +52,15 @@
 
   <script>
     window.LTH_ASSET_BASE = "{{ 'lth-tokens.css' | asset_url | split: 'lth-tokens.css' | first }}";
+    window.LTH_CONFIG = {
+      freeShippingThreshold: {{ settings.free_shipping_threshold | default: 50 | json }},
+      enableDuoDeal: {{ settings.enable_duo_deal | default: true | json }}
+    };
   </script>
-  <script src="{{ 'lth-storefront.js' | asset_url }}" defer></script>
+  <script src="{{ 'lth-overlays.js' | asset_url }}" defer></script>
+  <script src="{{ 'lth-nav.js' | asset_url }}" defer></script>
+  <script src="{{ 'lth-motion.js' | asset_url }}" defer></script>
+  <script src="{{ 'lth-pdp.js' | asset_url }}" defer></script>
 
   {{ content_for_header }}
 </head>
@@ -53,8 +74,10 @@
 
   {% section 'footer-monumental' %}
 
-  {% render 'cart-drawer' %}
-  {% render 'welcome-modal' %}
+  {% section 'cart-drawer' %}
+  {% section 'wishlist-drawer' %}
+  {% section 'size-guide-drawer' %}
+  {% section 'welcome-modal' %}
   {% render 'pdp-lightbox' %}
   <div class="lth-toast" id="toast" role="status" aria-live="polite"></div>
 </body>

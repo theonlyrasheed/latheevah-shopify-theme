@@ -27,8 +27,9 @@
         <p class="lth-about__body">{{ section.settings.body }}</p>
       {%- endif -%}
 
-      {%- if section.settings.cta_label != blank and section.settings.cta_url != blank -%}
-        <a href="{{ section.settings.cta_url }}" class="lth-about__link">{{ section.settings.cta_label }}</a>
+      {%- assign cta_url = section.settings.cta_url | default: '/collections/all' -%}
+      {%- if section.settings.cta_label != blank -%}
+        <a href="{{ cta_url }}" class="lth-about__link">{{ section.settings.cta_label }}</a>
       {%- endif -%}
     </div>
 
@@ -40,23 +41,27 @@
               <img
                 src="{{ block.settings.image | image_url: width: 900 }}"
                 alt="{{ block.settings.image.alt | default: block.settings.caption | escape }}"
+                width="{{ block.settings.image.width | default: 760 }}"
+                height="{{ block.settings.image.height | default: 1013 }}"
                 loading="lazy"
               >
             {%- elsif block.settings.fallback_asset != blank -%}
               <img
                 src="{{ block.settings.fallback_asset | asset_url }}"
                 alt="{{ block.settings.caption | default: 'Latheevah Editorial' | escape }}"
+                width="760"
+                height="1013"
                 loading="lazy"
               >
             {%- else -%}
-              <img src="{{ 'lth-prod-abaya-manaal.webp' | asset_url }}" alt="Latheevah Editorial" loading="lazy">
+              <img src="{{ 'lth-prod-abaya-manaal.webp' | asset_url }}" alt="Latheevah Editorial" width="760" height="1013" loading="lazy">
             {%- endif -%}
           </div>
         {%- endfor -%}
       {%- else -%}
-        <img src="{{ 'lth-prod-abaya-manaal.webp' | asset_url }}" alt="Matte Korean Nida Crepe" loading="lazy">
-        <img src="{{ 'lth-prod-hijab-zaytoon.webp' | asset_url }}" alt="Beechwood Modal Hijab" loading="lazy">
-        <img src="{{ 'lth-prod-blazer-ponte.webp' | asset_url }}" alt="Ponte Roma Tailoring" loading="lazy">
+        <img src="{{ 'lth-prod-abaya-manaal.webp' | asset_url }}" alt="Matte Korean Nida Crepe" width="760" height="1013" loading="lazy">
+        <img src="{{ 'lth-prod-hijab-zaytoon.webp' | asset_url }}" alt="Beechwood Modal Hijab" width="760" height="1013" loading="lazy">
+        <img src="{{ 'lth-prod-blazer-ponte.webp' | asset_url }}" alt="Ponte Roma Tailoring" width="760" height="1013" loading="lazy">
       {%- endif -%}
     </div>
   </div>
@@ -64,7 +69,7 @@
 
 {% schema %}
 {
-  "name": "Latheevah · Editorial Triptych",
+  "name": "Editorial Triptych",
   "tag": "div",
   "class": "lth-section-editorial-triptych",
   "max_blocks": 3,
@@ -124,8 +129,7 @@
     {
       "type": "url",
       "id": "cta_url",
-      "label": "Link URL",
-      "default": "/collections/all"
+      "label": "Link URL"
     }
   ],
   "blocks": [
@@ -153,7 +157,7 @@
   ],
   "presets": [
     {
-      "name": "Latheevah · Editorial Triptych",
+      "name": "Editorial Triptych",
       "category": "Latheevah Editorial",
       "blocks": [
         { "type": "frame", "settings": { "fallback_asset": "lth-prod-abaya-manaal.webp", "caption": "Matte Korean Nida Crepe" } },

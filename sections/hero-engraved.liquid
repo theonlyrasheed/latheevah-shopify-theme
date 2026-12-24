@@ -1,5 +1,5 @@
 <!-- Unified Full-Bleed Campaign Hero (Supports Shopify Native Video or Full-Bleed Image) -->
-<section class="lth-hero-full" aria-label="{{ section.settings.heading | default: 'Refined Modesty' }}">
+<section class="lth-hero-full" aria-label="{{ section.settings.heading | default: 'Refined Modesty' | escape }}">
   <div class="lth-hero-full__media">
     {% if section.settings.hero_video != blank %}
       {{ section.settings.hero_video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, class: 'lth-hero-full__video' }}
@@ -19,6 +19,8 @@
         class="lth-hero-full__img"
         src="{{ section.settings.hero_image | image_url: width: 2200 }}"
         alt="{{ section.settings.heading | escape }}"
+        width="{{ section.settings.hero_image.width | default: 1344 }}"
+        height="{{ section.settings.hero_image.height | default: 756 }}"
         loading="eager"
         fetchpriority="high"
       >
@@ -27,6 +29,8 @@
         class="lth-hero-full__img"
         src="{{ 'lth-hero-campaign.webp' | asset_url }}"
         alt="{{ section.settings.heading | escape }}"
+        width="1344"
+        height="756"
         loading="eager"
         fetchpriority="high"
       >

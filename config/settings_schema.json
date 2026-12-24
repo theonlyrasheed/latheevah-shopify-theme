@@ -43,6 +43,11 @@
         "unit": "%",
         "label": "Hero Architectural Engraving Opacity",
         "default": 34
+      },
+      {
+        "type": "image_picker",
+        "id": "salon_engraving_image",
+        "label": "Salon Architectural Engraving Texture"
       }
     ]
   },
@@ -60,6 +65,24 @@
         "id": "enable_duo_deal",
         "label": "Enable Smart Casuals 2 for £80 Duo Deal",
         "default": true
+      },
+      {
+        "type": "text",
+        "id": "duo_deal_tag",
+        "label": "Duo Deal Product Tag",
+        "default": "duo-deal"
+      },
+      {
+        "type": "text",
+        "id": "duo_deal_badge_label",
+        "label": "Duo Deal Badge Label",
+        "default": "2 for £80"
+      },
+      {
+        "type": "text",
+        "id": "default_product_type",
+        "label": "Fallback Product Type Label",
+        "default": "Latheevah Archive"
       }
     ]
   }

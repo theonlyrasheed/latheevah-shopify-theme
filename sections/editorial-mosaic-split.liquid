@@ -23,6 +23,8 @@
           <img
             src="{{ block.settings.image | image_url: width: 700 }}"
             alt="{{ block.settings.image.alt | default: block.settings.alt_text | escape }}"
+            width="{{ block.settings.image.width | default: 760 }}"
+            height="{{ block.settings.image.height | default: 1013 }}"
             loading="lazy"
             {{ block.shopify_attributes }}
           >
@@ -30,20 +32,22 @@
           <img
             src="{{ block.settings.fallback_asset | asset_url }}"
             alt="{{ block.settings.alt_text | default: 'Latheevah Workroom' | escape }}"
+            width="760"
+            height="1013"
             loading="lazy"
             {{ block.shopify_attributes }}
           >
         {%- else -%}
-          <img src="{{ 'lth-atelier-workroom.webp' | asset_url }}" alt="Latheevah Workroom" loading="lazy" {{ block.shopify_attributes }}>
+          <img src="{{ 'lth-atelier-workroom.webp' | asset_url }}" alt="Latheevah Workroom" width="895" height="1120" loading="lazy" {{ block.shopify_attributes }}>
         {%- endif -%}
       {%- endfor -%}
     {%- else -%}
-      <img src="{{ 'lth-atelier-workroom.webp' | asset_url }}" alt="Bradford Atelier Workroom" loading="lazy">
-      <img src="{{ 'lth-interior-salon.jpg' | asset_url }}" alt="Darley Street Salon" loading="lazy">
-      <img src="{{ 'lth-prod-pins-cloud.webp' | asset_url }}" alt="Magnetic Hijab Hardware" loading="lazy">
-      <img src="{{ 'lth-prod-trouser-palazzo.webp' | asset_url }}" alt="Tailored Palazzo" loading="lazy">
-      <img src="{{ 'lth-atelier-wide.webp' | asset_url }}" alt="Cutting Table" loading="lazy">
-      <img src="{{ 'lth-hero-campaign.webp' | asset_url }}" alt="Latheevah Campaign" loading="lazy">
+      <img src="{{ 'lth-atelier-workroom.webp' | asset_url }}" alt="Bradford Atelier Workroom" width="895" height="1120" loading="lazy">
+      <img src="{{ 'lth-interior-salon.jpg' | asset_url }}" alt="Darley Street Salon" width="1024" height="783" loading="lazy">
+      <img src="{{ 'lth-prod-pins-cloud.webp' | asset_url }}" alt="Magnetic Hijab Hardware" width="760" height="1013" loading="lazy">
+      <img src="{{ 'lth-prod-trouser-palazzo.webp' | asset_url }}" alt="Tailored Palazzo" width="760" height="1013" loading="lazy">
+      <img src="{{ 'lth-atelier-wide.webp' | asset_url }}" alt="Cutting Table" width="1344" height="756" loading="lazy">
+      <img src="{{ 'lth-hero-campaign.webp' | asset_url }}" alt="Latheevah Campaign" width="1344" height="756" loading="lazy">
     {%- endif -%}
   </div>
 
@@ -60,8 +64,9 @@
       <p class="lth-about__body">{{ section.settings.body }}</p>
     {%- endif -%}
 
-    {%- if section.settings.cta_label != blank and section.settings.cta_url != blank -%}
-      <a href="{{ section.settings.cta_url }}" class="lth-about__link">{{ section.settings.cta_label }}</a>
+    {%- assign cta_url = section.settings.cta_url | default: '/pages/atelier' -%}
+    {%- if section.settings.cta_label != blank -%}
+      <a href="{{ cta_url }}" class="lth-about__link">{{ section.settings.cta_label }}</a>
     {%- endif -%}
   </div>
 </section>
@@ -127,8 +132,7 @@
     {
       "type": "url",
       "id": "cta_url",
-      "label": "Link URL",
-      "default": "/pages/atelier"
+      "label": "Link URL"
     }
   ],
   "blocks": [

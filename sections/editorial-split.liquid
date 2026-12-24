@@ -25,16 +25,20 @@
           <img
             src="{{ section.settings.image | image_url: width: 1400 }}"
             alt="{{ section.settings.image.alt | default: section.settings.heading | escape }}"
+            width="{{ section.settings.image.width | default: 1000 }}"
+            height="{{ section.settings.image.height | default: 750 }}"
             loading="lazy"
           >
         {%- elsif section.settings.fallback_asset != blank -%}
           <img
             src="{{ section.settings.fallback_asset | asset_url }}"
             alt="{{ section.settings.heading | escape }}"
+            width="1000"
+            height="750"
             loading="lazy"
           >
         {%- else -%}
-          <img src="{{ 'lth-editorial-confidence.webp' | asset_url }}" alt="{{ section.settings.heading | escape }}" loading="lazy">
+          <img src="{{ 'lth-editorial-confidence.webp' | asset_url }}" alt="{{ section.settings.heading | escape }}" width="1000" height="750" loading="lazy">
         {%- endif -%}
       </div>
 
@@ -77,16 +81,20 @@
           <img
             src="{{ section.settings.image | image_url: width: 1400 }}"
             alt="{{ section.settings.image.alt | default: section.settings.heading | escape }}"
+            width="{{ section.settings.image.width | default: 1000 }}"
+            height="{{ section.settings.image.height | default: 750 }}"
             {% if heading_tag != 'h1' %}loading="lazy"{% endif %}
           >
         {%- elsif section.settings.fallback_asset != blank -%}
           <img
             src="{{ section.settings.fallback_asset | asset_url }}"
             alt="{{ section.settings.heading | escape }}"
+            width="1000"
+            height="750"
             {% if heading_tag != 'h1' %}loading="lazy"{% endif %}
           >
         {%- else -%}
-          <img src="{{ 'lth-editorial-confidence.webp' | asset_url }}" alt="{{ section.settings.heading | escape }}" loading="lazy">
+          <img src="{{ 'lth-editorial-confidence.webp' | asset_url }}" alt="{{ section.settings.heading | escape }}" width="1000" height="750" loading="lazy">
         {%- endif -%}
       </div>
 
@@ -127,7 +135,7 @@
 
 {% schema %}
 {
-  "name": "Latheevah · Editorial Split",
+  "name": "Editorial Split",
   "tag": "div",
   "class": "lth-section-editorial-split",
   "settings": [
@@ -261,7 +269,7 @@
   ],
   "presets": [
     {
-      "name": "Latheevah · Editorial Split",
+      "name": "Editorial Split",
       "category": "Latheevah Editorial"
     }
   ]

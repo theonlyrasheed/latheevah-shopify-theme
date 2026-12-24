@@ -2,9 +2,9 @@
 <section class="lth-offer-banner">
   <a href="{{ section.settings.link | default: '/collections/smart-casuals' }}" class="lth-offer-banner__wrap">
     {% if section.settings.image != blank %}
-      <img src="{{ section.settings.image | image_url: width: 2000 }}" alt="{{ section.settings.heading | escape }}" loading="lazy">
+      <img src="{{ section.settings.image | image_url: width: 2000 }}" alt="{{ section.settings.heading | escape }}" width="{{ section.settings.image.width | default: 1344 }}" height="{{ section.settings.image.height | default: 756 }}" loading="lazy">
     {% else %}
-      <img src="{{ 'lth-atelier-wide.webp' | asset_url }}" alt="{{ section.settings.heading | escape }}" loading="lazy">
+      <img src="{{ 'lth-atelier-wide.webp' | asset_url }}" alt="{{ section.settings.heading | escape }}" width="1344" height="756" loading="lazy">
     {% endif %}
     <div class="lth-offer-banner__veil" aria-hidden="true"></div>
     <div class="lth-container lth-offer-banner__inner">

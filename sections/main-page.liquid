@@ -1,0 +1,32 @@
+<section class="lth-plp-head">
+  <div class="lth-container">
+    {%- if section.settings.show_breadcrumb -%}
+      <nav class="lth-crumb lth-crumb--center" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url | default: '/' }}">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ page.title }}</span>
+      </nav>
+    {%- endif -%}
+    <h1 class="lth-plp-head__title t-display">{{ page.title }}</h1>
+  </div>
+</section>
+
+<section class="lth-article-page__body">
+  <div class="lth-page-prose">
+    {{ page.content }}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Standard Page",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "Show Breadcrumb",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

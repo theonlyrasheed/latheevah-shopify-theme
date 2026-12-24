@@ -13,9 +13,9 @@
                 <source src="{{ block.settings.demo_video_asset | asset_url }}" type="video/mp4">
               </video>
             {% elsif block.settings.image != blank %}
-              <img src="{{ block.settings.image | image_url: width: 1200 }}" alt="{{ block.settings.label | escape }}" loading="lazy">
+              <img src="{{ block.settings.image | image_url: width: 1200 }}" alt="{{ block.settings.label | escape }}" width="{{ block.settings.image.width | default: 895 }}" height="{{ block.settings.image.height | default: 1120 }}" loading="lazy">
             {% elsif block.settings.fallback_asset != blank %}
-              <img src="{{ block.settings.fallback_asset | asset_url }}" alt="{{ block.settings.label | escape }}" loading="lazy">
+              <img src="{{ block.settings.fallback_asset | asset_url }}" alt="{{ block.settings.label | escape }}" width="760" height="1013" loading="lazy">
             {% endif %}
           </div>
           {% if block.settings.caption != blank %}
@@ -29,7 +29,7 @@
 
 {% schema %}
 {
-  "name": "Editorial Duo (Photo+Video)",
+  "name": "Editorial Duo",
   "max_blocks": 2,
   "blocks": [
     {
@@ -47,7 +47,7 @@
     }
   ],
   "presets": [
-    { "name": "Editorial Duo (Photo+Video)" }
+    { "name": "Editorial Duo" }
   ]
 }
 {% endschema %}

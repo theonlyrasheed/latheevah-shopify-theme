@@ -1,0 +1,168 @@
+<!-- Tailored Shopping Bag Drawer (Static OS 2.0 Section) -->
+{%- assign drawer_title = section.settings.title | default: 'Shopping Bag' -%}
+<div class="lth-overlay" id="cartOverlay" aria-hidden="true">
+  <div class="lth-drawer" role="dialog" aria-modal="true" aria-label="{{ drawer_title | escape }}">
+    <div class="lth-drawer__head">
+      <div class="lth-drawer__title-group">
+        <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true">
+          <path d="M3.5 6h11l-.9 9.5H4.4L3.5 6z"/>
+          <path d="M6.2 6V4.6a2.8 2.8 0 0 1 5.6 0V6"/>
+        </svg>
+        <span class="lth-drawer__title">{{ drawer_title }} (<span id="drawerBagCount">{{ cart.item_count | default: 0 }}</span>)</span>
+      </div>
+      <button class="lth-drawer__close" type="button" data-close="cartOverlay" aria-label="Close bag">
+        <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>
+      </button>
+    </div>
+
+    <div class="lth-drawer__shipping">
+      <div class="lth-drawer__shipping-row">
+        <span id="shipLabel">{{ section.settings.shipping_label | default: 'Complimentary UK Tracked Delivery' }}</span>
+      </div>
+      <div class="lth-drawer__shipping-track">
+        <div class="lth-drawer__shipping-fill" id="shipBar"></div>
+      </div>
+      <p class="lth-drawer__duo-note" id="duoBanner"></p>
+    </div>
+
+    <div class="lth-drawer__body" id="cartItems"></div>
+
+    <div class="lth-drawer__foot" id="cartFoot">
+      {%- if section.settings.show_order_note -%}
+        <div class="lth-cart-note">
+          <button type="button" class="lth-cart-item__remove lth-cart-note__toggle" id="toggleOrderNoteBtn">
+            {{ section.settings.order_note_toggle | default: '+ Add Atelier tailoring or gift note' }}
+          </button>
+          <div id="orderNoteWrap" class="lth-cart-note__wrap">
+            <textarea class="lth-form-input" rows="2" placeholder="{{ section.settings.order_note_placeholder | default: 'Optional hem note or gift message...' | escape }}"></textarea>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <div class="lth-ledger-row">
+        <span>{{ section.settings.subtotal_label | default: 'Subtotal' }}</span>
+        <span id="cartSubtotal">{{ cart.original_total_price | default: 0 | money }}</span>
+      </div>
+      <div class="lth-ledger-row lth-ledger-row--gold lth-ledger-row--hidden" id="cartDiscountRow">
+        <span>{{ section.settings.duo_deal_label | default: 'Smart Casuals Duo (2 for £80)' }}</span>
+        <span id="cartDiscount">{% if cart.total_discount > 0 %}&minus;{{ cart.total_discount | money }}{% endif %}</span>
+      </div>
+      <div class="lth-ledger-row">
+        <span>{{ section.settings.shipping_row_label | default: 'UK Tracked Royal Mail' }}</span>
+        <span id="cartShippingVal">{{ section.settings.shipping_free_label | default: 'Complimentary' }}</span>
+      </div>
+      <div class="lth-ledger-row lth-ledger-row--total">
+        <span>{{ section.settings.total_label | default: 'Total (UK VAT Included)' }}</span>
+        <span id="cartTotal">{{ cart.total_price | default: 0 | money }}</span>
+      </div>
+
+      <button class="lth-btn lth-btn--primary lth-btn--full" type="button" id="checkoutBtn">
+        <svg class="lth-icon lth-icon--sm" viewBox="0 0 18 18" aria-hidden="true"><rect x="3.5" y="8" width="11" height="7.5"/><path d="M6 8V5.5a3 3 0 0 1 6 0V8"/></svg>
+        <span>{{ section.settings.checkout_label | default: 'Proceed to Checkout' }}</span>
+        <svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
+      </button>
+
+      {%- if section.settings.show_trust_line -%}
+        <p class="lth-drawer__trust">{{ section.settings.trust_line | default: 'Visa · Mastercard · Amex · Apple Pay · Shop Pay' }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart Drawer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Drawer Title",
+      "default": "Shopping Bag"
+    },
+    {
+      "type": "text",
+      "id": "shipping_label",
+      "label": "Delivery Progress Label",
+      "default": "Complimentary UK Tracked Delivery"
+    },
+    {
+      "type": "header",
+      "content": "Order Note"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_order_note",
+      "label": "Show Order Note Field",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "order_note_toggle",
+      "label": "Order Note Toggle Label",
+      "default": "+ Add Atelier tailoring or gift note"
+    },
+    {
+      "type": "text",
+      "id": "order_note_placeholder",
+      "label": "Order Note Placeholder",
+      "default": "Optional hem note or gift message..."
+    },
+    {
+      "type": "header",
+      "content": "Ledger Labels"
+    },
+    {
+      "type": "text",
+      "id": "subtotal_label",
+      "label": "Subtotal Label",
+      "default": "Subtotal"
+    },
+    {
+      "type": "text",
+      "id": "duo_deal_label",
+      "label": "Duo Deal Discount Label",
+      "default": "Smart Casuals Duo (2 for £80)"
+    },
+    {
+      "type": "text",
+      "id": "shipping_row_label",
+      "label": "Shipping Row Label",
+      "default": "UK Tracked Royal Mail"
+    },
+    {
+      "type": "text",
+      "id": "shipping_free_label",
+      "label": "Complimentary Shipping Label",
+      "default": "Complimentary"
+    },
+    {
+      "type": "text",
+      "id": "total_label",
+      "label": "Total Label",
+      "default": "Total (UK VAT Included)"
+    },
+    {
+      "type": "text",
+      "id": "checkout_label",
+      "label": "Checkout Button Label",
+      "default": "Proceed to Checkout"
+    },
+    {
+      "type": "header",
+      "content": "Trust Line"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trust_line",
+      "label": "Show Payment Trust Line",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "trust_line",
+      "label": "Trust Line Copy",
+      "default": "Visa · Mastercard · Amex · Apple Pay · Shop Pay"
+    }
+  ]
+}
+{% endschema %}

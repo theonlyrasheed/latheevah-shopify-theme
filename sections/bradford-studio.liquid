@@ -7,12 +7,16 @@
             <img
               src="{{ section.settings.studio_image | image_url: width: 1200 }}"
               alt="{{ section.settings.studio_image.alt | default: 'Latheevah Bradford Studio' | escape }}"
+              width="{{ section.settings.studio_image.width | default: 1024 }}"
+              height="{{ section.settings.studio_image.height | default: 783 }}"
               loading="lazy"
             >
           {% else %}
             <img
               src="{{ 'lth-interior-salon.jpg' | asset_url }}"
               alt="Latheevah Bradford Studio Salon"
+              width="1024"
+              height="783"
               loading="lazy"
             >
           {% endif %}

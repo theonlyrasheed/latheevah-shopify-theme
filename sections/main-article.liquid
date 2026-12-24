@@ -1,15 +1,27 @@
 <!-- Full-Page Editorial Article View for The Edit -->
+{%- liquid
+  assign blog_url = blog.url | default: '/blogs/the-edit'
+  assign blog_title = blog.title | default: 'The Edit'
+  assign back_label = section.settings.back_label | default: 'Back to'
+-%}
 <article class="lth-article-page">
   <section class="lth-article-page__head">
     <div class="lth-container">
-      <nav class="lth-crumb lth-crumb--center" aria-label="Breadcrumb">
-        <a href="{{ routes.root_url | default: '/' }}">Home</a>
-        <span aria-hidden="true">/</span>
-        <a href="{{ blog.url | default: '/blogs/the-edit' }}">{{ blog.title | default: 'The Edit' }}</a>
-        <span aria-hidden="true">/</span>
-        <span>{{ article.title }}</span>
-      </nav>
-      <p class="t-eyebrow">{{ article.tags.first | default: 'The Edit' }} &middot; {{ article.published_at | date: '%d %B %Y' }}</p>
+      {%- if section.settings.show_breadcrumb -%}
+        <nav class="lth-crumb lth-crumb--center" aria-label="Breadcrumb">
+          <a href="{{ routes.root_url | default: '/' }}">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="{{ blog_url }}">{{ blog_title }}</a>
+          <span aria-hidden="true">/</span>
+          <span>{{ article.title }}</span>
+        </nav>
+      {%- endif -%}
+      <p class="t-eyebrow">
+        {{ article.tags.first | default: blog_title }}
+        {%- if section.settings.show_date -%}
+          &middot; {{ article.published_at | date: '%d %B %Y' }}
+        {%- endif -%}
+      </p>
       <h1 class="lth-article-page__title">{{ article.title }}</h1>
       {% if article.excerpt != blank %}
         <p class="lth-article-page__lede t-serif">{{ article.excerpt | strip_html }}</p>
@@ -20,7 +32,7 @@
   {% if article.image %}
     <div class="lth-container">
       <div class="lth-article-page__hero">
-        <img src="{{ article.image | image_url: width: 1600 }}" alt="{{ article.title | escape }}">
+        <img src="{{ article.image | image_url: width: 1600 }}" alt="{{ article.title | escape }}" width="{{ article.image.width | default: 1600 }}" height="{{ article.image.height | default: 900 }}">
       </div>
     </div>
   {% endif %}
@@ -30,14 +42,33 @@
       {{ article.content }}
     </div>
     <div class="lth-article-page__back">
-      <a href="{{ blog.url | default: '/blogs/the-edit' }}" class="lth-about__link">&larr; Back to The Edit</a>
+      <a href="{{ blog_url }}" class="lth-about__link">&larr; {{ back_label }} {{ blog_title }}</a>
     </div>
   </section>
 </article>
 
 {% schema %}
 {
-  "name": "Full-Page Article (The Edit)",
-  "settings": []
+  "name": "Full-Page Article",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "Show Breadcrumb",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show Publish Date",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "back_label",
+      "label": "Back Link Prefix",
+      "default": "Back to"
+    }
+  ]
 }
 {% endschema %}

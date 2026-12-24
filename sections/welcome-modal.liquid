@@ -1,0 +1,156 @@
+<!-- Split-Screen 10% Off Welcome Modal (Static OS 2.0 Section) -->
+{%- if section.settings.enable_modal -%}
+  {%- liquid
+    assign delay_ms = section.settings.delay_seconds | default: 9 | times: 1000
+    assign privacy_url = section.settings.privacy_url | default: '/policies/privacy-policy'
+    assign customer_tags = section.settings.customer_tags | default: 'newsletter,welcome-10'
+  -%}
+  <div class="lth-overlay lth-overlay--center" id="welcomeOverlay" data-welcome-delay="{{ delay_ms }}" aria-hidden="true">
+    <div class="lth-welcome" role="dialog" aria-modal="true" aria-label="{{ section.settings.heading_prefix | default: 'Welcome to' | escape }} {{ section.settings.heading_italic | default: 'Latheevah' | escape }}">
+      <div class="lth-welcome__controls">
+        <button type="button" class="lth-welcome__ctrl" id="welcomeMinBtn" aria-label="Minimize offer" title="Minimize">
+          <svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg>
+        </button>
+        <button type="button" class="lth-welcome__ctrl" id="welcomeCloseBtn" aria-label="Close offer" title="Close">
+          <svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+        </button>
+      </div>
+
+      <div class="lth-welcome__media">
+        {%- if section.settings.image != blank -%}
+          <img
+            src="{{ section.settings.image | image_url: width: 1000 }}"
+            alt="{{ section.settings.image.alt | default: 'Latheevah Editorial' | escape }}"
+            width="{{ section.settings.image.width | default: 1000 }}"
+            height="{{ section.settings.image.height | default: 750 }}"
+            loading="lazy"
+          >
+        {%- else -%}
+          <img src="{{ 'lth-editorial-confidence.webp' | asset_url }}" alt="Latheevah Editorial" width="1000" height="750" loading="lazy">
+        {%- endif -%}
+      </div>
+
+      <div class="lth-welcome__body">
+        <h2 class="lth-welcome__title">
+          {{ section.settings.heading_prefix | default: 'Welcome to' }} <em>{{ section.settings.heading_italic | default: 'Latheevah' }}</em>
+        </h2>
+        <p class="lth-welcome__copy">
+          {{ section.settings.copy | default: 'Join our house list and enjoy <strong>10% off*</strong> your first order, plus early access to archive releases and Bradford Atelier slots.' }}
+        </p>
+        {% form 'customer', class: 'lth-welcome__form', id: 'welcomeForm' %}
+          {%- if form.posted_successfully? -%}
+            <p class="lth-welcome__copy" data-welcome-posted="true" role="status">Thank you &mdash; check your inbox for your welcome code.</p>
+          {%- else -%}
+            {%- if form.errors -%}
+              <div class="lth-welcome__copy" data-welcome-error="true" role="alert">{{ form.errors | default_errors }}</div>
+            {%- endif -%}
+            <input type="hidden" name="contact[tags]" value="{{ customer_tags | escape }}">
+            <input type="email" name="contact[email]" required placeholder="{{ section.settings.email_placeholder | default: 'Email' | escape }}" class="lth-welcome__input" id="welcomeEmail" aria-label="Email address">
+            <button type="submit" class="lth-btn lth-btn--primary lth-welcome__submit">
+              <span>{{ section.settings.submit_label | default: 'Unlock 10% Off' }}</span>
+            </button>
+          {%- endif -%}
+        {% endform %}
+        <p class="lth-welcome__fine">
+          {%- if section.settings.privacy_label != blank -%}
+            <a href="{{ privacy_url }}">{{ section.settings.privacy_label }}</a><br>
+          {%- endif -%}
+          {{ section.settings.fine_print | default: '*10% off applies to full-price pieces on your first order.' }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimized Corner Tab -->
+  <button type="button" class="lth-welcome-tab" id="welcomeTab" aria-label="Open welcome offer">
+    <span>{{ section.settings.tab_label | default: 'Get 10% Off' }}</span>
+  </button>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Welcome Offer Modal",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_modal",
+      "label": "Enable Welcome Offer Modal",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "delay_seconds",
+      "min": 2,
+      "max": 30,
+      "step": 1,
+      "unit": "s",
+      "label": "Popup Delay",
+      "default": 9
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Editorial Image"
+    },
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading Prefix",
+      "default": "Welcome to"
+    },
+    {
+      "type": "text",
+      "id": "heading_italic",
+      "label": "Heading Italic Word",
+      "default": "Latheevah"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "copy",
+      "label": "Offer Copy",
+      "default": "Join our house list and enjoy <strong>10% off*</strong> your first order, plus early access to archive releases and Bradford Atelier slots."
+    },
+    {
+      "type": "text",
+      "id": "customer_tags",
+      "label": "Customer Tags (comma-separated)",
+      "default": "newsletter,welcome-10"
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email Placeholder",
+      "default": "Email"
+    },
+    {
+      "type": "text",
+      "id": "submit_label",
+      "label": "Submit Button Label",
+      "default": "Unlock 10% Off"
+    },
+    {
+      "type": "text",
+      "id": "privacy_label",
+      "label": "Privacy Link Label",
+      "default": "Read our Privacy Policy"
+    },
+    {
+      "type": "url",
+      "id": "privacy_url",
+      "label": "Privacy Link URL"
+    },
+    {
+      "type": "text",
+      "id": "fine_print",
+      "label": "Fine Print",
+      "default": "*10% off applies to full-price pieces on your first order."
+    },
+    {
+      "type": "text",
+      "id": "tab_label",
+      "label": "Minimized Tab Label",
+      "default": "Get 10% Off"
+    }
+  ]
+}
+{% endschema %}

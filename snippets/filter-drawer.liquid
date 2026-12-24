@@ -1,10 +1,36 @@
-<!-- Editorial Slide-Over Sort & Filter Drawer (Colour Swatches, Size Chips, Textile Pills, Sort Radios) -->
+<!-- Editorial Slide-Over Sort & Filter Drawer (Native Search & Discovery + Configurable Fallback) -->
+{%- liquid
+  assign drawer_title = section.settings.filter_drawer_title | default: 'Sort & Filter'
+  assign sort_heading = section.settings.sort_heading | default: 'Sort By'
+  assign category_heading = section.settings.category_heading | default: 'Category'
+  assign colour_heading = section.settings.colour_heading | default: 'Colour'
+  assign size_heading = section.settings.size_heading | default: 'UK Size'
+  assign textile_heading = section.settings.textile_heading | default: 'Textile'
+  assign reset_label = section.settings.reset_label | default: 'Reset'
+  assign apply_label = section.settings.apply_label | default: 'View Pieces'
+  assign fallback_colours_raw = section.settings.fallback_colours | default: 'Obsidian:#16161A, Champagne:#D9C9AE, Olive:#545E4A, Crimson:#6E262E, Navy:#1F2A3C'
+  assign fallback_sizes_raw = section.settings.fallback_sizes | default: 'XS, S, M, L, XL, One Size'
+  assign fallback_textiles_raw = section.settings.fallback_textiles | default: 'Nida Crepe:Nida Crepe, Modal:Beechwood Modal, Structured Cotton:Structured Cotton, Ponte Roma:Ponte Roma, Chiffon Safe:Magnetic Pins'
+  assign current_sort = collection.sort_by | default: collection.default_sort_by
+  assign active_filter_count = 0
+  assign active_filter_query = ''
+  if collection.filters.size > 0
+    for f in collection.filters
+      assign active_filter_count = active_filter_count | plus: f.active_values.size
+      for v in f.active_values
+        assign encoded_name = v.param_name | url_encode
+        assign encoded_val = v.value | url_encode
+        assign active_filter_query = active_filter_query | append: '&' | append: encoded_name | append: '=' | append: encoded_val
+      endfor
+    endfor
+  endif
+-%}
 <div class="lth-overlay" id="filterOverlay" aria-hidden="true">
-  <div class="lth-drawer lth-filter-drawer" role="dialog" aria-modal="true" aria-label="Sort and Filter">
+  <div class="lth-drawer lth-filter-drawer" role="dialog" aria-modal="true" aria-label="{{ drawer_title | escape }}">
     <div class="lth-drawer__head">
       <div class="lth-drawer__title-group">
-        <span class="lth-drawer__title">Sort &amp; Filter</span>
-        <span class="lth-filter-badge" id="filterDrawerCount" style="display:none;">0</span>
+        <span class="lth-drawer__title">{{ drawer_title }}</span>
+        <span class="lth-filter-badge" id="filterDrawerCount"{% if active_filter_count == 0 %} style="display:none;"{% endif %}>{{ active_filter_count }}</span>
       </div>
       <button class="lth-drawer__close" type="button" data-close="filterOverlay" aria-label="Close filters">
         <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>
@@ -14,64 +40,140 @@
     <div class="lth-drawer__body lth-filter-drawer__body">
       <!-- Sort By -->
       <div class="lth-filter-section">
-        <p class="lth-filter-section__title">Sort By</p>
+        <p class="lth-filter-section__title">{{ sort_heading }}</p>
         <div class="lth-sort-list" id="filterSortList">
-          <button type="button" class="lth-sort-opt is-active" data-filter-sort="featured"><span>Curated</span><span class="lth-sort-opt__dot"></span></button>
-          <button type="button" class="lth-sort-opt" data-filter-sort="price-asc"><span>Price: Low to High</span><span class="lth-sort-opt__dot"></span></button>
-          <button type="button" class="lth-sort-opt" data-filter-sort="price-desc"><span>Price: High to Low</span><span class="lth-sort-opt__dot"></span></button>
+          {%- if collection.sort_options.size > 0 -%}
+            {%- for option in collection.sort_options -%}
+              {%- assign sort_sep = '?' -%}
+              {%- if collection.url contains '?' -%}{%- assign sort_sep = '&' -%}{%- endif -%}
+              {%- assign encoded_sort = option.value | url_encode -%}
+              {%- assign sort_href = collection.url | append: sort_sep | append: 'sort_by=' | append: encoded_sort | append: active_filter_query -%}
+              <a
+                href="{{ sort_href | escape }}"
+                class="lth-sort-opt{% if option.value == current_sort %} is-active{% endif %}"
+                data-filter-sort="{{ option.value | escape }}"
+              ><span>{{ option.name | escape }}</span><span class="lth-sort-opt__dot"></span></a>
+            {%- endfor -%}
+          {%- else -%}
+            <button type="button" class="lth-sort-opt is-active" data-filter-sort="featured"><span>Curated</span><span class="lth-sort-opt__dot"></span></button>
+            <button type="button" class="lth-sort-opt" data-filter-sort="price-asc"><span>Price: Low to High</span><span class="lth-sort-opt__dot"></span></button>
+            <button type="button" class="lth-sort-opt" data-filter-sort="price-desc"><span>Price: High to Low</span><span class="lth-sort-opt__dot"></span></button>
+          {%- endif -%}
         </div>
       </div>
 
-      <!-- Category -->
-      <div class="lth-filter-section">
-        <p class="lth-filter-section__title">Category</p>
-        <div class="lth-chip-grid" id="filterCatChips"></div>
-      </div>
-
-      <!-- Colour Swatches -->
-      <div class="lth-filter-section">
-        <p class="lth-filter-section__title">Colour</p>
-        <div class="lth-colour-grid" id="filterColourGrid">
-          <button type="button" class="lth-colour-opt is-active" data-filter-colour="All"><span class="lth-colour-dot lth-colour-dot--all"></span><span>All</span></button>
-          <button type="button" class="lth-colour-opt" data-filter-colour="Obsidian"><span class="lth-colour-dot" style="background:#16161A;"></span><span>Obsidian</span></button>
-          <button type="button" class="lth-colour-opt" data-filter-colour="Champagne"><span class="lth-colour-dot" style="background:#D9C9AE;"></span><span>Champagne</span></button>
-          <button type="button" class="lth-colour-opt" data-filter-colour="Olive"><span class="lth-colour-dot" style="background:#545E4A;"></span><span>Olive</span></button>
-          <button type="button" class="lth-colour-opt" data-filter-colour="Crimson"><span class="lth-colour-dot" style="background:#6E262E;"></span><span>Crimson</span></button>
-          <button type="button" class="lth-colour-opt" data-filter-colour="Navy"><span class="lth-colour-dot" style="background:#1F2A3C;"></span><span>Navy</span></button>
+      {%- if collection.filters.size > 0 -%}
+        {%- for filter in collection.filters -%}
+          {%- if filter.type == 'list' or filter.type == 'boolean' -%}
+            {%- assign filter_label_lc = filter.label | downcase -%}
+            <div class="lth-filter-section">
+              <p class="lth-filter-section__title">{{ filter.label | escape }}</p>
+              {%- if filter_label_lc contains 'colour' or filter_label_lc contains 'color' -%}
+                <div class="lth-colour-grid" id="filterColourGrid">
+                  {%- for value in filter.values -%}
+                    <a
+                      href="{% if value.active %}{{ value.url_to_remove }}{% else %}{{ value.url_to_add }}{% endif %}"
+                      class="lth-colour-opt{% if value.active %} is-active{% endif %}"
+                    ><span class="lth-colour-dot" style="background:{{ value.swatch.color | default: '#16161A' }};"></span><span>{{ value.label | escape }}</span></a>
+                  {%- endfor -%}
+                </div>
+              {%- elsif filter_label_lc contains 'size' -%}
+                <div class="lth-size-grid" id="filterSizeChips">
+                  {%- for value in filter.values -%}
+                    <a
+                      href="{% if value.active %}{{ value.url_to_remove }}{% else %}{{ value.url_to_add }}{% endif %}"
+                      class="lth-size-box{% if value.active %} is-active{% endif %}"
+                    >{{ value.label | escape }}</a>
+                  {%- endfor -%}
+                </div>
+              {%- else -%}
+                <div class="lth-chip-grid"{% if filter_label_lc contains 'category' or filter_label_lc contains 'type' %} id="filterCatChips"{% elsif filter_label_lc contains 'fabric' or filter_label_lc contains 'textile' or filter_label_lc contains 'material' %} id="filterFabricChips"{% endif %}>
+                  {%- for value in filter.values -%}
+                    <a
+                      href="{% if value.active %}{{ value.url_to_remove }}{% else %}{{ value.url_to_add }}{% endif %}"
+                      class="lth-chip{% if value.active %} is-active{% endif %}"
+                    >{{ value.label | escape }}</a>
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        <!-- Category -->
+        <div class="lth-filter-section">
+          <p class="lth-filter-section__title">{{ category_heading }}</p>
+          <div class="lth-chip-grid" id="filterCatChips"></div>
         </div>
-      </div>
 
-      <!-- UK Size Chips -->
-      <div class="lth-filter-section">
-        <p class="lth-filter-section__title">UK Size</p>
-        <div class="lth-size-grid" id="filterSizeChips">
-          <button type="button" class="lth-size-box is-active" data-filter-size="All">All</button>
-          <button type="button" class="lth-size-box" data-filter-size="XS">XS</button>
-          <button type="button" class="lth-size-box" data-filter-size="S">S</button>
-          <button type="button" class="lth-size-box" data-filter-size="M">M</button>
-          <button type="button" class="lth-size-box" data-filter-size="L">L</button>
-          <button type="button" class="lth-size-box" data-filter-size="XL">XL</button>
-          <button type="button" class="lth-size-box" data-filter-size="One Size">One Size</button>
+        <!-- Colour Swatches -->
+        <div class="lth-filter-section">
+          <p class="lth-filter-section__title">{{ colour_heading }}</p>
+          <div class="lth-colour-grid" id="filterColourGrid">
+            <button type="button" class="lth-colour-opt is-active" data-filter-colour="All"><span class="lth-colour-dot lth-colour-dot--all"></span><span>All</span></button>
+            {%- assign colour_items = fallback_colours_raw | split: ',' -%}
+            {%- for entry in colour_items -%}
+              {%- assign parts = entry | strip | split: ':' -%}
+              {%- assign c_name = parts[0] | strip -%}
+              {%- assign c_hex_raw = parts[1] | strip -%}
+              {%- assign c_hex_first = c_hex_raw | slice: 0, 1 -%}
+              {%- assign c_hex_len = c_hex_raw | size -%}
+              {%- assign c_hex = '#16161A' -%}
+              {%- if c_hex_first == '#' -%}
+                {%- if c_hex_len == 4 or c_hex_len == 7 or c_hex_len == 9 -%}
+                  {%- unless c_hex_raw contains ';' or c_hex_raw contains '"' or c_hex_raw contains "'" or c_hex_raw contains ' ' or c_hex_raw contains '(' or c_hex_raw contains ')' -%}
+                    {%- assign c_hex = c_hex_raw -%}
+                  {%- endunless -%}
+                {%- endif -%}
+              {%- endif -%}
+              {%- if c_name != blank -%}
+                <button type="button" class="lth-colour-opt" data-filter-colour="{{ c_name | escape }}"><span class="lth-colour-dot" style="background:{{ c_hex | escape }};"></span><span>{{ c_name }}</span></button>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
         </div>
-      </div>
 
-      <!-- Textile -->
-      <div class="lth-filter-section">
-        <p class="lth-filter-section__title">Textile</p>
-        <div class="lth-chip-grid" id="filterFabricChips">
-          <button type="button" class="lth-chip is-active" data-filter-fabric="All">All Textiles</button>
-          <button type="button" class="lth-chip" data-filter-fabric="Nida Crepe">Nida Crepe</button>
-          <button type="button" class="lth-chip" data-filter-fabric="Modal">Beechwood Modal</button>
-          <button type="button" class="lth-chip" data-filter-fabric="Structured Cotton">Structured Cotton</button>
-          <button type="button" class="lth-chip" data-filter-fabric="Ponte Roma">Ponte Roma</button>
-          <button type="button" class="lth-chip" data-filter-fabric="Chiffon Safe">Magnetic Pins</button>
+        <!-- UK Size Chips -->
+        <div class="lth-filter-section">
+          <p class="lth-filter-section__title">{{ size_heading }}</p>
+          <div class="lth-size-grid" id="filterSizeChips">
+            <button type="button" class="lth-size-box is-active" data-filter-size="All">All</button>
+            {%- assign size_items = fallback_sizes_raw | split: ',' -%}
+            {%- for entry in size_items -%}
+              {%- assign s_name = entry | strip -%}
+              {%- if s_name != blank -%}
+                <button type="button" class="lth-size-box" data-filter-size="{{ s_name | escape }}">{{ s_name }}</button>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
         </div>
-      </div>
+
+        <!-- Textile -->
+        <div class="lth-filter-section">
+          <p class="lth-filter-section__title">{{ textile_heading }}</p>
+          <div class="lth-chip-grid" id="filterFabricChips">
+            <button type="button" class="lth-chip is-active" data-filter-fabric="All">All Textiles</button>
+            {%- assign textile_items = fallback_textiles_raw | split: ',' -%}
+            {%- for entry in textile_items -%}
+              {%- assign t_parts = entry | strip | split: ':' -%}
+              {%- assign t_val = t_parts[0] | strip -%}
+              {%- assign t_lbl = t_parts[1] | strip | default: t_val -%}
+              {%- if t_val != blank -%}
+                <button type="button" class="lth-chip" data-filter-fabric="{{ t_val | escape }}">{{ t_lbl }}</button>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
     </div>
 
     <div class="lth-drawer__foot lth-filter-drawer__foot">
-      <button type="button" class="lth-btn lth-btn--secondary" id="resetDrawerFiltersBtn"><span>Reset</span></button>
-      <button type="button" class="lth-btn lth-btn--primary" id="applyDrawerFiltersBtn" data-close="filterOverlay"><span id="applyDrawerLabel">View Pieces</span></button>
+      {%- if collection.filters.size > 0 -%}
+        <a href="{{ collection.url | default: '/collections/all' }}" class="lth-btn lth-btn--secondary" id="resetDrawerFiltersBtn"><span>{{ reset_label }}</span></a>
+      {%- else -%}
+        <button type="button" class="lth-btn lth-btn--secondary" id="resetDrawerFiltersBtn"><span>{{ reset_label }}</span></button>
+      {%- endif -%}
+      <button type="button" class="lth-btn lth-btn--primary" id="applyDrawerFiltersBtn" data-close="filterOverlay"><span id="applyDrawerLabel">{{ apply_label }}</span></button>
     </div>
   </div>
 </div>

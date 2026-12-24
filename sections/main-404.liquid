@@ -1,0 +1,64 @@
+{%- liquid
+  assign primary_url = section.settings.primary_cta_link | default: routes.all_products_collection_url | default: '/collections/all'
+  assign secondary_url = section.settings.secondary_cta_link | default: routes.root_url | default: '/'
+-%}
+<section class="lth-empty-state">
+  <p class="t-eyebrow">{{ section.settings.eyebrow | default: '404 · Page Not Found' }}</p>
+  <h1 class="t-display lth-empty-state__title">{{ section.settings.heading | default: 'This Page Has Moved' }}</h1>
+  <p class="t-serif lth-empty-state__copy">{{ section.settings.copy | default: 'The page you are looking for is no longer in our archive. Explore our current Bradford studio collection or return home.' }}</p>
+  <div class="lth-empty-state__actions">
+    <a href="{{ primary_url }}" class="lth-btn lth-btn--primary">
+      <span>{{ section.settings.primary_cta_label | default: 'Explore Collection' }}</span>
+      <svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
+    </a>
+    <a href="{{ secondary_url }}" class="lth-editorial-link">{{ section.settings.secondary_cta_label | default: 'Return Home' }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "404 Not Found",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "404 · Page Not Found"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "This Page Has Moved"
+    },
+    {
+      "type": "textarea",
+      "id": "copy",
+      "label": "Description",
+      "default": "The page you are looking for is no longer in our archive. Explore our current Bradford studio collection or return home."
+    },
+    {
+      "type": "text",
+      "id": "primary_cta_label",
+      "label": "Primary CTA Label",
+      "default": "Explore Collection"
+    },
+    {
+      "type": "url",
+      "id": "primary_cta_link",
+      "label": "Primary CTA Link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_label",
+      "label": "Secondary CTA Label",
+      "default": "Return Home"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_link",
+      "label": "Secondary CTA Link"
+    }
+  ]
+}
+{% endschema %}

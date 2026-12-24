@@ -1,11 +1,18 @@
 <!-- Refined Editorial Product Card with Secondary Image / Video Hover Swap -->
-{% assign second_media = product.media[1] %}
+{%- liquid
+  assign second_media = product.media[1]
+  assign duo_tag = settings.duo_deal_tag | default: 'duo-deal'
+  assign duo_badge = settings.duo_deal_badge_label | default: '2 for £80'
+  assign default_type = settings.default_product_type | default: 'Latheevah Archive'
+-%}
 <article class="lth-product-cell lth-product-cell--clean">
   <a href="{{ product.url }}" class="lth-product-cell__media lth-product-cell__media--swap">
     <img
       class="lth-card-img lth-card-img--primary"
       src="{{ product.featured_image | image_url: width: 900 }}"
       alt="{{ product.featured_image.alt | default: product.title | escape }}"
+      width="{{ product.featured_image.width | default: 760 }}"
+      height="{{ product.featured_image.height | default: 1013 }}"
       loading="lazy"
     >
     {% if second_media != blank %}
@@ -16,12 +23,14 @@
           class="lth-card-img lth-card-img--secondary"
           src="{{ second_media | image_url: width: 900 }}"
           alt="{{ product.title | escape }} alternate view"
+          width="{{ second_media.width | default: 760 }}"
+          height="{{ second_media.height | default: 1013 }}"
           loading="lazy"
         >
       {% endif %}
     {% endif %}
-    {% if product.tags contains 'duo-deal' %}
-      <span class="lth-product-cell__tag">2 for &pound;80</span>
+    {% if product.tags contains duo_tag %}
+      <span class="lth-product-cell__tag">{{ duo_badge }}</span>
     {% endif %}
   </a>
 
@@ -31,7 +40,7 @@
       <span class="lth-product-cell__price">{{ product.price | money }}</span>
     </div>
     {% if product.variants.size > 1 %}
-      <p class="lth-product-cell__fabric">{{ product.type | default: 'Latheevah Archive' }}</p>
+      <p class="lth-product-cell__fabric">{{ product.type | default: default_type }}</p>
     {% endif %}
   </div>
 </article>

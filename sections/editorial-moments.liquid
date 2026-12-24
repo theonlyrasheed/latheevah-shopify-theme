@@ -19,16 +19,20 @@
         <img
           src="{{ section.settings.main_image | image_url: width: 1200 }}"
           alt="{{ section.settings.main_image.alt | default: section.settings.heading | escape }}"
+          width="{{ section.settings.main_image.width | default: 760 }}"
+          height="{{ section.settings.main_image.height | default: 1013 }}"
           loading="lazy"
         >
       {%- elsif section.settings.fallback_main_asset != blank -%}
         <img
           src="{{ section.settings.fallback_main_asset | asset_url }}"
           alt="{{ section.settings.heading | escape }}"
+          width="760"
+          height="1013"
           loading="lazy"
         >
       {%- else -%}
-        <img src="{{ 'lth-prod-abaya-fatimah.webp' | asset_url }}" alt="{{ section.settings.heading | escape }}" loading="lazy">
+        <img src="{{ 'lth-prod-abaya-fatimah.webp' | asset_url }}" alt="{{ section.settings.heading | escape }}" width="760" height="1013" loading="lazy">
       {%- endif -%}
     </div>
 
@@ -46,26 +50,27 @@
           <p class="lth-about__body">{{ section.settings.body }}</p>
         {%- endif -%}
 
-        {%- if section.settings.cta_label != blank and section.settings.cta_url != blank -%}
-          <a href="{{ section.settings.cta_url }}" class="lth-about__link">{{ section.settings.cta_label }}</a>
+        {%- assign cta_url = section.settings.cta_url | default: '/pages/lookbook' -%}
+        {%- if section.settings.cta_label != blank -%}
+          <a href="{{ cta_url }}" class="lth-about__link">{{ section.settings.cta_label }}</a>
         {%- endif -%}
       </div>
 
       <div class="lth-about__insets">
         {%- if section.settings.inset_1 != blank -%}
-          <img src="{{ section.settings.inset_1 | image_url: width: 700 }}" alt="{{ section.settings.inset_1.alt | default: 'Detail 1' | escape }}" loading="lazy">
+          <img src="{{ section.settings.inset_1 | image_url: width: 700 }}" alt="{{ section.settings.inset_1.alt | default: 'Detail 1' | escape }}" width="{{ section.settings.inset_1.width | default: 760 }}" height="{{ section.settings.inset_1.height | default: 1013 }}" loading="lazy">
         {%- elsif section.settings.fallback_inset_1 != blank -%}
-          <img src="{{ section.settings.fallback_inset_1 | asset_url }}" alt="Latheevah Editorial Detail" loading="lazy">
+          <img src="{{ section.settings.fallback_inset_1 | asset_url }}" alt="Latheevah Editorial Detail" width="760" height="1013" loading="lazy">
         {%- else -%}
-          <img src="{{ 'lth-prod-trouser-crimson.webp' | asset_url }}" alt="Crimson Dusk Tailored Trouser" loading="lazy">
+          <img src="{{ 'lth-prod-trouser-crimson.webp' | asset_url }}" alt="Crimson Dusk Tailored Trouser" width="760" height="1013" loading="lazy">
         {%- endif -%}
 
         {%- if section.settings.inset_2 != blank -%}
-          <img src="{{ section.settings.inset_2 | image_url: width: 700 }}" alt="{{ section.settings.inset_2.alt | default: 'Detail 2' | escape }}" loading="lazy">
+          <img src="{{ section.settings.inset_2 | image_url: width: 700 }}" alt="{{ section.settings.inset_2.alt | default: 'Detail 2' | escape }}" width="{{ section.settings.inset_2.width | default: 760 }}" height="{{ section.settings.inset_2.height | default: 1013 }}" loading="lazy">
         {%- elsif section.settings.fallback_inset_2 != blank -%}
-          <img src="{{ section.settings.fallback_inset_2 | asset_url }}" alt="Latheevah Editorial Detail" loading="lazy">
+          <img src="{{ section.settings.fallback_inset_2 | asset_url }}" alt="Latheevah Editorial Detail" width="760" height="1013" loading="lazy">
         {%- else -%}
-          <img src="{{ 'lth-prod-trouser-navy.webp' | asset_url }}" alt="Midnight Slate Trouser" loading="lazy">
+          <img src="{{ 'lth-prod-trouser-navy.webp' | asset_url }}" alt="Midnight Slate Trouser" width="760" height="1013" loading="lazy">
         {%- endif -%}
       </div>
     </div>
@@ -74,7 +79,7 @@
 
 {% schema %}
 {
-  "name": "Latheevah · Editorial Moments",
+  "name": "Editorial Moments",
   "tag": "div",
   "class": "lth-section-editorial-moments",
   "settings": [
@@ -171,13 +176,12 @@
     {
       "type": "url",
       "id": "cta_url",
-      "label": "Link URL",
-      "default": "/pages/lookbook"
+      "label": "Link URL"
     }
   ],
   "presets": [
     {
-      "name": "Latheevah · Editorial Moments",
+      "name": "Editorial Moments",
       "category": "Latheevah Editorial"
     }
   ]

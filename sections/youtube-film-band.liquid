@@ -34,8 +34,8 @@
       class="lth-about__yt lth-about__yt--{{ aspect }}"
       {% if section.settings.shopify_video == blank %}
         data-yt-wrap
-        data-yt-provider="{{ section.settings.video_url.type | default: 'youtube' }}"
-        data-yt-id="{{ section.settings.video_url.id }}"
+        data-yt-provider="{{ section.settings.video_url.type | default: 'youtube' | escape }}"
+        data-yt-id="{{ section.settings.video_url.id | escape }}"
       {% endif %}
     >
       {%- if section.settings.shopify_video != blank -%}
@@ -59,10 +59,12 @@
             <img
               src="{{ section.settings.poster_image | image_url: width: 1600 }}"
               alt="{{ video_title | escape }}"
+              width="{{ section.settings.poster_image.width | default: 1344 }}"
+              height="{{ section.settings.poster_image.height | default: 756 }}"
               loading="lazy"
             >
           {%- else -%}
-            <img src="{{ 'lth-hero-campaign.webp' | asset_url }}" alt="{{ video_title | escape }}" loading="lazy">
+            <img src="{{ 'lth-hero-campaign.webp' | asset_url }}" alt="{{ video_title | escape }}" width="1344" height="756" loading="lazy">
           {%- endif -%}
           <div class="lth-yt-facade__veil"></div>
           <span class="lth-yt-facade__bar">{{ video_title }}</span>

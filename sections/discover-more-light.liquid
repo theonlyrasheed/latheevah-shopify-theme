@@ -27,16 +27,20 @@
               <img
                 src="{{ block.settings.image | image_url: width: 800 }}"
                 alt="{{ block.settings.image.alt | default: block.settings.cta_label | escape }}"
+                width="{{ block.settings.image.width | default: 760 }}"
+                height="{{ block.settings.image.height | default: 1013 }}"
                 loading="lazy"
               >
             {%- elsif block.settings.fallback_asset != blank -%}
               <img
                 src="{{ block.settings.fallback_asset | asset_url }}"
                 alt="{{ block.settings.cta_label | escape }}"
+                width="760"
+                height="1013"
                 loading="lazy"
               >
             {%- else -%}
-              <img src="{{ 'lth-atelier-workroom.webp' | asset_url }}" alt="{{ block.settings.cta_label | escape }}" loading="lazy">
+              <img src="{{ 'lth-atelier-workroom.webp' | asset_url }}" alt="{{ block.settings.cta_label | escape }}" width="895" height="1120" loading="lazy">
             {%- endif -%}
 
             {%- if block.settings.overlay_style == 'top_left' and block.settings.overlay_primary != blank -%}
@@ -64,7 +68,7 @@
 
 {% schema %}
 {
-  "name": "Latheevah · Discover Strip",
+  "name": "Discover Strip",
   "tag": "div",
   "class": "lth-section-discover-light",
   "max_blocks": 4,
@@ -130,7 +134,7 @@
   ],
   "presets": [
     {
-      "name": "Latheevah · Discover Strip",
+      "name": "Discover Strip",
       "category": "Latheevah Editorial",
       "blocks": [
         {

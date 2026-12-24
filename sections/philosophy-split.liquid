@@ -1,7 +1,11 @@
 <section class="lth-philosophy">
   <div class="lth-philosophy__head" data-reveal>
     <h2 class="lth-philosophy__statement">{{ section.settings.statement }}</h2>
-    {% render 'lth-divider' %}
+    <div class="lth-divider" aria-hidden="true">
+      <span class="lth-divider__rule"></span>
+      <span class="lth-divider__diamond"></span>
+      <span class="lth-divider__rule"></span>
+    </div>
     <p class="lth-philosophy__lede t-serif">{{ section.settings.lede }}</p>
   </div>
 
@@ -11,12 +15,16 @@
         <img
           src="{{ section.settings.media | image_url: width: 1400 }}"
           alt="{{ section.settings.media.alt | default: 'Quiet Confidence Editorial' | escape }}"
+          width="{{ section.settings.media.width | default: 1000 }}"
+          height="{{ section.settings.media.height | default: 750 }}"
           loading="lazy"
         >
       {% else %}
         <img
           src="{{ 'lth-editorial-confidence.webp' | asset_url }}"
           alt="Quiet Confidence Editorial"
+          width="1000"
+          height="750"
           loading="lazy"
         >
       {% endif %}

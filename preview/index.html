@@ -15,16 +15,27 @@
   <!-- Shared Shopify OS 2.0 Stylesheets -->
   <link rel="stylesheet" href="../assets/lth-tokens.css" />
   <link rel="stylesheet" href="../assets/lth-base.css" />
-  <link rel="stylesheet" href="../assets/lth-sections.css" />
+  <link rel="stylesheet" href="../assets/lth-chrome.css" />
+  <link rel="stylesheet" href="../assets/lth-home.css" />
+  <link rel="stylesheet" href="../assets/lth-commerce.css" />
+  <link rel="stylesheet" href="../assets/lth-editorial.css" />
+  <link rel="stylesheet" href="../assets/lth-atelier.css" />
+  <link rel="stylesheet" href="../assets/lth-overlays.css" />
 
   <!-- Bundled GSAP 3 + ScrollTrigger (Pure native browser scrolling) -->
   <script src="../assets/gsap.min.js" defer></script>
   <script src="../assets/ScrollTrigger.min.js" defer></script>
 
   <script>
+    window.__LTH_PREVIEW_MODE__ = true;
     window.LTH_ASSET_BASE = '../assets/';
+    window.LTH_CONFIG = { freeShippingThreshold: 50, enableDuoDeal: true };
   </script>
-  <script src="../assets/lth-storefront.js" defer></script>
+  <script src="../assets/lth-overlays.js" defer></script>
+  <script src="../assets/lth-nav.js" defer></script>
+  <script src="../assets/lth-motion.js" defer></script>
+  <script src="../assets/lth-pdp.js" defer></script>
+  <script src="./preview-app.js" defer></script>
 </head>
 <body>
 
@@ -80,8 +91,7 @@
       </div>
 
       <a href="#top" class="lth-nav__brand" data-nav="HOME" aria-label="Latheevah Home">
-        <img class="lth-nav__logo" src="https://latheevah.com/wp-content/uploads/2026/03/Latheevahblack_logo.svg" alt="Latheevah" width="176" height="44" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-        <img class="lth-nav__logo lth-nav__logo--fallback" src="../assets/lth-logo-black.svg" alt="Latheevah" width="176" height="44" style="display:none" />
+        <img class="lth-nav__logo" src="../assets/lth-logo-black.svg" alt="Latheevah" width="176" height="44" />
       </a>
 
       <div class="lth-nav__right">
@@ -337,8 +347,7 @@
   <aside class="lth-mob-drawer" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile Navigation" aria-hidden="true">
       <div class="lth-mob-drawer__head">
         <a href="#top" class="lth-mob-drawer__logo" data-nav="HOME" aria-label="Latheevah Home">
-          <img src="https://latheevah.com/wp-content/uploads/2026/03/Latheevahblack_logo.svg" alt="Latheevah" width="138" height="34" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-          <img src="../assets/lth-logo-black.svg" alt="Latheevah" width="138" height="34" style="display:none" />
+          <img src="../assets/lth-logo-black.svg" alt="Latheevah" width="138" height="34" />
         </a>
         <button class="lth-mob-drawer__close" type="button" id="mobileMenuClose" aria-label="Close navigation menu">
           <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>
@@ -1320,7 +1329,7 @@
   <!-- TAILORED DRAWERS & MODALS                                             -->
   <!-- ===================================================================== -->
   <!-- Shopping Bag Drawer -->
-  <div class="lth-overlay" id="cartOverlay">
+  <div class="lth-overlay" id="cartOverlay" aria-hidden="true">
     <div class="lth-drawer" role="dialog" aria-modal="true" aria-label="Shopping Bag">
       <div class="lth-drawer__head">
         <div class="lth-drawer__title-group">
@@ -1348,11 +1357,11 @@
       <div class="lth-drawer__body" id="cartItems"></div>
 
       <div class="lth-drawer__foot" id="cartFoot">
-        <div style="margin-bottom: 14px;">
-          <button type="button" class="lth-cart-item__remove" id="toggleOrderNoteBtn" style="text-decoration:none; font-size:13px;">
+        <div class="lth-cart-note">
+          <button type="button" class="lth-cart-item__remove lth-cart-note__toggle" id="toggleOrderNoteBtn">
             + Add Atelier tailoring or gift note
           </button>
-          <div id="orderNoteWrap" style="display:none; margin-top:8px;">
+          <div id="orderNoteWrap" class="lth-cart-note__wrap">
             <textarea class="lth-form-input" rows="2" placeholder="Optional hem specification or gift message..."></textarea>
           </div>
         </div>

@@ -1,39 +1,51 @@
 <!-- Obsidian Dark (#16161A) Atelier Tariff Panel with Woven Gold Salon Engraving & Cursor-Trailing 4:5 Photo -->
+{%- liquid
+  assign default_preview_src = 'lth-interior-salon.jpg' | asset_url
+  if section.settings.default_preview_image != blank
+    assign default_preview_src = section.settings.default_preview_image | image_url: width: 700
+  endif
+  assign engraving_src = 'lth-salon-engraving-gold.webp' | asset_url
+  if settings.salon_engraving_image != blank
+    assign engraving_src = settings.salon_engraving_image | image_url: width: 1280
+  endif
+-%}
 <section class="lth-tariff-band" id="homeTariffBand">
   {% if section.settings.show_engraving %}
     <img
       class="lth-tariff-band__engraving"
-      src="{{ 'lth-salon-engraving-gold.webp' | asset_url }}"
+      src="{{ engraving_src }}"
       alt=""
+      width="1280"
+      height="690"
       loading="lazy"
       aria-hidden="true"
     >
   {% endif %}
 
   <div class="lth-tariff-float" id="tariffFloat" aria-hidden="true">
-    <img id="tariffFloatImg" src="{{ 'lth-interior-salon.jpg' | asset_url }}" alt="">
+    <img id="tariffFloatImg" src="{{ default_preview_src }}" alt="" width="1024" height="783">
   </div>
 
   <div class="lth-container">
     <div class="lth-tariff-band__intro">
-          <div>
-            <span class="t-eyebrow t-eyebrow--on-dark">{{ section.settings.eyebrow }}</span>
-            <h2 class="lth-tariff-band__title" data-split>Tailoring that <em>finishes the story.</em></h2>
-          </div>
-          <div class="lth-tariff-band__aside">
-            <p>The same hands that finish our abayas will fit the pieces already in your wardrobe &mdash; any label, any silhouette.</p>
-            <ul class="lth-tariff-band__pledges">
-              <li><svg class="lth-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15L15 3l6 6L9 21zM7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span>Quoted before we begin</span></li>
-              <li><svg class="lth-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5.2l3.4 2"/></svg><span>{{ section.settings.turnaround }}</span></li>
-              <li><svg class="lth-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3L8 15M5 14l5 5M4 20l4-1M14 8l2 2"/></svg><span>Finished by hand in Bradford</span></li>
-            </ul>
-          </div>
-        </div>
-        <p class="lth-tariff-band__listhead" data-reveal><span>Alteration</span><span>From</span></p>
+      <div>
+        <span class="t-eyebrow t-eyebrow--on-dark">{{ section.settings.eyebrow | default: 'Atelier by Latheevah' }}</span>
+        <h2 class="lth-tariff-band__title" data-split>{{ section.settings.heading | default: 'Tailoring that' }} <em>{{ section.settings.heading_italic | default: 'finishes the story.' }}</em></h2>
+      </div>
+      <div class="lth-tariff-band__aside">
+        <p>{{ section.settings.intro_copy | default: 'The same hands that finish our abayas will fit the pieces already in your wardrobe — any label, any silhouette.' }}</p>
+        <ul class="lth-tariff-band__pledges">
+          <li><svg class="lth-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15L15 3l6 6L9 21zM7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span>{{ section.settings.pledge_1 | default: 'Quoted before we begin' }}</span></li>
+          <li><svg class="lth-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5.2l3.4 2"/></svg><span>{{ section.settings.turnaround | default: '5–7 Working Day Turnaround' }}</span></li>
+          <li><svg class="lth-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3L8 15M5 14l5 5M4 20l4-1M14 8l2 2"/></svg><span>{{ section.settings.pledge_3 | default: 'Finished by hand in Bradford' }}</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="lth-tariff-band__listhead" data-reveal><span>{{ section.settings.col_left_label | default: 'Alteration' }}</span><span>{{ section.settings.col_right_label | default: 'From' }}</span></p>
 
     <div class="lth-tariff-band__list" id="homeTariffList">
       {% for block in section.blocks %}
-        {% assign preview_img = 'lth-interior-salon.jpg' | asset_url %}
+        {% assign preview_img = default_preview_src %}
         {% if block.settings.image != blank %}
           {% assign preview_img = block.settings.image | image_url: width: 700 %}
         {% endif %}
@@ -53,10 +65,10 @@
 
     <div class="lth-tariff-band__foot" data-reveal>
       <p class="t-serif" style="color: var(--lth-ink-muted-dark);">
-        {{ section.settings.foot_note }}
+        {{ section.settings.foot_note | default: 'Available to all clients — for Latheevah garments and your existing wardrobe.' }}
       </p>
       <a href="{{ section.settings.cta_link | default: '/pages/atelier' }}" class="lth-btn lth-btn--gold">
-        {{ section.settings.cta_label }}
+        {{ section.settings.cta_label | default: 'Request an Alteration' }}
       </a>
     </div>
   </div>
@@ -80,9 +92,56 @@
     },
     {
       "type": "text",
+      "id": "heading",
+      "label": "Heading Prefix",
+      "default": "Tailoring that"
+    },
+    {
+      "type": "text",
+      "id": "heading_italic",
+      "label": "Heading Italic Text",
+      "default": "finishes the story."
+    },
+    {
+      "type": "textarea",
+      "id": "intro_copy",
+      "label": "Intro Copy",
+      "default": "The same hands that finish our abayas will fit the pieces already in your wardrobe — any label, any silhouette."
+    },
+    {
+      "type": "text",
+      "id": "pledge_1",
+      "label": "Pledge 1",
+      "default": "Quoted before we begin"
+    },
+    {
+      "type": "text",
       "id": "turnaround",
       "label": "Turnaround badge",
       "default": "5–7 Working Day Turnaround"
+    },
+    {
+      "type": "text",
+      "id": "pledge_3",
+      "label": "Pledge 3",
+      "default": "Finished by hand in Bradford"
+    },
+    {
+      "type": "text",
+      "id": "col_left_label",
+      "label": "List Header Left",
+      "default": "Alteration"
+    },
+    {
+      "type": "text",
+      "id": "col_right_label",
+      "label": "List Header Right",
+      "default": "From"
+    },
+    {
+      "type": "image_picker",
+      "id": "default_preview_image",
+      "label": "Default Hover Preview Photo"
     },
     {
       "type": "text",

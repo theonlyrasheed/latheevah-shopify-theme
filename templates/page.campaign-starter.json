@@ -5,8 +5,8 @@
       "settings": {
         "eyebrow": "Seasonal Edit · Bradford House",
         "heading": "THE CAMPAIGN EDIT",
-        "cta_label": "Shop the Edit",
-        "cta_url": "/collections/all"
+        "primary_label": "Shop the Edit",
+        "primary_link": "/collections/all"
       }
     },
     "campaign_intro": {

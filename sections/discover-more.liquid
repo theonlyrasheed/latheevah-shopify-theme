@@ -1,85 +1,150 @@
 <!-- Obsidian Editorial 5-Tile Discovery Gallery -->
-<section class="lth-discover" aria-label="{{ section.settings.heading | default: 'Discover More' }}">
+<section class="lth-discover" aria-label="{{ section.settings.heading | default: 'Discover More' | escape }}">
   <div class="lth-discover__head" data-reveal>
     <h2 class="lth-discover__title t-display">{{ section.settings.heading | default: 'Discover More' }}</h2>
   </div>
 
   <div class="lth-discover__grid">
-    <!-- Tile 1: Signature Abayas -->
-    <a href="/collections/abayas" class="lth-discover__tile" data-clip="up" style="--i:0">
-      <div class="lth-discover__media">
-        <img src="{{ 'lth-prod-abaya-manaal.webp' | asset_url }}" alt="Signature Nida Crepe Abayas" loading="lazy">
-        <div class="lth-discover__veil"></div>
-        <div class="lth-discover__overlay">
-          <span class="lth-discover__big">NIDA CREPE</span>
-          <span class="lth-discover__sub">THE ABAYA EDIT</span>
-        </div>
-      </div>
-      <span class="lth-discover__cta">Shop Abayas <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
-    </a>
-
-    <!-- Tile 2: Accessories & Pins -->
-    <a href="/collections/accessories" class="lth-discover__tile" data-clip="up" style="--i:1">
-      <div class="lth-discover__media">
-        <img src="{{ 'lth-prod-pins-cloud.webp' | asset_url }}" alt="Magnetic Hijab Pins" loading="lazy">
-        <div class="lth-discover__veil lth-discover__veil--soft"></div>
-        <div class="lth-discover__overlay">
-          <span class="lth-discover__big">NO-SNAG</span>
-          <span class="lth-discover__sub">MAGNETIC PINS</span>
-        </div>
-      </div>
-      <span class="lth-discover__cta">Shop Accessories <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
-    </a>
-
-    <!-- Tile 3: Smart Casuals Duo Offer -->
-    <a href="/collections/smart-casuals" class="lth-discover__tile" data-clip="up" style="--i:2">
-      <div class="lth-discover__media">
-        <img src="{{ 'lth-prod-trouser-crimson.webp' | asset_url }}" alt="Smart Casuals Two for £80 Duo" loading="lazy">
-        <div class="lth-discover__veil"></div>
-        <div class="lth-discover__overlay lth-discover__overlay--editorial">
-          <span class="lth-discover__kicker">SMART CASUALS</span>
-          <span class="lth-discover__big">TWO FOR &pound;80</span>
-          <span class="lth-discover__sub">MIX &amp; MATCH OFFER</span>
-        </div>
-      </div>
-      <span class="lth-discover__cta">Shop Offer <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
-    </a>
-
-    <!-- Tile 4: Split 2-Up Editorial & Atelier -->
-    <a href="/pages/atelier" class="lth-discover__tile" data-clip="up" style="--i:3">
-      <div class="lth-discover__media lth-discover__media--split">
-        <div class="lth-discover__half">
-          <img src="{{ 'lth-editorial-confidence.webp' | asset_url }}" alt="Just Landed Lookbook" loading="lazy">
+    {%- if section.blocks.size > 0 -%}
+      {%- for block in section.blocks -%}
+        {%- assign tile_url = block.settings.url | default: '/collections/all' -%}
+        {%- if block.type == 'split_tile' -%}
+          <a href="{{ tile_url }}" class="lth-discover__tile" data-clip="up" style="--i:{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+            <div class="lth-discover__media lth-discover__media--split">
+              <div class="lth-discover__half">
+                {%- if block.settings.image_1 != blank -%}
+                  <img src="{{ block.settings.image_1 | image_url: width: 900 }}" alt="{{ block.settings.image_1.alt | default: block.settings.label_1 | escape }}" width="{{ block.settings.image_1.width | default: 1000 }}" height="{{ block.settings.image_1.height | default: 750 }}" loading="lazy">
+                {%- elsif block.settings.fallback_asset_1 != blank -%}
+                  <img src="{{ block.settings.fallback_asset_1 | asset_url }}" alt="{{ block.settings.label_1 | escape }}" width="1000" height="750" loading="lazy">
+                {%- else -%}
+                  <img src="{{ 'lth-editorial-confidence.webp' | asset_url }}" alt="{{ block.settings.label_1 | escape }}" width="1000" height="750" loading="lazy">
+                {%- endif -%}
+                <div class="lth-discover__veil"></div>
+                {%- if block.settings.label_1 != blank -%}
+                  <span class="lth-discover__split-label">{{ block.settings.label_1 }}</span>
+                {%- endif -%}
+              </div>
+              <div class="lth-discover__half">
+                {%- if block.settings.image_2 != blank -%}
+                  <img src="{{ block.settings.image_2 | image_url: width: 900 }}" alt="{{ block.settings.image_2.alt | default: block.settings.label_2 | escape }}" width="{{ block.settings.image_2.width | default: 895 }}" height="{{ block.settings.image_2.height | default: 1120 }}" loading="lazy">
+                {%- elsif block.settings.fallback_asset_2 != blank -%}
+                  <img src="{{ block.settings.fallback_asset_2 | asset_url }}" alt="{{ block.settings.label_2 | escape }}" width="895" height="1120" loading="lazy">
+                {%- else -%}
+                  <img src="{{ 'lth-atelier-workroom.webp' | asset_url }}" alt="{{ block.settings.label_2 | escape }}" width="895" height="1120" loading="lazy">
+                {%- endif -%}
+                <div class="lth-discover__veil"></div>
+                {%- if block.settings.label_2 != blank -%}
+                  <span class="lth-discover__split-label">{{ block.settings.label_2 }}</span>
+                {%- endif -%}
+              </div>
+            </div>
+            <span class="lth-discover__cta">{{ block.settings.cta_label | default: 'Explore' }} <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
+          </a>
+        {%- else -%}
+          <a href="{{ tile_url }}" class="lth-discover__tile" data-clip="up" style="--i:{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+            <div class="lth-discover__media">
+              {%- if block.settings.image != blank -%}
+                <img src="{{ block.settings.image | image_url: width: 900 }}" alt="{{ block.settings.image.alt | default: block.settings.big_title | escape }}" width="{{ block.settings.image.width | default: 760 }}" height="{{ block.settings.image.height | default: 1013 }}" loading="lazy">
+              {%- elsif block.settings.fallback_asset != blank -%}
+                <img src="{{ block.settings.fallback_asset | asset_url }}" alt="{{ block.settings.big_title | escape }}" width="760" height="1013" loading="lazy">
+              {%- else -%}
+                <img src="{{ 'lth-prod-abaya-manaal.webp' | asset_url }}" alt="{{ block.settings.big_title | escape }}" width="760" height="1013" loading="lazy">
+              {%- endif -%}
+              <div class="lth-discover__veil{% if block.settings.soft_veil %} lth-discover__veil--soft{% endif %}"></div>
+              <div class="lth-discover__overlay{% if block.settings.editorial_overlay %} lth-discover__overlay--editorial{% endif %}">
+                {%- if block.settings.kicker != blank -%}
+                  <span class="lth-discover__kicker">{{ block.settings.kicker }}</span>
+                {%- endif -%}
+                {%- if block.settings.big_title != blank -%}
+                  <span class="lth-discover__big">{{ block.settings.big_title }}</span>
+                {%- endif -%}
+                {%- if block.settings.subtitle != blank -%}
+                  <span class="lth-discover__sub">{{ block.settings.subtitle }}</span>
+                {%- endif -%}
+              </div>
+            </div>
+            <span class="lth-discover__cta">{{ block.settings.cta_label | default: 'Shop Now' }} <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- else -%}
+      <!-- Tile 1: Signature Abayas -->
+      <a href="{{ routes.collections_url }}/abayas" class="lth-discover__tile" data-clip="up" style="--i:0">
+        <div class="lth-discover__media">
+          <img src="{{ 'lth-prod-abaya-manaal.webp' | asset_url }}" alt="Signature Nida Crepe Abayas" width="760" height="1013" loading="lazy">
           <div class="lth-discover__veil"></div>
-          <span class="lth-discover__split-label">JUST LANDED</span>
+          <div class="lth-discover__overlay">
+            <span class="lth-discover__big">NIDA CREPE</span>
+            <span class="lth-discover__sub">THE ABAYA EDIT</span>
+          </div>
         </div>
-        <div class="lth-discover__half">
-          <img src="{{ 'lth-atelier-workroom.webp' | asset_url }}" alt="Bradford Atelier Workroom" loading="lazy">
-          <div class="lth-discover__veil"></div>
-          <span class="lth-discover__split-label">BRADFORD ATELIER</span>
-        </div>
-      </div>
-      <span class="lth-discover__cta">Explore Atelier <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
-    </a>
+        <span class="lth-discover__cta">Shop Abayas <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
+      </a>
 
-    <!-- Tile 5: Beechwood Modal Hijabs -->
-    <a href="/collections/hijabs" class="lth-discover__tile" data-clip="up" style="--i:4">
-      <div class="lth-discover__media">
-        <img src="{{ 'lth-prod-hijab-zaytoon.webp' | asset_url }}" alt="Beechwood Modal Hijabs" loading="lazy">
-        <div class="lth-discover__veil"></div>
-        <div class="lth-discover__overlay">
-          <span class="lth-discover__big">MODAL</span>
-          <span class="lth-discover__sub">NEW COLLECTION</span>
+      <!-- Tile 2: Accessories & Pins -->
+      <a href="{{ routes.collections_url }}/accessories" class="lth-discover__tile" data-clip="up" style="--i:1">
+        <div class="lth-discover__media">
+          <img src="{{ 'lth-prod-pins-cloud.webp' | asset_url }}" alt="Magnetic Hijab Pins" width="760" height="1013" loading="lazy">
+          <div class="lth-discover__veil lth-discover__veil--soft"></div>
+          <div class="lth-discover__overlay">
+            <span class="lth-discover__big">NO-SNAG</span>
+            <span class="lth-discover__sub">MAGNETIC PINS</span>
+          </div>
         </div>
-      </div>
-      <span class="lth-discover__cta">Shop Hijabs <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
-    </a>
+        <span class="lth-discover__cta">Shop Accessories <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
+      </a>
+
+      <!-- Tile 3: Smart Casuals Duo Offer -->
+      <a href="{{ routes.collections_url }}/smart-casuals" class="lth-discover__tile" data-clip="up" style="--i:2">
+        <div class="lth-discover__media">
+          <img src="{{ 'lth-prod-trouser-crimson.webp' | asset_url }}" alt="Smart Casuals Two for £80 Duo" width="760" height="1013" loading="lazy">
+          <div class="lth-discover__veil"></div>
+          <div class="lth-discover__overlay lth-discover__overlay--editorial">
+            <span class="lth-discover__kicker">SMART CASUALS</span>
+            <span class="lth-discover__big">TWO FOR &pound;80</span>
+            <span class="lth-discover__sub">MIX &amp; MATCH OFFER</span>
+          </div>
+        </div>
+        <span class="lth-discover__cta">Shop Offer <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
+      </a>
+
+      <!-- Tile 4: Split 2-Up Editorial & Atelier -->
+      <a href="/pages/atelier" class="lth-discover__tile" data-clip="up" style="--i:3">
+        <div class="lth-discover__media lth-discover__media--split">
+          <div class="lth-discover__half">
+            <img src="{{ 'lth-editorial-confidence.webp' | asset_url }}" alt="Just Landed Lookbook" width="1000" height="750" loading="lazy">
+            <div class="lth-discover__veil"></div>
+            <span class="lth-discover__split-label">JUST LANDED</span>
+          </div>
+          <div class="lth-discover__half">
+            <img src="{{ 'lth-atelier-workroom.webp' | asset_url }}" alt="Bradford Atelier Workroom" width="895" height="1120" loading="lazy">
+            <div class="lth-discover__veil"></div>
+            <span class="lth-discover__split-label">BRADFORD ATELIER</span>
+          </div>
+        </div>
+        <span class="lth-discover__cta">Explore Atelier <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
+      </a>
+
+      <!-- Tile 5: Beechwood Modal Hijabs -->
+      <a href="{{ routes.collections_url }}/hijabs" class="lth-discover__tile" data-clip="up" style="--i:4">
+        <div class="lth-discover__media">
+          <img src="{{ 'lth-prod-hijab-zaytoon.webp' | asset_url }}" alt="Beechwood Modal Hijabs" width="760" height="1013" loading="lazy">
+          <div class="lth-discover__veil"></div>
+          <div class="lth-discover__overlay">
+            <span class="lth-discover__big">MODAL</span>
+            <span class="lth-discover__sub">NEW COLLECTION</span>
+          </div>
+        </div>
+        <span class="lth-discover__cta">Shop Hijabs <svg class="lth-discover__tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1l6 4-6 4z"/></svg></span>
+      </a>
+    {%- endif -%}
   </div>
 </section>
 
 {% schema %}
 {
   "name": "Discover More Gallery",
+  "max_blocks": 5,
   "settings": [
     {
       "type": "text",
@@ -88,9 +153,96 @@
       "default": "Discover More"
     }
   ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Editorial Tile",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Tile Image" },
+        { "type": "text", "id": "fallback_asset", "label": "Fallback Asset Filename" },
+        { "type": "text", "id": "kicker", "label": "Kicker (Optional)" },
+        { "type": "text", "id": "big_title", "label": "Display Title", "default": "NIDA CREPE" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "THE ABAYA EDIT" },
+        { "type": "checkbox", "id": "soft_veil", "label": "Use Soft Veil", "default": false },
+        { "type": "checkbox", "id": "editorial_overlay", "label": "Editorial Overlay Style", "default": false },
+        { "type": "text", "id": "cta_label", "label": "CTA Label", "default": "Shop Now" },
+        { "type": "url", "id": "url", "label": "Link URL" }
+      ]
+    },
+    {
+      "type": "split_tile",
+      "name": "Split 2-Up Tile",
+      "settings": [
+        { "type": "image_picker", "id": "image_1", "label": "Left Image" },
+        { "type": "text", "id": "fallback_asset_1", "label": "Left Fallback Asset Filename" },
+        { "type": "text", "id": "label_1", "label": "Left Label", "default": "JUST LANDED" },
+        { "type": "image_picker", "id": "image_2", "label": "Right Image" },
+        { "type": "text", "id": "fallback_asset_2", "label": "Right Fallback Asset Filename" },
+        { "type": "text", "id": "label_2", "label": "Right Label", "default": "BRADFORD ATELIER" },
+        { "type": "text", "id": "cta_label", "label": "CTA Label", "default": "Explore Atelier" },
+        { "type": "url", "id": "url", "label": "Link URL" }
+      ]
+    }
+  ],
   "presets": [
     {
-      "name": "Discover More Gallery"
+      "name": "Discover More Gallery",
+      "blocks": [
+        {
+          "type": "tile",
+          "settings": {
+            "fallback_asset": "lth-prod-abaya-manaal.webp",
+            "big_title": "NIDA CREPE",
+            "subtitle": "THE ABAYA EDIT",
+            "cta_label": "Shop Abayas",
+            "url": "/collections/abayas"
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "fallback_asset": "lth-prod-pins-cloud.webp",
+            "big_title": "NO-SNAG",
+            "subtitle": "MAGNETIC PINS",
+            "soft_veil": true,
+            "cta_label": "Shop Accessories",
+            "url": "/collections/accessories"
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "fallback_asset": "lth-prod-trouser-crimson.webp",
+            "kicker": "SMART CASUALS",
+            "big_title": "TWO FOR £80",
+            "subtitle": "MIX & MATCH OFFER",
+            "editorial_overlay": true,
+            "cta_label": "Shop Offer",
+            "url": "/collections/smart-casuals"
+          }
+        },
+        {
+          "type": "split_tile",
+          "settings": {
+            "fallback_asset_1": "lth-editorial-confidence.webp",
+            "label_1": "JUST LANDED",
+            "fallback_asset_2": "lth-atelier-workroom.webp",
+            "label_2": "BRADFORD ATELIER",
+            "cta_label": "Explore Atelier",
+            "url": "/pages/atelier"
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "fallback_asset": "lth-prod-hijab-zaytoon.webp",
+            "big_title": "MODAL",
+            "subtitle": "NEW COLLECTION",
+            "cta_label": "Shop Hijabs",
+            "url": "/collections/hijabs"
+          }
+        }
+      ]
     }
   ]
 }
