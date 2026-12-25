@@ -282,37 +282,39 @@
 
   const ATELIER_TARIFF = [
     {
-      tab: 'Abayas & Dresses',
+      tab: 'Abayas',
       items: [
-        { name: 'Abaya Shortened — Unlined Hem', price: 25 },
-        { name: 'Abaya Shortened — Lined or Piped Hem', price: 32 },
-        { name: 'Side Seam Contour Refinement', price: 40 },
-        { name: 'Sleeve Shortening (Original Cuff Preserved)', price: 22 }
+        { name: 'Standard Abaya Hemming', price: 'from £25' },
+        { name: 'Lined or Piped Hem', price: 'from £32' },
+        { name: 'Sleeve Shortening (Original Cuff Preserved)', price: 'from £22' },
+        { name: 'Side Seam & Width Adjustment', price: 'from £40' }
       ]
     },
     {
       tab: 'Trousers',
       items: [
-        { name: 'Trousers Shortened — Blind Stitch Hem', price: 18 },
-        { name: 'Trousers Shortened — Turn-Up / Cuff Hem', price: 24 },
-        { name: 'Waistband Take In / Let Out', price: 28 },
-        { name: 'Full Wide-to-Tapered Leg Restructure', price: 42 }
+        { name: 'Blind Stitch Hem', price: 'from £18' },
+        { name: 'Turn-Up or Cuff Hem', price: 'from £24' },
+        { name: 'Waistband Take In / Let Out', price: 'from £28' },
+        { name: 'Wide-to-Tapered Leg Restructure', price: 'from £42' }
       ]
     },
     {
-      tab: 'Tailored Outerwear',
+      tab: 'Blazers & Tops',
       items: [
-        { name: 'Blazer Sleeves Shortened from Cuff', price: 38 },
-        { name: 'Shoulder & Collar Reshaping', price: 65 },
-        { name: 'Full Coat Satin Relining', price: 165 }
+        { name: 'Blazer Sleeve Shortening from Cuff', price: 'from £38' },
+        { name: 'Shoulder & Collar Reshaping', price: 'from £65' },
+        { name: 'Side Seam Taking In', price: 'from £32' },
+        { name: 'Full Satin Relining', price: 'from £165' }
       ]
     },
     {
-      tab: 'Custom Modesty',
+      tab: 'Hijabs & Repairs',
       items: [
-        { name: 'Concealed Zip Replacement', price: 28 },
-        { name: 'Neckline & Sleeve Coverage Paneling', price: 45 },
-        { name: 'Occasion Dress Full-Opacity Lining', price: 60 }
+        { name: 'Modal Hijab Re-Hemming & Rolled Edges', price: 'from £15' },
+        { name: 'Concealed Zip Replacement', price: 'from £28' },
+        { name: 'Neckline or Sleeve Coverage Panel', price: 'from £45' },
+        { name: 'Small Seam & Lining Repair', price: 'from £18' }
       ]
     }
   ];
@@ -404,7 +406,7 @@
   /* ------------------------------------------------------------------------
      #view-* SPA ROUTER
      ------------------------------------------------------------------------ */
-  function navigate(viewName) {
+  function navigate(viewName, scrollTargetId) {
     const targetView = $('#view-' + viewName);
     if (!targetView) return;
 
@@ -412,8 +414,24 @@
     $$('.lth-view').forEach((v) => v.classList.toggle('is-active', v.id === 'view-' + viewName));
     $$('.lth-nav__link[data-nav]').forEach((b) => b.classList.toggle('is-active', b.dataset.nav === viewName));
 
+    if ($('#welcomeOverlay.is-open')) closeOverlay('welcomeOverlay');
+    if (window.LTH.closeMega) window.LTH.closeMega();
     if (window.LTH.closeMobileDrawer) window.LTH.closeMobileDrawer();
     if ($('#searchPanel')) $('#searchPanel').classList.remove('is-open');
+
+    if (scrollTargetId) {
+      requestAnimationFrame(() => {
+        if (window.LTH.initMotion) window.LTH.initMotion(targetView);
+        const scrollEl = document.getElementById(scrollTargetId);
+        if (scrollEl) {
+          if (scrollEl.tagName === 'DETAILS') scrollEl.open = true;
+          scrollEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        }
+      });
+      return;
+    }
 
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     document.documentElement.scrollTop = 0;
@@ -679,44 +697,23 @@
     const table = $('#atelierTariffTable');
     if (!tabs || !table) return;
 
+    const activeIdx = state.atelierTab >= 0 && state.atelierTab < ATELIER_TARIFF.length ? state.atelierTab : 0;
     tabs.innerHTML = ATELIER_TARIFF.map(
       (t, i) => `
-      <button type="button" class="lth-filter-tab ${state.atelierTab === i ? 'is-active' : ''}" data-at-tab="${i}">${t.tab}</button>`
+      <button type="button" id="atelierTab-${i}" class="lth-filter-tab ${activeIdx === i ? 'is-active' : ''}" role="tab" tabindex="${activeIdx === i ? '0' : '-1'}" aria-selected="${activeIdx === i ? 'true' : 'false'}" aria-controls="atelierTariffTable" data-at-tab="${i}">${t.tab}</button>`
     ).join('');
 
-    const grp = ATELIER_TARIFF[state.atelierTab];
+    table.setAttribute('aria-labelledby', 'atelierTab-' + activeIdx);
+    const grp = ATELIER_TARIFF[activeIdx];
     table.innerHTML = grp.items
       .map(
-        (item, idx) => `
+        (item) => `
       <div class="lth-atelier-tariff__row">
         <span class="t-serif lth-atelier-tariff__name">${item.name}</span>
-        <div class="lth-atelier-tariff__meta">
-          <span class="lth-atelier-tariff__price">${fmtGBP(item.price)}</span>
-          <button type="button" class="lth-filter-tab" style="border-color:var(--lth-border-light);" data-at-pick="${state.atelierTab}:${idx}">Select</button>
-        </div>
+        <span class="lth-atelier-tariff__price">${item.price}</span>
       </div>`
       )
       .join('');
-
-    const catSel = $('#atCat');
-    if (catSel) {
-      if (!catSel.options.length) {
-        catSel.innerHTML = ATELIER_TARIFF.map((g, i) => `<option value="${i}">${g.tab}</option>`).join('');
-      }
-      catSel.value = String(state.atelierTab);
-      syncAtelierServices(0);
-    }
-  }
-
-  function syncAtelierServices(selectedIdx) {
-    const catSel = $('#atCat');
-    const svcSel = $('#atSvc');
-    if (!catSel || !svcSel) return;
-    const gIdx = Number(catSel.value || 0);
-    svcSel.innerHTML = ATELIER_TARIFF[gIdx].items
-      .map((it, i) => `<option value="${i}">${it.name} — ${fmtGBP(it.price)}</option>`)
-      .join('');
-    svcSel.value = String(selectedIdx || 0);
   }
 
   /* ------------------------------------------------------------------------
@@ -1319,12 +1316,33 @@
     // Account & Mobile Utility Triggers
     on('#openAccountBtn', 'click', () => openOverlay('accountOverlay'));
     on('#mobileAccountBtn', 'click', () => {
+      if (window.LTH.closeMega) window.LTH.closeMega();
       if (window.LTH.closeMobileDrawer) window.LTH.closeMobileDrawer();
       openOverlay('accountOverlay');
     });
     on('#mobileWishBtn', 'click', () => {
+      if (window.LTH.closeMega) window.LTH.closeMega();
       if (window.LTH.closeMobileDrawer) window.LTH.closeMobileDrawer();
       openOverlay('wishlistOverlay');
+    });
+
+    on('#atelierTabs', 'keydown', (e) => {
+      const btn = e.target.closest('[data-at-tab]');
+      if (!btn) return;
+      const count = ATELIER_TARIFF.length;
+      const idx = Number(btn.dataset.atTab);
+      let nextIdx = -1;
+      if (e.key === 'ArrowRight') nextIdx = (idx + 1) % count;
+      else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + count) % count;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = count - 1;
+      else return;
+
+      e.preventDefault();
+      state.atelierTab = nextIdx;
+      renderAtelier();
+      const nextBtn = $(`#atelierTab-${nextIdx}`);
+      if (nextBtn && typeof nextBtn.focus === 'function') nextBtn.focus();
     });
 
     on('#tabSignIn', 'click', () => {
@@ -1340,34 +1358,7 @@
       $('#authSubmitLabel').textContent = 'Create Account';
     });
 
-    // Atelier Category Dropdown
-    on('#atCat', 'change', () => syncAtelierServices(0));
-
     // Preview-only Mock Form Intercepts
-    on('#atelierForm', 'submit', (e) => {
-      e.preventDefault();
-      const gIdx = Number($('#atCat').value);
-      const sIdx = Number($('#atSvc').value);
-      const svc = ATELIER_TARIFF[gIdx].items[sIdx];
-      const note = $('#atNotes').value.trim() || '5–7 working day Bradford Darley Street Studio turnaround';
-      state.cart.push({
-        key: 'ATELIER-' + Date.now(),
-        id: 'ATELIER',
-        name: svc.name,
-        variant: 'Atelier · ' + ATELIER_TARIFF[gIdx].tab,
-        size: 'Bespoke',
-        price: svc.price,
-        qty: 1,
-        duoDeal: false,
-        asset: 'lth-interior-salon.jpg',
-        note
-      });
-      $('#atNotes').value = '';
-      renderCart();
-      openOverlay('cartOverlay');
-      showToast('Tailoring service added to your bag');
-    });
-
     on('#contactForm', 'submit', (e) => {
       e.preventDefault();
       $('#contactForm').style.display = 'none';
@@ -1399,7 +1390,7 @@
       const navBtn = e.target.closest('[data-nav]');
       if (navBtn && $('#view-' + navBtn.dataset.nav)) {
         e.preventDefault();
-        navigate(navBtn.dataset.nav);
+        navigate(navBtn.dataset.nav, navBtn.dataset.scrollTarget);
         return;
       }
 
@@ -1467,15 +1458,6 @@
       if (atTab) {
         state.atelierTab = Number(atTab.dataset.atTab);
         renderAtelier();
-        return;
-      }
-
-      const atPick = e.target.closest('[data-at-pick]');
-      if (atPick) {
-        const [g, s] = atPick.dataset.atPick.split(':').map(Number);
-        if ($('#atCat')) $('#atCat').value = String(g);
-        syncAtelierServices(s);
-        showToast('Tailoring service selected in intake ledger');
         return;
       }
 

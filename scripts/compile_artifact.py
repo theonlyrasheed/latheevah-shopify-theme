@@ -52,6 +52,7 @@ ASSET_SPECS = {
     "lth-hero-campaign.webp": (1080, "RGB", 74),
     "lth-editorial-confidence.webp": (760, "RGB", 74),
     "lth-interior-salon.jpg": (760, "RGB", 74),
+    "tobunlateefat.jpeg": (760, "RGB", 78),
     "lth-prod-abaya-manaal.webp": (520, "RGB", 74),
     "lth-prod-abaya-fatimah.webp": (520, "RGB", 74),
     "lth-prod-hijab-zaytoon.webp": (520, "RGB", 74),

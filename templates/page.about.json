@@ -40,7 +40,11 @@
           }
         }
       },
-      "block_order": ["frame_1", "frame_2", "frame_3"],
+      "block_order": [
+        "frame_1",
+        "frame_2",
+        "frame_3"
+      ],
       "settings": {
         "surface": "stone",
         "spacing": "standard",
@@ -91,14 +95,57 @@
     "workroom_mosaic": {
       "type": "editorial-mosaic-split",
       "blocks": {
-        "photo_1": { "type": "photo", "settings": { "fallback_asset": "lth-atelier-workroom.webp", "alt_text": "Bradford Atelier Workroom" } },
-        "photo_2": { "type": "photo", "settings": { "fallback_asset": "lth-interior-salon.jpg", "alt_text": "Darley Street Salon" } },
-        "photo_3": { "type": "photo", "settings": { "fallback_asset": "lth-prod-pins-cloud.webp", "alt_text": "Magnetic Hijab Hardware" } },
-        "photo_4": { "type": "photo", "settings": { "fallback_asset": "lth-prod-trouser-palazzo.webp", "alt_text": "Tailored Palazzo" } },
-        "photo_5": { "type": "photo", "settings": { "fallback_asset": "lth-atelier-wide.webp", "alt_text": "Cutting Table" } },
-        "photo_6": { "type": "photo", "settings": { "fallback_asset": "lth-hero-campaign.webp", "alt_text": "Latheevah Campaign" } }
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "fallback_asset": "lth-atelier-workroom.webp",
+            "alt_text": "Bradford Atelier Workroom"
+          }
+        },
+        "photo_2": {
+          "type": "photo",
+          "settings": {
+            "fallback_asset": "tobunlateefat.jpeg",
+            "alt_text": "Darley Street Salon"
+          }
+        },
+        "photo_3": {
+          "type": "photo",
+          "settings": {
+            "fallback_asset": "lth-prod-pins-cloud.webp",
+            "alt_text": "Magnetic Hijab Hardware"
+          }
+        },
+        "photo_4": {
+          "type": "photo",
+          "settings": {
+            "fallback_asset": "lth-prod-trouser-palazzo.webp",
+            "alt_text": "Tailored Palazzo"
+          }
+        },
+        "photo_5": {
+          "type": "photo",
+          "settings": {
+            "fallback_asset": "lth-atelier-wide.webp",
+            "alt_text": "Cutting Table"
+          }
+        },
+        "photo_6": {
+          "type": "photo",
+          "settings": {
+            "fallback_asset": "lth-hero-campaign.webp",
+            "alt_text": "Latheevah Campaign"
+          }
+        }
       },
-      "block_order": ["photo_1", "photo_2", "photo_3", "photo_4", "photo_5", "photo_6"],
+      "block_order": [
+        "photo_1",
+        "photo_2",
+        "photo_3",
+        "photo_4",
+        "photo_5",
+        "photo_6"
+      ],
       "settings": {
         "media_position": "left",
         "surface": "stone",
@@ -116,14 +163,14 @@
         "media_position": "right",
         "surface": "white",
         "spacing": "none",
-        "fallback_asset": "lth-interior-salon.jpg",
+        "fallback_asset": "tobunlateefat.jpeg",
         "eyebrow": "",
         "heading_tag": "h2",
         "heading": "OUR FOUNDER",
         "body_1": "Latheevah began in West Yorkshire with a clear conviction: women who dress modestly should never have to choose between coverage, sharp tailoring, and lasting cloth.",
         "body_2": "By pairing a ready-to-wear house with an operational Bradford alterations workroom, every garment is conceived from the inside out — tested for daylight opacity, movement, and five-year wear.",
         "quote": "“We’re dressing women for every room they step into — with calm authority and zero compromise.”",
-        "signature": "– Founder & Creative Director, Latheevah"
+        "signature": "– Founder & Creative Director, Tobun Lateefat"
       }
     },
     "discover_strip": {
@@ -170,7 +217,12 @@
           }
         }
       },
-      "block_order": ["tile_1", "tile_2", "tile_3", "tile_4"],
+      "block_order": [
+        "tile_1",
+        "tile_2",
+        "tile_3",
+        "tile_4"
+      ],
       "settings": {
         "surface": "stone",
         "spacing": "standard",

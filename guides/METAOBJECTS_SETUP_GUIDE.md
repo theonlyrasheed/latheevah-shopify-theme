@@ -72,6 +72,12 @@ Go to **Settings → Custom data → Products → Add definition** to override t
   - Create menus in **Content → Menus** and add up to 4 **Link Column** blocks in **Customize → Monumental Footer**.
   - Set **Bottom Legal Menu**, newsletter copy, Bradford Studio contact details, and social links directly in **Monumental Footer** settings.
 
+### Policies & Legal Pages Pre-Launch Checklist
+- Fill in **Settings → Policies** for Privacy Policy, Refund Policy, Shipping Policy, and Terms of Service so `/policies/*` links resolve cleanly.
+- Create `/pages/cookie-policy` under **Online Store → Pages** using the `Default page` template.
+- Enable the customer cookie banner under **Settings → Customer privacy**.
+- Optionally assign custom **Client Care** and **Legal** menus under **Customize → Monumental Footer** to override the built-in fallback links.
+
 ---
 
 ## 5. Recommended Optional Metaobjects (As You Scale)

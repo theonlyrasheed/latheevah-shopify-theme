@@ -172,6 +172,173 @@
   window.LTH.closeOverlay = closeOverlay;
   window.LTH.renderLiveWishlist = renderLiveWishlist;
 
+  function safeHttpsUrl(raw) {
+    const s = String(raw == null ? '' : raw).trim();
+    if (!s) return '';
+    try {
+      const parsed = new URL(s);
+      return parsed.protocol === 'https:' ? parsed.href : '';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  let atelierBookingClickBound = false;
+
+  function initAtelierBookingDialog() {
+    const dialog = $('#atelierBookingDialog');
+    if (dialog) {
+      if (!dialog.dataset.lthCloseBound) {
+        dialog.dataset.lthCloseBound = '1';
+        dialog.addEventListener('close', () => {
+          dialog.returnValue = '';
+        });
+      }
+
+      if (
+        typeof HTMLDialogElement !== 'undefined' &&
+        !('closedBy' in HTMLDialogElement.prototype) &&
+        !dialog.dataset.lthLightDismissBound
+      ) {
+        dialog.dataset.lthLightDismissBound = '1';
+        let pressedOutside = false;
+        const isOutside = (ev) => {
+          const r = dialog.getBoundingClientRect();
+          return (
+            ev.clientX < r.left ||
+            ev.clientX > r.right ||
+            ev.clientY < r.top ||
+            ev.clientY > r.bottom
+          );
+        };
+        dialog.addEventListener('pointerdown', (ev) => {
+          if (ev.button !== 0) return;
+          pressedOutside = ev.target === dialog && isOutside(ev);
+        });
+        dialog.addEventListener('pointerup', (ev) => {
+          if (ev.button !== 0) return;
+          if (pressedOutside && ev.target === dialog && isOutside(ev)) {
+            dialog.close();
+          }
+          pressedOutside = false;
+        });
+        dialog.addEventListener('pointercancel', () => {
+          pressedOutside = false;
+        });
+      }
+    }
+
+    if (atelierBookingClickBound) return;
+    atelierBookingClickBound = true;
+
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-open-booking]');
+      if (!trigger) return;
+      const activeDialog = $('#atelierBookingDialog');
+      if (!activeDialog || typeof activeDialog.showModal !== 'function') return;
+
+      const validUrl = safeHttpsUrl(activeDialog.dataset.bookingUrl);
+      const frameWrap = activeDialog.querySelector('[data-booking-frame-wrap]');
+      const fallback = activeDialog.querySelector('[data-booking-fallback]');
+      const extLink = activeDialog.querySelector('[data-booking-ext]');
+
+      if (validUrl) {
+        const titleEl = $('#atelierBookingTitle');
+        const dialogTitle = (titleEl && titleEl.textContent.trim()) || 'Book an Alteration Fitting';
+        if (fallback) fallback.hidden = true;
+        if (frameWrap) {
+          frameWrap.hidden = false;
+          let iframe = frameWrap.querySelector('iframe.lth-booking-dialog__iframe');
+          if (!iframe) {
+            iframe = document.createElement('iframe');
+            iframe.className = 'lth-booking-dialog__iframe';
+            iframe.title = dialogTitle;
+            iframe.loading = 'lazy';
+            iframe.src = validUrl;
+            frameWrap.appendChild(iframe);
+          } else {
+            if (iframe.title !== dialogTitle) iframe.title = dialogTitle;
+            if (iframe.dataset.loadedUrl !== validUrl) {
+              iframe.src = validUrl;
+            }
+          }
+          iframe.dataset.loadedUrl = validUrl;
+        }
+        if (extLink) {
+          extLink.href = validUrl;
+          extLink.hidden = false;
+        }
+      } else {
+        if (frameWrap) {
+          frameWrap.hidden = true;
+          const oldIframe = frameWrap.querySelector('iframe.lth-booking-dialog__iframe');
+          if (oldIframe) oldIframe.remove();
+        }
+        if (extLink) {
+          extLink.hidden = true;
+          extLink.removeAttribute('href');
+        }
+        if (fallback) fallback.hidden = false;
+      }
+
+      if (!activeDialog.open) {
+        activeDialog.showModal();
+      }
+    });
+  }
+
+  function initAtelierTariffTabs() {
+    if (window.__LTH_PREVIEW_MODE__) return;
+    const tabs = $('#atelierTabs');
+    const table = $('#atelierTariffTable');
+    if (!tabs || !table || tabs.dataset.lthTabsBound) return;
+    tabs.dataset.lthTabsBound = '1';
+
+    const activateTab = (btn, shouldFocus) => {
+      const cat = btn.dataset.tariffTab;
+      $$('[data-tariff-tab]', tabs).forEach((t) => {
+        const active = t === btn;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+        t.setAttribute('tabindex', active ? '0' : '-1');
+      });
+      if (btn.id) {
+        table.setAttribute('aria-labelledby', btn.id);
+      }
+      $$('[data-tariff-cat]', table).forEach((row) => {
+        row.hidden = row.dataset.tariffCat !== cat;
+      });
+      if (shouldFocus && typeof btn.focus === 'function') {
+        btn.focus();
+      }
+    };
+
+    tabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-tariff-tab]');
+      if (!btn) return;
+      activateTab(btn, false);
+    });
+
+    tabs.addEventListener('keydown', (e) => {
+      const btn = e.target.closest('[data-tariff-tab]');
+      if (!btn) return;
+      const allTabs = $$('[data-tariff-tab]', tabs);
+      if (!allTabs.length) return;
+      const idx = allTabs.indexOf(btn);
+      if (idx < 0) return;
+
+      let nextIdx = -1;
+      if (e.key === 'ArrowRight') nextIdx = (idx + 1) % allTabs.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + allTabs.length) % allTabs.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = allTabs.length - 1;
+      else return;
+
+      e.preventDefault();
+      activateTab(allTabs[nextIdx], true);
+    });
+  }
+
   function initOverlays() {
     /* 1. Escape key closes active overlays */
     document.addEventListener('keydown', (e) => {
@@ -196,6 +363,12 @@
           }
         }
         closeOverlay(e.target.id);
+        return;
+      }
+
+      const sizeGuideBtn = e.target.closest('[data-open-size-guide]');
+      if (sizeGuideBtn) {
+        openOverlay('sizeGuideOverlay');
         return;
       }
 
@@ -295,7 +468,7 @@
           const cur = getWelcomeState();
           if (cur === 'closed' || cur === 'min') return;
         }
-        if ($('.lth-overlay.is-open')) return;
+        if ($('.lth-overlay.is-open, dialog[open]')) return;
         openOverlay('welcomeOverlay');
         if (welcomeTab) welcomeTab.classList.remove('is-visible');
       };
@@ -342,8 +515,15 @@
       }
     }
 
+    initAtelierBookingDialog();
+    initAtelierTariffTabs();
     renderLiveWishlist();
   }
+
+  document.addEventListener('shopify:section:load', () => {
+    initAtelierBookingDialog();
+    initAtelierTariffTabs();
+  });
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initOverlays);

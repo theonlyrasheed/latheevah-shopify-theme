@@ -330,6 +330,10 @@ body {
   transform: scaleX(1);
 }
 
+.lth-nav__item.is-suppressed:hover::after {
+  transform: scaleX(0);
+}
+
 .lth-nav__link {
   position: relative;
   display: inline-flex;

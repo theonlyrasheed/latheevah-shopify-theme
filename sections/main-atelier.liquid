@@ -1,469 +1,466 @@
-<!-- ATELIER REBUILD: hero · marquee · numbers · process · services · wide band -->
 {%- liquid
-  assign metric_blocks = section.blocks | where: 'type', 'metric'
-  assign step_blocks = section.blocks | where: 'type', 'process_step'
-  assign service_blocks = section.blocks | where: 'type', 'service_card'
   assign tariff_blocks = section.blocks | where: 'type', 'tariff_row'
-  assign primary_url = section.settings.primary_cta_url | default: '#atelierBook'
-  assign secondary_url = section.settings.secondary_cta_url | default: '#atelierProcess'
-  assign marquee_raw = section.settings.marquee_items | default: 'Hemming, Sleeve Shortening, Taking In, Abaya Resizing, Cuff Finishing, Hijab Hems, Bespoke Commissions, Lining Repairs'
-  assign marquee_list = marquee_raw | split: ','
-  assign seal_text = section.settings.seal_text | default: 'ATELIER · BRADFORD · ALTERATIONS · BESPOKE · '
-  assign engraving_src = 'lth-salon-engraving-gold.webp' | asset_url
-  if settings.salon_engraving_image != blank
-    assign engraving_src = settings.salon_engraving_image | image_url: width: 1280
+  assign cal_url = section.settings.cal_booking_url | strip
+  assign studio_address = section.settings.studio_address | default: '54 Darley Street, Suite E, Bradford, BD1 3HN'
+  assign studio_hours = section.settings.studio_hours | default: 'Monday – Friday, 09:00 – 17:00 GMT'
+  assign studio_turnaround = section.settings.studio_turnaround | default: '5–7 working days'
+  assign studio_email = section.settings.studio_email | default: 'hello@latheevah.com'
+  assign studio_phone = section.settings.studio_phone | default: '0333 220 2440'
+
+  assign seen_cats = '|'
+  assign cat_csv = ''
+  if tariff_blocks.size > 0
+    for block in tariff_blocks
+      assign cat_val = block.settings.category | strip | default: 'Abayas'
+      assign marker = '|' | append: cat_val | append: '|'
+      unless seen_cats contains marker
+        assign seen_cats = seen_cats | append: cat_val | append: '|'
+        if cat_csv == blank
+          assign cat_csv = cat_val
+        else
+          assign cat_csv = cat_csv | append: '||' | append: cat_val
+        endif
+      endunless
+    endfor
   endif
+  if cat_csv == blank
+    assign cat_csv = 'Abayas||Trousers||Blazers & Tops||Hijabs & Repairs'
+  endif
+  assign tariff_cats = cat_csv | split: '||'
+  assign first_tariff_cat = tariff_cats | first
 -%}
-<section class="lth-at-hero">
-  {%- if section.settings.show_engraving -%}
-    <img
-      class="lth-at-hero__engraving"
-      src="{{ engraving_src }}"
-      alt=""
-      width="1280"
-      height="690"
-      aria-hidden="true"
-    />
-  {%- endif -%}
-  <div class="lth-container lth-at-hero__grid">
-    <div class="lth-at-hero__copy">
-      <p class="t-eyebrow t-eyebrow--on-dark" data-hero>{{ section.settings.hero_eyebrow | default: 'Atelier by Latheevah · 54 Darley Street' }}</p>
-      <h1 class="lth-at-hero__title" data-split>{{ section.settings.hero_title | default: 'Made to fit.' }} <em>{{ section.settings.hero_title_italic | default: 'Finished by hand.' }}</em></h1>
-      <p class="lth-at-hero__lede" data-hero>{{ section.settings.hero_lede | default: 'A working Bradford tailoring room for Latheevah pieces and the wardrobe you already love. Quoted openly, returned in 5–7 working days.' }}</p>
-      <div class="lth-at-hero__cta" data-hero>
-        <a class="lth-btn lth-btn--gold" href="{{ primary_url }}"><span>{{ section.settings.primary_cta_label | default: 'Book an alteration' }}</span><svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg></a>
-        <a class="lth-editorial-link lth-editorial-link--light" href="{{ secondary_url }}">{{ section.settings.secondary_cta_label | default: 'How it works' }}</a>
+
+<!-- Band 1: Split Intro -->
+<section class="lth-at-intro">
+  <div class="lth-container lth-at-intro__grid">
+    <div class="lth-at-intro__copy">
+      <nav class="lth-crumb" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url | default: '/' }}">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ section.settings.breadcrumb_parent | default: 'Services' }}</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ section.settings.breadcrumb_current | default: 'Alterations' }}</span>
+      </nav>
+      <h1 class="lth-at-intro__title">{{ section.settings.intro_title | default: 'Alterations & Fittings' }}</h1>
+      <p class="lth-at-intro__lede">{{ section.settings.intro_lede | default: 'In-studio tailoring at our Bradford workroom for Latheevah garments — pinned to your exact proportion and quoted openly before we begin.' }}</p>
+      <div class="lth-at-intro__cta">
+        <button type="button" class="lth-btn lth-btn--primary" data-open-booking>
+          <span>{{ section.settings.book_cta_label | default: 'Book an appointment' }}</span>
+          <svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
+        </button>
+        <a class="lth-editorial-link" href="#atelierTariff">{{ section.settings.price_guide_label | default: 'View price guide' }}</a>
       </div>
     </div>
-    <div class="lth-at-hero__media">
-      <div class="lth-at-hero__frame" data-clip="reveal">
-        {%- if section.settings.hero_image != blank -%}
-          <img class="lth-at-parallax" data-parallax="0.08" src="{{ section.settings.hero_image | image_url: width: 1000 }}" alt="{{ section.settings.hero_image.alt | default: 'Latheevah Bradford Atelier workroom' | escape }}" width="{{ section.settings.hero_image.width | default: 895 }}" height="{{ section.settings.hero_image.height | default: 1120 }}" />
-        {%- else -%}
-          <img class="lth-at-parallax" data-parallax="0.08" src="{{ 'lth-atelier-workroom.webp' | asset_url }}" alt="Hands pinning black crepe in the Latheevah workroom" width="895" height="1120" />
-        {%- endif -%}
-      </div>
-      <svg class="lth-at-seal" viewBox="0 0 140 140" aria-hidden="true"><defs><path id="atSealPath" d="M70 70m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs><text><textPath href="#atSealPath">{{ seal_text }}</textPath></text><path class="lth-at-seal__n" d="M82 54L62 82M58 80l6 7M57 91l5-1M72 66l3 3"/></svg>
+    <div class="lth-at-intro__media">
+      {%- if section.settings.studio_image != blank -%}
+        <img
+          src="{{ section.settings.studio_image | image_url: width: 1000 }}"
+          alt="{{ section.settings.studio_image.alt | default: 'Latheevah Bradford studio workroom' | escape }}"
+          width="{{ section.settings.studio_image.width | default: 895 }}"
+          height="{{ section.settings.studio_image.height | default: 1120 }}"
+        />
+      {%- else -%}
+        <img
+          src="{{ 'lth-atelier-workroom.webp' | asset_url }}"
+          alt="Hands pinning black crepe in the Latheevah Bradford workroom"
+          width="895"
+          height="1120"
+        />
+      {%- endif -%}
     </div>
   </div>
 </section>
 
-<div class="lth-at-marquee" aria-hidden="true">
-  <div class="lth-at-marquee__track">
-    {%- for i in (1..2) -%}
-      {%- for item in marquee_list -%}
-        {%- assign label = item | strip -%}
-        {%- if label != blank -%}
-          <span>{{ label }}</span><i></i>
-        {%- endif -%}
-      {%- endfor -%}
-    {%- endfor -%}
-  </div>
-</div>
+<!-- Band 2: How It Works + Booking Card -->
+<section class="lth-at-how" id="atelierHow">
+  <div class="lth-container lth-at-how__grid">
+    <div class="lth-at-how__prose">
+      <h2 class="lth-at-how__title">{{ section.settings.how_heading | default: 'How it works' }}</h2>
+      <p>{{ section.settings.how_body_1 | default: 'Bring your garment to our Darley Street studio for in-studio pinning and consultation. Every alteration is quoted transparently before any thread is cut, with no hidden finishing charges.' }}</p>
+      <p>{{ section.settings.how_body_2 | default: 'Standard turnaround is 5–7 working days. Our seamstresses work carefully with Korean Nida crepe and heavyweight Ponte Roma, preserving original cuff trims, piping, and concealed finishes.' }}</p>
+    </div>
 
-<section class="lth-at-numbers">
-  <div class="lth-container lth-at-numbers__grid">
-    {%- if metric_blocks.size > 0 -%}
-      {%- for block in metric_blocks -%}
-        <div data-clip="up"{% unless forloop.first %} style="--i:{{ forloop.index0 }}"{% endunless %} {{ block.shopify_attributes }}>
-          <strong><span data-count="{{ block.settings.value | escape }}">0</span>{{ block.settings.suffix }}</strong>
-          <span>{{ block.settings.label }}</span>
+    <aside class="lth-at-card" aria-label="Studio appointment details">
+      <p class="t-eyebrow">{{ section.settings.booking_card_eyebrow | default: 'Bradford Studio' }}</p>
+      <h3 class="lth-at-card__title">{{ section.settings.booking_card_title | default: 'Alterations Appointments' }}</h3>
+      <dl class="lth-at-card__details">
+        <div class="lth-at-card__row">
+          <dt>Location</dt>
+          <dd>{{ studio_address }}</dd>
         </div>
-      {%- endfor -%}
-    {%- else -%}
-      <div data-clip="up"><strong><span data-count="7">0</span></strong><span>Working days at most</span></div>
-      <div data-clip="up" style="--i:1"><strong><span data-count="40">0</span>+</strong><span>Services priced openly</span></div>
-      <div data-clip="up" style="--i:2"><strong><span data-count="100">0</span>%</strong><span>Quoted before we begin</span></div>
-    {%- endif -%}
+        <div class="lth-at-card__row">
+          <dt>Opening Hours</dt>
+          <dd>{{ studio_hours }}</dd>
+        </div>
+        <div class="lth-at-card__row">
+          <dt>Turnaround</dt>
+          <dd>{{ studio_turnaround }}</dd>
+        </div>
+      </dl>
+      <button type="button" class="lth-btn lth-btn--primary lth-btn--full" data-open-booking>
+        <span>{{ section.settings.book_cta_label | default: 'Book an appointment' }}</span>
+        <svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
+      </button>
+    </aside>
   </div>
 </section>
 
-<section class="lth-at-process" id="atelierProcess">
-  <div class="lth-container lth-at-process__grid">
-    <div class="lth-at-process__head">
-      <p class="t-eyebrow">{{ section.settings.process_eyebrow | default: 'The Workroom Method' }}</p>
-      <h2 class="lth-at-h2" data-split>{{ section.settings.process_heading | default: 'Four calm steps from request to return.' }}</h2>
-      <p class="t-serif" data-clip="up">{{ section.settings.process_lede | default: 'No call-centre, no guesswork — one small team that handles your garment from the first message to the parcel.' }}</p>
-    </div>
-    <ol class="lth-at-steps">
-      <span class="lth-at-steps__rail"><span data-lineprog></span></span>
-      {%- if step_blocks.size > 0 -%}
-        {%- for block in step_blocks -%}
-          <li class="lth-at-step" data-clip="up" {{ block.shopify_attributes }}>
-            <span class="lth-at-step__no">{{ block.settings.number }}</span>
-            <div>
-              <h3>{{ block.settings.title }}</h3>
-              <p>{{ block.settings.description }}</p>
-            </div>
-            {%- case block.settings.icon -%}
-              {%- when 'tag' -%}
-                <svg class="lth-icon lth-at-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5V4h8.5l9 9-8.5 8.5-9-9zM8 8.5h.01"/></svg>
-              {%- when 'needle' -%}
-                <svg class="lth-icon lth-at-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3L8 15M5 14l5 5M4 20l4-1M14 8l2 2"/></svg>
-              {%- when 'parcel' -%}
-                <svg class="lth-icon lth-at-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/></svg>
-              {%- else -%}
-                <svg class="lth-icon lth-at-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>
-            {%- endcase -%}
-          </li>
-        {%- endfor -%}
-      {%- else -%}
-        <li class="lth-at-step" data-clip="up"><span class="lth-at-step__no">01</span><div><h3>Consult</h3><p>Tell us what you would like changed. Share photos and notes — a person from the workroom replies within one working day.</p></div><svg class="lth-icon lth-at-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></li>
-        <li class="lth-at-step" data-clip="up"><span class="lth-at-step__no">02</span><div><h3>Quote</h3><p>A clear price from the tariff below, agreed before any thread is cut. No surprises at collection.</p></div><svg class="lth-icon lth-at-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5V4h8.5l9 9-8.5 8.5-9-9zM8 8.5h.01"/></svg></li>
-        <li class="lth-at-step" data-clip="up"><span class="lth-at-step__no">03</span><div><h3>Craft</h3><p>Pinned, cut and finished by hand at Darley Street, with original trims, piping and linings preserved.</p></div><svg class="lth-icon lth-at-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3L8 15M5 14l5 5M4 20l4-1M14 8l2 2"/></svg></li>
-        <li class="lth-at-step" data-clip="up"><span class="lth-at-step__no">04</span><div><h3>Return</h3><p>Pressed, wrapped and sent tracked Royal Mail, finished in 5–7 working days.</p></div><svg class="lth-icon lth-at-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/></svg></li>
-      {%- endif -%}
-    </ol>
-  </div>
-</section>
-
-<section class="lth-at-services">
+<!-- Band 3: Compact Price Guide -->
+<section class="lth-at-tariff" id="atelierTariff">
   <div class="lth-container">
-    <div class="lth-at-services__head">
-      <p class="t-eyebrow">{{ section.settings.services_eyebrow | default: 'What we do' }}</p>
-      <h2 class="lth-at-h2" data-split>{{ section.settings.services_heading | default: 'The services, in plain view.' }}</h2>
-    </div>
-    <div class="lth-at-services__grid">
-      {%- if service_blocks.size > 0 -%}
-        {%- for block in service_blocks -%}
-          <article class="lth-at-svc" data-clip="up" style="--i:{{ forloop.index0 }}" {{ block.shopify_attributes }}>
-            {%- case block.settings.icon -%}
-              {%- when 'shirt' -%}
-                <svg class="lth-icon lth-at-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l-5 5 3 3 2-2v12h8V9l2 2 3-3-5-5c-1 2-5 2-8 0z"/></svg>
-              {%- when 'arrows' -%}
-                <svg class="lth-icon lth-at-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>
-              {%- when 'abaya' -%}
-                <svg class="lth-icon lth-at-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l2 5-2 13H9L7 8zM12 3v18"/></svg>
-              {%- when 'hijab' -%}
-                <svg class="lth-icon lth-at-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-4 0-7 3-7 7 0 4 2 7 2 11h10c0-4 2-7 2-11 0-4-3-7-7-7zM9 10c1.5 2 4.5 2 6 0"/></svg>
-              {%- when 'star' -%}
-                <svg class="lth-icon lth-at-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>
-              {%- else -%}
-                <svg class="lth-icon lth-at-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15L15 3l6 6L9 21zM7 13l2 2M10 10l2 2M13 7l2 2"/></svg>
-            {%- endcase -%}
-            <h3>{{ block.settings.title }}</h3>
-            <p>{{ block.settings.description }}</p>
-          </article>
-        {%- endfor -%}
-      {%- else -%}
-        <article class="lth-at-svc" data-clip="up" style="--i:0"><svg class="lth-icon lth-at-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15L15 3l6 6L9 21zM7 13l2 2M10 10l2 2M13 7l2 2"/></svg><h3>Hems &amp; Lengths</h3><p>Trousers, abayas, skirts and dresses finished to your exact length.</p></article>
-        <article class="lth-at-svc" data-clip="up" style="--i:1"><svg class="lth-icon lth-at-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l-5 5 3 3 2-2v12h8V9l2 2 3-3-5-5c-1 2-5 2-8 0z"/></svg><h3>Sleeves &amp; Cuffs</h3><p>Shortened, tapered or re-finished with the original cuff detail kept.</p></article>
-        <article class="lth-at-svc" data-clip="up" style="--i:2"><svg class="lth-icon lth-at-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><h3>Taking In &amp; Out</h3><p>Waist, seams and side panels reshaped for a quiet, true fit.</p></article>
-        <article class="lth-at-svc" data-clip="up" style="--i:3"><svg class="lth-icon lth-at-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l2 5-2 13H9L7 8zM12 3v18"/></svg><h3>Abaya Resizing</h3><p>Width, shoulder and front-opening adjustments on Nida crepe and more.</p></article>
-        <article class="lth-at-svc" data-clip="up" style="--i:4"><svg class="lth-icon lth-at-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-4 0-7 3-7 7 0 4 2 7 2 11h10c0-4 2-7 2-11 0-4-3-7-7-7zM9 10c1.5 2 4.5 2 6 0"/></svg><h3>Hijab Finishing</h3><p>Rolled edges, re-hemmed modal and neat corner finishes.</p></article>
-        <article class="lth-at-svc" data-clip="up" style="--i:5"><svg class="lth-icon lth-at-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg><h3>Bespoke Commissions</h3><p>One-off pieces drawn, cut and fitted in the workroom.</p></article>
-      {%- endif -%}
-    </div>
-  </div>
-</section>
+    <div class="lth-at-tariff__grid">
+      <div class="lth-at-tariff__head">
+        <p class="t-eyebrow">{{ section.settings.tariff_eyebrow | default: 'Starting Rates' }}</p>
+        <h2 class="lth-at-tariff__title">{{ section.settings.tariff_heading | default: 'Alterations Price Guide' }}</h2>
+        <p class="lth-at-tariff__note">{{ section.settings.tariff_note | default: 'All garments are pinned and quoted before work begins.' }}</p>
+      </div>
 
-<section class="lth-at-band">
-  {%- if section.settings.band_image != blank -%}
-    <img class="lth-at-parallax" data-parallax="0.12" src="{{ section.settings.band_image | image_url: width: 1600 }}" alt="" width="{{ section.settings.band_image.width | default: 1344 }}" height="{{ section.settings.band_image.height | default: 756 }}" />
-  {%- else -%}
-    <img class="lth-at-parallax" data-parallax="0.12" src="{{ 'lth-atelier-wide.webp' | asset_url }}" alt="" width="1344" height="756" />
-  {%- endif -%}
-  <div class="lth-at-band__veil"></div>
-  <blockquote class="lth-at-band__quote" data-split>{{ section.settings.band_quote | default: 'Every garment leaves the workroom the way it should have arrived — fitted to you.' }}</blockquote>
-</section>
+      <div class="lth-at-tariff__ledger">
+        <div class="lth-filter-group lth-atelier-tariff__tabs" id="atelierTabs" role="tablist" aria-label="Alterations categories">
+          {%- for cat in tariff_cats -%}
+            <button
+              type="button"
+              id="atelierTab-{{ forloop.index0 }}"
+              class="lth-filter-tab{% if forloop.first %} is-active{% endif %}"
+              role="tab"
+              tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              aria-controls="atelierTariffTable"
+              data-tariff-tab="{{ cat | escape }}"
+            >{{ cat }}</button>
+          {%- endfor -%}
+        </div>
 
-<section class="lth-container" id="atelierBook">
-  <div class="lth-split-layout">
-    <div>
-      <p class="t-eyebrow">{{ section.settings.tariff_eyebrow | default: 'UK Alterations Tariff' }}</p>
-      <h2 class="t-display lth-atelier-tariff__title">{{ section.settings.tariff_heading | default: 'Studio Price List' }}</h2>
-      <div class="lth-filter-group lth-atelier-tariff__tabs" id="atelierTabs"></div>
-      <div id="atelierTariffTable" class="lth-atelier-tariff__table">
-        {%- if tariff_blocks.size > 0 -%}
-          {%- for block in tariff_blocks -%}
-            <div class="lth-atelier-tariff__row" data-tariff-cat="{{ block.settings.category | escape }}" {{ block.shopify_attributes }}>
-              <span class="t-serif lth-atelier-tariff__name">{{ block.settings.service }}</span>
-              <div class="lth-atelier-tariff__meta">
+        <div id="atelierTariffTable" class="lth-atelier-tariff__table" role="tabpanel" aria-labelledby="atelierTab-0">
+          {%- if tariff_blocks.size > 0 -%}
+            {%- for block in tariff_blocks -%}
+              {%- assign row_cat = block.settings.category | strip | default: 'Abayas' -%}
+              <div class="lth-atelier-tariff__row" data-tariff-cat="{{ row_cat | escape }}"{% if row_cat != first_tariff_cat %} hidden{% endif %} {{ block.shopify_attributes }}>
+                <span class="t-serif lth-atelier-tariff__name">{{ block.settings.service }}</span>
                 <span class="lth-atelier-tariff__price">{{ block.settings.price }}</span>
               </div>
+            {%- endfor -%}
+          {%- else -%}
+            <div class="lth-atelier-tariff__row" data-tariff-cat="Abayas">
+              <span class="t-serif lth-atelier-tariff__name">Standard Abaya Hemming</span>
+              <span class="lth-atelier-tariff__price">from £25</span>
             </div>
-          {%- endfor -%}
-        {%- endif -%}
-      </div>
-    </div>
+            <div class="lth-atelier-tariff__row" data-tariff-cat="Abayas">
+              <span class="t-serif lth-atelier-tariff__name">Lined or Piped Hem</span>
+              <span class="lth-atelier-tariff__price">from £32</span>
+            </div>
+            <div class="lth-atelier-tariff__row" data-tariff-cat="Abayas">
+              <span class="t-serif lth-atelier-tariff__name">Sleeve Shortening (Original Cuff Preserved)</span>
+              <span class="lth-atelier-tariff__price">from £22</span>
+            </div>
+            <div class="lth-atelier-tariff__row" data-tariff-cat="Abayas">
+              <span class="t-serif lth-atelier-tariff__name">Side Seam &amp; Width Adjustment</span>
+              <span class="lth-atelier-tariff__price">from £40</span>
+            </div>
 
-    <div class="lth-form-card">
-      <p class="t-eyebrow">{{ section.settings.form_eyebrow | default: 'Bespoke Intake' }}</p>
-      <h3 class="t-display lth-form-card__title">{{ section.settings.form_heading | default: 'Request an Alteration' }}</h3>
-      <form id="atelierForm">
-        <div class="lth-form-field">
-          <label class="t-label" for="atCat">{{ section.settings.cat_label | default: 'Garment Category' }}</label>
-          <select id="atCat" class="lth-form-input"></select>
+            <div class="lth-atelier-tariff__row" data-tariff-cat="Trousers" hidden>
+              <span class="t-serif lth-atelier-tariff__name">Blind Stitch Hem</span>
+              <span class="lth-atelier-tariff__price">from £18</span>
+            </div>
+            <div class="lth-atelier-tariff__row" data-tariff-cat="Trousers" hidden>
+              <span class="t-serif lth-atelier-tariff__name">Turn-Up or Cuff Hem</span>
+              <span class="lth-atelier-tariff__price">from £24</span>
+            </div>
+            <div class="lth-atelier-tariff__row" data-tariff-cat="Trousers" hidden>
+              <span class="t-serif lth-atelier-tariff__name">Waistband Take In / Let Out</span>
+              <span class="lth-atelier-tariff__price">from £28</span>
+            </div>
+            <div class="lth-atelier-tariff__row" data-tariff-cat="Trousers" hidden>
+              <span class="t-serif lth-atelier-tariff__name">Wide-to-Tapered Leg Restructure</span>
+              <span class="lth-atelier-tariff__price">from £42</span>
+            </div>
+
+            <div class="lth-atelier-tariff__row" data-tariff-cat="Blazers &amp; Tops" hidden>
+              <span class="t-serif lth-atelier-tariff__name">Blazer Sleeve Shortening from Cuff</span>
+              <span class="lth-atelier-tariff__price">from £38</span>
+            </div>
+            <div class="lth-atelier-tariff__row" data-tariff-cat="Blazers &amp; Tops" hidden>
+              <span class="t-serif lth-atelier-tariff__name">Shoulder &amp; Collar Reshaping</span>
+              <span class="lth-atelier-tariff__price">from £65</span>
+            </div>
+            <div class="lth-atelier-tariff__row" data-tariff-cat="Blazers &amp; Tops" hidden>
+              <span class="t-serif lth-atelier-tariff__name">Side Seam Taking In</span>
+              <span class="lth-atelier-tariff__price">from £32</span>
+            </div>
+            <div class="lth-atelier-tariff__row" data-tariff-cat="Blazers &amp; Tops" hidden>
+              <span class="t-serif lth-atelier-tariff__name">Full Satin Relining</span>
+              <span class="lth-atelier-tariff__price">from £165</span>
+            </div>
+
+            <div class="lth-atelier-tariff__row" data-tariff-cat="Hijabs &amp; Repairs" hidden>
+              <span class="t-serif lth-atelier-tariff__name">Modal Hijab Re-Hemming &amp; Rolled Edges</span>
+              <span class="lth-atelier-tariff__price">from £15</span>
+            </div>
+            <div class="lth-atelier-tariff__row" data-tariff-cat="Hijabs &amp; Repairs" hidden>
+              <span class="t-serif lth-atelier-tariff__name">Concealed Zip Replacement</span>
+              <span class="lth-atelier-tariff__price">from £28</span>
+            </div>
+            <div class="lth-atelier-tariff__row" data-tariff-cat="Hijabs &amp; Repairs" hidden>
+              <span class="t-serif lth-atelier-tariff__name">Neckline or Sleeve Coverage Panel</span>
+              <span class="lth-atelier-tariff__price">from £45</span>
+            </div>
+            <div class="lth-atelier-tariff__row" data-tariff-cat="Hijabs &amp; Repairs" hidden>
+              <span class="t-serif lth-atelier-tariff__name">Small Seam &amp; Lining Repair</span>
+              <span class="lth-atelier-tariff__price">from £18</span>
+            </div>
+          {%- endif -%}
         </div>
-        <div class="lth-form-field">
-          <label class="t-label" for="atSvc">{{ section.settings.svc_label | default: 'Specific Service' }}</label>
-          <select id="atSvc" class="lth-form-input"></select>
-        </div>
-        <div class="lth-form-field">
-          <label class="t-label" for="atNotes">{{ section.settings.notes_label | default: 'Measurement & Fit Notes' }}</label>
-          <textarea id="atNotes" rows="4" class="lth-form-input" placeholder="{{ section.settings.notes_placeholder | default: 'E.g. Shorten abaya to 54 inches; preserve original cuff trim...' | escape }}"></textarea>
-        </div>
-        <button type="submit" class="lth-btn lth-btn--primary lth-btn--full" id="atSubmitBtn">
-          {{ section.settings.submit_label | default: 'Add Alteration to Bag' }}
-        </button>
-      </form>
+      </div>
     </div>
   </div>
 </section>
+
+<!-- Native <dialog> Booking Modal (Cal.com lazy embed + studio fallback) -->
+<dialog
+  class="lth-booking-dialog"
+  id="atelierBookingDialog"
+  closedby="any"
+  aria-labelledby="atelierBookingTitle"
+  data-booking-url="{{ cal_url | escape }}"
+>
+  <div class="lth-booking-dialog__head">
+    <h1 class="lth-booking-dialog__title" id="atelierBookingTitle">{{ section.settings.dialog_title | default: 'Book an Alteration Fitting' }}</h1>
+    <form method="dialog">
+      <button type="submit" class="lth-drawer__close" aria-label="Close booking dialog" autofocus>
+        <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>
+      </button>
+    </form>
+  </div>
+  <div class="lth-booking-dialog__body">
+    <div class="lth-booking-dialog__frame-wrap" data-booking-frame-wrap hidden></div>
+    <div class="lth-booking-dialog__fallback" data-booking-fallback>
+      <p class="t-eyebrow">Bradford Studio</p>
+      <h2 class="lth-booking-dialog__fallback-title">{{ section.settings.fallback_heading | default: 'Arrange your fitting directly' }}</h2>
+      <p class="lth-booking-dialog__fallback-copy">{{ section.settings.fallback_copy | default: 'Online scheduling is currently unavailable. Please contact our Bradford workroom to book an in-studio fitting.' }}</p>
+      <dl class="lth-at-card__details">
+        <div class="lth-at-card__row">
+          <dt>Email</dt>
+          <dd><a class="lth-link-gold" href="mailto:{{ studio_email | escape }}">{{ studio_email }}</a></dd>
+        </div>
+        <div class="lth-at-card__row">
+          <dt>Phone</dt>
+          <dd><a href="tel:{{ studio_phone | remove: ' ' | escape }}">{{ studio_phone }}</a></dd>
+        </div>
+        <div class="lth-at-card__row">
+          <dt>Studio</dt>
+          <dd>{{ studio_address }}</dd>
+        </div>
+        <div class="lth-at-card__row">
+          <dt>Opening Hours</dt>
+          <dd>{{ studio_hours }}</dd>
+        </div>
+      </dl>
+    </div>
+    <a
+      class="lth-booking-dialog__ext"
+      data-booking-ext
+      target="_blank"
+      rel="noopener noreferrer"
+      hidden
+    >
+      <span>{{ section.settings.external_link_label | default: 'Open booking page in a new tab' }}</span>
+      <svg class="lth-icon lth-icon--sm" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3L4 12"/></svg>
+    </a>
+  </div>
+</dialog>
 
 {% schema %}
 {
-  "name": "Atelier Tailoring Page",
+  "name": "Alterations & Fittings",
   "settings": [
     {
       "type": "header",
-      "content": "Hero"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_engraving",
-      "label": "Show Engraving Background",
-      "default": true
+      "content": "Intro"
     },
     {
       "type": "text",
-      "id": "hero_eyebrow",
-      "label": "Hero Eyebrow",
-      "default": "Atelier by Latheevah · 54 Darley Street"
+      "id": "breadcrumb_parent",
+      "label": "Breadcrumb Parent",
+      "default": "Services"
     },
     {
       "type": "text",
-      "id": "hero_title",
-      "label": "Hero Title",
-      "default": "Made to fit."
+      "id": "breadcrumb_current",
+      "label": "Breadcrumb Current",
+      "default": "Alterations"
     },
     {
       "type": "text",
-      "id": "hero_title_italic",
-      "label": "Hero Title Italic",
-      "default": "Finished by hand."
+      "id": "intro_title",
+      "label": "Heading",
+      "default": "Alterations & Fittings"
     },
     {
       "type": "textarea",
-      "id": "hero_lede",
-      "label": "Hero Lede",
-      "default": "A working Bradford tailoring room for Latheevah pieces and the wardrobe you already love. Quoted openly, returned in 5–7 working days."
+      "id": "intro_lede",
+      "label": "Intro Copy",
+      "default": "In-studio tailoring at our Bradford workroom for Latheevah garments — pinned to your exact proportion and quoted openly before we begin."
     },
     {
       "type": "text",
-      "id": "primary_cta_label",
-      "label": "Primary CTA Label",
-      "default": "Book an alteration"
-    },
-    {
-      "type": "url",
-      "id": "primary_cta_url",
-      "label": "Primary CTA URL"
+      "id": "book_cta_label",
+      "label": "Booking Button Label",
+      "default": "Book an appointment"
     },
     {
       "type": "text",
-      "id": "secondary_cta_label",
-      "label": "Secondary CTA Label",
+      "id": "price_guide_label",
+      "label": "Price Guide Link Label",
+      "default": "View price guide"
+    },
+    {
+      "type": "image_picker",
+      "id": "studio_image",
+      "label": "Studio Photo (4:5)"
+    },
+    {
+      "type": "header",
+      "content": "How It Works & Booking"
+    },
+    {
+      "type": "text",
+      "id": "how_heading",
+      "label": "Section Heading",
       "default": "How it works"
     },
     {
+      "type": "textarea",
+      "id": "how_body_1",
+      "label": "Paragraph 1",
+      "default": "Bring your garment to our Darley Street studio for in-studio pinning and consultation. Every alteration is quoted transparently before any thread is cut, with no hidden finishing charges."
+    },
+    {
+      "type": "textarea",
+      "id": "how_body_2",
+      "label": "Paragraph 2",
+      "default": "Standard turnaround is 5–7 working days. Our seamstresses work carefully with Korean Nida crepe and heavyweight Ponte Roma, preserving original cuff trims, piping, and concealed finishes."
+    },
+    {
       "type": "url",
-      "id": "secondary_cta_url",
-      "label": "Secondary CTA URL"
-    },
-    {
-      "type": "image_picker",
-      "id": "hero_image",
-      "label": "Hero Workroom Photo"
+      "id": "cal_booking_url",
+      "label": "Cal.com Booking URL (HTTPS)"
     },
     {
       "type": "text",
-      "id": "seal_text",
-      "label": "Rotating Seal Text",
-      "default": "ATELIER · BRADFORD · ALTERATIONS · BESPOKE · "
+      "id": "booking_card_eyebrow",
+      "label": "Booking Card Eyebrow",
+      "default": "Bradford Studio"
+    },
+    {
+      "type": "text",
+      "id": "booking_card_title",
+      "label": "Booking Card Title",
+      "default": "Alterations Appointments"
+    },
+    {
+      "type": "text",
+      "id": "studio_address",
+      "label": "Studio Address",
+      "default": "54 Darley Street, Suite E, Bradford, BD1 3HN"
+    },
+    {
+      "type": "text",
+      "id": "studio_hours",
+      "label": "Opening Hours",
+      "default": "Monday – Friday, 09:00 – 17:00 GMT"
+    },
+    {
+      "type": "text",
+      "id": "studio_turnaround",
+      "label": "Turnaround",
+      "default": "5–7 working days"
+    },
+    {
+      "type": "text",
+      "id": "studio_email",
+      "label": "Studio Email",
+      "default": "hello@latheevah.com"
+    },
+    {
+      "type": "text",
+      "id": "studio_phone",
+      "label": "Studio Phone",
+      "default": "0333 220 2440"
     },
     {
       "type": "header",
-      "content": "Marquee"
-    },
-    {
-      "type": "text",
-      "id": "marquee_items",
-      "label": "Marquee Items (comma-separated)",
-      "default": "Hemming, Sleeve Shortening, Taking In, Abaya Resizing, Cuff Finishing, Hijab Hems, Bespoke Commissions, Lining Repairs"
-    },
-    {
-      "type": "header",
-      "content": "Process Section"
-    },
-    {
-      "type": "text",
-      "id": "process_eyebrow",
-      "label": "Process Eyebrow",
-      "default": "The Workroom Method"
-    },
-    {
-      "type": "text",
-      "id": "process_heading",
-      "label": "Process Heading",
-      "default": "Four calm steps from request to return."
-    },
-    {
-      "type": "textarea",
-      "id": "process_lede",
-      "label": "Process Lede",
-      "default": "No call-centre, no guesswork — one small team that handles your garment from the first message to the parcel."
-    },
-    {
-      "type": "header",
-      "content": "Services Section"
-    },
-    {
-      "type": "text",
-      "id": "services_eyebrow",
-      "label": "Services Eyebrow",
-      "default": "What we do"
-    },
-    {
-      "type": "text",
-      "id": "services_heading",
-      "label": "Services Heading",
-      "default": "The services, in plain view."
-    },
-    {
-      "type": "header",
-      "content": "Quote Band"
-    },
-    {
-      "type": "image_picker",
-      "id": "band_image",
-      "label": "Wide Band Photo"
-    },
-    {
-      "type": "textarea",
-      "id": "band_quote",
-      "label": "Band Quote",
-      "default": "Every garment leaves the workroom the way it should have arrived — fitted to you."
-    },
-    {
-      "type": "header",
-      "content": "Tariff & Intake Form"
+      "content": "Price Guide"
     },
     {
       "type": "text",
       "id": "tariff_eyebrow",
-      "label": "Tariff Eyebrow",
-      "default": "UK Alterations Tariff"
+      "label": "Eyebrow",
+      "default": "Starting Rates"
     },
     {
       "type": "text",
       "id": "tariff_heading",
-      "label": "Tariff Heading",
-      "default": "Studio Price List"
+      "label": "Heading",
+      "default": "Alterations Price Guide"
     },
     {
       "type": "text",
-      "id": "form_eyebrow",
-      "label": "Form Eyebrow",
-      "default": "Bespoke Intake"
+      "id": "tariff_note",
+      "label": "Note",
+      "default": "All garments are pinned and quoted before work begins."
+    },
+    {
+      "type": "header",
+      "content": "Booking Dialog"
     },
     {
       "type": "text",
-      "id": "form_heading",
-      "label": "Form Heading",
-      "default": "Request an Alteration"
+      "id": "dialog_title",
+      "label": "Dialog Title",
+      "default": "Book an Alteration Fitting"
     },
     {
       "type": "text",
-      "id": "cat_label",
-      "label": "Category Field Label",
-      "default": "Garment Category"
+      "id": "fallback_heading",
+      "label": "Fallback Heading",
+      "default": "Arrange your fitting directly"
+    },
+    {
+      "type": "textarea",
+      "id": "fallback_copy",
+      "label": "Fallback Copy",
+      "default": "Online scheduling is currently unavailable. Please contact our Bradford workroom to book an in-studio fitting."
     },
     {
       "type": "text",
-      "id": "svc_label",
-      "label": "Service Field Label",
-      "default": "Specific Service"
-    },
-    {
-      "type": "text",
-      "id": "notes_label",
-      "label": "Notes Field Label",
-      "default": "Measurement & Fit Notes"
-    },
-    {
-      "type": "text",
-      "id": "notes_placeholder",
-      "label": "Notes Placeholder",
-      "default": "E.g. Shorten abaya to 54 inches; preserve original cuff trim..."
-    },
-    {
-      "type": "text",
-      "id": "submit_label",
-      "label": "Submit Button Label",
-      "default": "Add Alteration to Bag"
+      "id": "external_link_label",
+      "label": "External Link Label",
+      "default": "Open booking page in a new tab"
     }
   ],
   "blocks": [
     {
-      "type": "metric",
-      "name": "Atelier Metric",
-      "settings": [
-        { "type": "text", "id": "value", "label": "Numeric Value", "default": "7" },
-        { "type": "text", "id": "suffix", "label": "Suffix (+ or %)" },
-        { "type": "text", "id": "label", "label": "Label", "default": "Working days at most" }
-      ]
-    },
-    {
-      "type": "process_step",
-      "name": "Process Step",
-      "settings": [
-        { "type": "text", "id": "number", "label": "Step Number", "default": "01" },
-        { "type": "text", "id": "title", "label": "Title", "default": "Consult" },
-        { "type": "textarea", "id": "description", "label": "Description" },
-        {
-          "type": "select",
-          "id": "icon",
-          "label": "Icon",
-          "default": "mail",
-          "options": [
-            { "value": "mail", "label": "Mail" },
-            { "value": "tag", "label": "Tag" },
-            { "value": "needle", "label": "Needle" },
-            { "value": "parcel", "label": "Parcel" }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "service_card",
-      "name": "Service Card",
-      "settings": [
-        { "type": "text", "id": "title", "label": "Title", "default": "Hems & Lengths" },
-        { "type": "textarea", "id": "description", "label": "Description" },
-        {
-          "type": "select",
-          "id": "icon",
-          "label": "Icon",
-          "default": "ruler",
-          "options": [
-            { "value": "ruler", "label": "Ruler" },
-            { "value": "shirt", "label": "Shirt" },
-            { "value": "arrows", "label": "Arrows" },
-            { "value": "abaya", "label": "Abaya" },
-            { "value": "hijab", "label": "Hijab" },
-            { "value": "star", "label": "Star" }
-          ]
-        }
-      ]
-    },
-    {
       "type": "tariff_row",
       "name": "Tariff Row",
       "settings": [
-        { "type": "text", "id": "category", "label": "Category", "default": "Abayas" },
-        { "type": "text", "id": "service", "label": "Service Name", "default": "Standard Abaya Hemming" },
-        { "type": "text", "id": "price", "label": "Price Label", "default": "£25.00" }
+        {
+          "type": "text",
+          "id": "category",
+          "label": "Category",
+          "default": "Abayas"
+        },
+        {
+          "type": "text",
+          "id": "service",
+          "label": "Service Name",
+          "default": "Standard Abaya Hemming"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Starting Rate",
+          "default": "from £25"
+        }
       ]
     }
   ]
