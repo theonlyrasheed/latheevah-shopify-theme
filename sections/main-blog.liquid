@@ -4,7 +4,40 @@
   assign all_label = section.settings.all_label | default: 'All'
   assign read_more_label = section.settings.read_more_label | default: 'Read More'
   assign fallback_eyebrow = section.settings.fallback_eyebrow | default: 'The Edit'
+  assign per_page = section.settings.articles_per_page | default: 12
 -%}
+{%- capture tag_links -%}
+  {%- if section.settings.featured_tags != blank -%}
+    {%- assign raw_tags = section.settings.featured_tags | split: ',' -%}
+  {%- else -%}
+    {%- assign raw_tags = blog.all_tags -%}
+  {%- endif -%}
+  {%- for raw_tag in raw_tags -%}
+    {%- assign tag_name = raw_tag | strip -%}
+    {%- if tag_name != blank -%}
+      {%- assign tag_handle = tag_name | handleize -%}
+      {%- assign tag_is_active = false -%}
+      {%- if current_tags contains tag_name -%}
+        {%- assign tag_is_active = true -%}
+      {%- elsif current_tags != blank -%}
+        {%- assign tag_name_down = tag_name | downcase -%}
+        {%- for active_tag in current_tags -%}
+          {%- assign active_tag_down = active_tag | downcase -%}
+          {%- assign active_tag_handle = active_tag | handleize -%}
+          {%- if active_tag_down == tag_name_down -%}
+            {%- assign tag_is_active = true -%}
+            {%- break -%}
+          {%- elsif tag_handle != blank and active_tag_handle == tag_handle -%}
+            {%- assign tag_is_active = true -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+      <a href="{{ blog_url }}/tagged/{{ tag_handle }}" class="lth-edit-tag{% if tag_is_active %} is-active{% endif %}">{{ tag_name | escape }}</a>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign tag_links = tag_links | strip -%}
 <section class="lth-plp-head">
   <div class="lth-container">
     <nav class="lth-crumb lth-crumb--center" aria-label="Breadcrumb">
@@ -13,48 +46,68 @@
       <span>{{ blog.title | default: 'The Edit' }}</span>
     </nav>
     <h1 class="lth-plp-head__title t-display">{{ blog.title | default: 'The Edit' }}</h1>
-    <p class="lth-plp-head__lede t-serif">{{ section.settings.lede | default: 'Conversations with Latheevah women, textile notes from Bradford, and calm styling guides for real life.' }}</p>
-    <div class="lth-edit-tags" id="editTagBar">
-      <a href="{{ blog_url }}" class="lth-edit-tag{% if current_tags == blank %} is-active{% endif %}">{{ all_label }}</a>
-      {%- if section.settings.featured_tags != blank -%}
-        {%- assign tag_list = section.settings.featured_tags | split: ',' -%}
-        {%- for raw_tag in tag_list -%}
-          {%- assign tag_name = raw_tag | strip -%}
-          {%- if tag_name != blank -%}
-            <a href="{{ blog_url }}/tagged/{{ tag_name | handleize }}" class="lth-edit-tag{% if current_tags contains tag_name %} is-active{% endif %}">{{ tag_name }}</a>
-          {%- endif -%}
-        {%- endfor -%}
-      {%- elsif blog.all_tags.size > 0 -%}
-        {%- for tag_name in blog.all_tags -%}
-          <a href="{{ blog_url }}/tagged/{{ tag_name | handleize }}" class="lth-edit-tag{% if current_tags contains tag_name %} is-active{% endif %}">{{ tag_name }}</a>
-        {%- endfor -%}
-      {%- else -%}
-        <a href="{{ blog_url }}/tagged/latheevah-women" class="lth-edit-tag">Latheevah Women</a>
-        <a href="{{ blog_url }}/tagged/styling-notes" class="lth-edit-tag">Styling Notes</a>
-        <a href="{{ blog_url }}/tagged/textiles" class="lth-edit-tag">Textiles</a>
-      {%- endif -%}
-    </div>
+    <p class="lth-plp-head__lede t-serif">{{ section.settings.lede | default: 'Stories, styling notes, and fabric guides from Latheevah.' }}</p>
+    {%- if tag_links != blank -%}
+      <div class="lth-edit-tags" id="editTagBar">
+        <a href="{{ blog_url }}" class="lth-edit-tag{% if current_tags == blank %} is-active{% endif %}">{{ all_label }}</a>
+        {{ tag_links }}
+      </div>
+    {%- endif -%}
   </div>
 </section>
 
 <section class="lth-container" style="padding-bottom: var(--lth-section-space);">
-  <div class="lth-journal-grid lth-journal-grid--mag" id="journalGrid" data-server-rendered="true">
-    {% for article in blog.articles %}
-      <article class="lth-article-card">
-        <a href="{{ article.url }}" class="lth-article-card__img">
-          {% if article.image %}
-            <img src="{{ article.image | image_url: width: 900 }}" alt="{{ article.title | escape }}" width="{{ article.image.width | default: 900 }}" height="{{ article.image.height | default: 600 }}" loading="lazy">
+  {% paginate blog.articles by per_page %}
+    {% if blog.articles.size > 0 %}
+      <div class="lth-journal-grid lth-journal-grid--mag" id="journalGrid" data-server-rendered="true">
+        {% for article in blog.articles %}
+          <article class="lth-article-card">
+            <a href="{{ article.url }}" class="lth-article-card__img">
+              {% if article.image %}
+                <img src="{{ article.image | image_url: width: 900 }}" alt="{{ article.title | escape }}" width="{{ article.image.width | default: 900 }}" height="{{ article.image.height | default: 600 }}" loading="lazy">
+              {% endif %}
+            </a>
+            <div class="lth-article-card__body">
+              <span class="t-eyebrow">{{ article.tags.first | default: fallback_eyebrow }}</span>
+              <h2 class="lth-article-card__title"><a href="{{ article.url }}">{{ article.title }}</a></h2>
+              <p class="lth-article-card__excerpt">{{ article.excerpt_or_content | strip_html | truncate: 150 }}</p>
+              <a href="{{ article.url }}" class="lth-about__link">{{ read_more_label }}</a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+      {% if paginate.pages > 1 %}
+        {% assign current_page_str = paginate.current_page | append: '' %}
+        <nav class="lth-edit-tags" aria-label="Pagination">
+          {% if paginate.previous.url != blank %}
+            <a href="{{ paginate.previous.url }}" class="lth-edit-tag" rel="prev" aria-label="Previous page">Previous</a>
           {% endif %}
-        </a>
-        <div class="lth-article-card__body">
-          <span class="t-eyebrow">{{ article.tags.first | default: fallback_eyebrow }}</span>
-          <h2 class="lth-article-card__title"><a href="{{ article.url }}">{{ article.title }}</a></h2>
-          <p class="lth-article-card__excerpt">{{ article.excerpt_or_content | strip_html | truncate: 150 }}</p>
-          <a href="{{ article.url }}" class="lth-about__link">{{ read_more_label }}</a>
-        </div>
-      </article>
-    {% endfor %}
-  </div>
+          {% for part in paginate.parts %}
+            {% assign part_title_str = part.title | append: '' %}
+            {% if part.is_link %}
+              <a href="{{ part.url }}" class="lth-edit-tag" aria-label="Page {{ part.title }}">{{ part.title }}</a>
+            {% elsif part_title_str == current_page_str %}
+              <span class="lth-edit-tag is-active" aria-current="page">{{ part.title }}</span>
+            {% else %}
+              <span class="lth-edit-tag" aria-hidden="true">{{ part.title }}</span>
+            {% endif %}
+          {% endfor %}
+          {% if paginate.next.url != blank %}
+            <a href="{{ paginate.next.url }}" class="lth-edit-tag" rel="next" aria-label="Next page">Next</a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    {% else %}
+      <div class="lth-empty-state">
+        <p class="t-serif lth-empty-state__copy">{{ section.settings.empty_copy | default: 'Journal stories coming soon.' }}</p>
+        {% if current_tags != blank %}
+          <div class="lth-empty-state__actions">
+            <a href="{{ blog_url }}" class="lth-btn lth-btn--secondary">{{ all_label }}</a>
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+  {% endpaginate %}
 </section>
 
 {% schema %}
@@ -65,7 +118,7 @@
       "type": "textarea",
       "id": "lede",
       "label": "Intro Description",
-      "default": "Conversations with Latheevah women, textile notes from Bradford, and calm styling guides for real life."
+      "default": "Stories, styling notes, and fabric guides from Latheevah."
     },
     {
       "type": "text",
@@ -89,6 +142,21 @@
       "id": "fallback_eyebrow",
       "label": "Fallback Article Eyebrow",
       "default": "The Edit"
+    },
+    {
+      "type": "text",
+      "id": "empty_copy",
+      "label": "Empty State Message",
+      "default": "Journal stories coming soon."
+    },
+    {
+      "type": "range",
+      "id": "articles_per_page",
+      "min": 4,
+      "max": 24,
+      "step": 2,
+      "label": "Articles Per Page",
+      "default": 12
     }
   ]
 }

@@ -90,18 +90,18 @@
 
       <button class="lth-icon-btn lth-nav__hide-sm" type="button" id="openWishlistBtn" aria-label="Saved Pieces" title="Saved Pieces">
         <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true">
-          <path d="M4.5 2.5h9v13L9 12.2 4.5 15.5v-13z"/>
+          <path d="M9 15.2l-5.1-4.8a3.4 3.4 0 0 1 4.8-4.8L9 5.9l.3-.3a3.4 3.4 0 0 1 4.8 4.8L9 15.2z"/>
         </svg>
         <span class="lth-icon-btn__badge lth-icon-btn__badge--subtle is-zero" id="wishCount">0</span>
       </button>
 
-      <button class="lth-icon-btn" type="button" id="openCartBtn" aria-label="Shopping Bag" title="Shopping Bag">
+      <button class="lth-icon-btn" type="button" id="openCartBtn" aria-label="Shopping Cart" title="Shopping Cart">
         <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true">
-          <path d="M3.5 6h11l-.9 9.5H4.4L3.5 6z"/>
-          <path d="M6.2 6V4.6a2.8 2.8 0 0 1 5.6 0V6"/>
+          <path d="M2 3.2h2.2l1.6 7.8h8l1.6-5.6H5.1"/>
+          <circle cx="7.2" cy="14.2" r="1.1"/>
+          <circle cx="13.2" cy="14.2" r="1.1"/>
         </svg>
-        <span class="lth-icon-btn__label">Bag</span>
-        <span class="lth-icon-btn__badge" id="bagCount">{{ cart.item_count | default: 0 }}</span>
+        <span class="lth-icon-btn__badge{% if cart.item_count == 0 %} is-zero{% endif %}" id="bagCount">{{ cart.item_count | default: 0 }}</span>
       </button>
     </div>
   </div>

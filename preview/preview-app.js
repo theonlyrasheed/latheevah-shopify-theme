@@ -25,7 +25,7 @@
   const showToast = (msg, ms) => window.LTH.showToast && window.LTH.showToast(msg, ms);
 
   const ICONS = {
-    bookmark: `<svg class="lth-icon lth-icon--sm" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.5h9v13L9 12.2 4.5 15.5v-13z"/></svg>`,
+    bookmark: `<svg class="lth-icon lth-icon--sm" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15.2l-5.1-4.8a3.4 3.4 0 0 1 4.8-4.8L9 5.9l.3-.3a3.4 3.4 0 0 1 4.8 4.8L9 15.2z"/></svg>`,
     arrowRight: `<svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>`
   };
 
@@ -751,6 +751,8 @@
 
     const bagCount = $('#bagCount');
     const drawerBagCount = $('#drawerBagCount');
+    const drawerBagCountWrap = $('#drawerBagCountWrap');
+    const shipWrap = $('.lth-drawer__shipping');
     const cartItems = $('#cartItems');
     if (!cartItems) return;
 
@@ -760,6 +762,7 @@
       bagCount.classList.toggle('is-zero', totalQty === 0);
     }
     if (drawerBagCount) drawerBagCount.textContent = String(totalQty);
+    if (drawerBagCountWrap) drawerBagCountWrap.hidden = totalQty === 0;
 
     const duoCount = duoEnabled ? state.cart.filter((i) => i.duoDeal).reduce((s, i) => s + i.qty, 0) : 0;
     const duoSavings = Math.floor(duoCount / 2) * 16;
@@ -793,16 +796,25 @@
 
     const cartFoot = $('#cartFoot');
     if (!state.cart.length) {
+      if (shipWrap) shipWrap.hidden = true;
       cartItems.innerHTML = `
-        <div style="padding: 64px 0; text-align:center;">
-          <p class="t-serif" style="font-size:20px; color: var(--lth-ink-primary); margin-bottom:8px;">Your shopping bag is empty</p>
-          <p style="font-size:14.5px; color: var(--lth-ink-muted); margin-bottom:24px;">Explore our Bradford studio collection and bespoke tailoring.</p>
-          <button type="button" class="lth-btn lth-btn--secondary" data-close="cartOverlay" data-nav="SHOP">Explore Collection</button>
+        <div class="lth-drawer__empty">
+          <svg class="lth-drawer__empty-icon" viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M2 3.2h2.2l1.6 7.8h8l1.6-5.6H5.1"/>
+            <circle cx="7.2" cy="14.2" r="1.1"/>
+            <circle cx="13.2" cy="14.2" r="1.1"/>
+          </svg>
+          <p class="lth-drawer__empty-copy">Your cart is empty.</p>
+          <button type="button" class="lth-btn lth-btn--primary" data-close="cartOverlay" data-nav="SHOP">
+            <span>Continue Shopping</span>
+            ${ICONS.arrowRight}
+          </button>
         </div>`;
       if (cartFoot) cartFoot.style.display = 'none';
       return;
     }
 
+    if (shipWrap) shipWrap.hidden = false;
     if (cartFoot) cartFoot.style.display = 'block';
     cartItems.innerHTML = state.cart
       .map(
@@ -834,7 +846,6 @@
       .join('');
 
     if ($('#cartSubtotal')) $('#cartSubtotal').textContent = fmtGBP(rawSub);
-    if ($('#cartShippingVal')) $('#cartShippingVal').textContent = finalTotal >= shippingThreshold ? 'Complimentary' : '£3.95';
     if ($('#cartTotal')) $('#cartTotal').textContent = fmtGBP(finalTotal);
 
     const discRow = $('#cartDiscountRow');
@@ -861,8 +872,17 @@
     if (!container) return;
 
     if (!state.wishlist.length) {
-      container.innerHTML =
-        '<p class="t-serif" style="padding: 56px 0; text-align:center; color: var(--lth-ink-muted);">No saved pieces in your wardrobe list yet.</p>';
+      container.innerHTML = `
+        <div class="lth-drawer__empty">
+          <svg class="lth-drawer__empty-icon" viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M9 15.2l-5.1-4.8a3.4 3.4 0 0 1 4.8-4.8L9 5.9l.3-.3a3.4 3.4 0 0 1 4.8 4.8L9 15.2z"/>
+          </svg>
+          <p class="lth-drawer__empty-copy">Your wishlist is empty.</p>
+          <button type="button" class="lth-btn lth-btn--primary" data-close="wishlistOverlay" data-nav="SHOP">
+            <span>Explore Collection</span>
+            ${ICONS.arrowRight}
+          </button>
+        </div>`;
       return;
     }
 

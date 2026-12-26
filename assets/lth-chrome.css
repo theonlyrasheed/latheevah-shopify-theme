@@ -550,11 +550,21 @@ body {
   padding-bottom: 10px;
 }
 
+.lth-search-panel__bar:focus-within {
+  border-bottom-color: var(--lth-gold-ink);
+}
+
 .lth-search-panel__input {
   flex: 1;
   font-family: var(--lth-font-serif);
   font-size: 19px;
   color: var(--lth-ink-primary);
+}
+
+.lth-search-panel__input:focus,
+.lth-search-panel__input:focus-visible {
+  outline: none;
+  box-shadow: none;
 }
 
 .lth-search-panel__input::placeholder {

@@ -1,71 +1,137 @@
-<!-- Tailored Shopping Bag Drawer (Static OS 2.0 Section) -->
-{%- assign drawer_title = section.settings.title | default: 'Shopping Bag' -%}
+<!-- Tailored Cart Drawer (Static OS 2.0 Section) -->
+{%- liquid
+  assign drawer_title = section.settings.title | default: 'Cart'
+  assign empty_cta_url = section.settings.empty_cta_url | default: routes.all_products_collection_url | default: '/collections/all'
+-%}
 <div class="lth-overlay" id="cartOverlay" aria-hidden="true">
   <div class="lth-drawer" role="dialog" aria-modal="true" aria-label="{{ drawer_title | escape }}">
     <div class="lth-drawer__head">
       <div class="lth-drawer__title-group">
         <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true">
-          <path d="M3.5 6h11l-.9 9.5H4.4L3.5 6z"/>
-          <path d="M6.2 6V4.6a2.8 2.8 0 0 1 5.6 0V6"/>
+          <path d="M2 3.2h2.2l1.6 7.8h8l1.6-5.6H5.1"/>
+          <circle cx="7.2" cy="14.2" r="1.1"/>
+          <circle cx="13.2" cy="14.2" r="1.1"/>
         </svg>
-        <span class="lth-drawer__title">{{ drawer_title }} (<span id="drawerBagCount">{{ cart.item_count | default: 0 }}</span>)</span>
+        <span class="lth-drawer__title">{{ drawer_title }}{% if cart.item_count > 0 %} (<span id="drawerBagCount">{{ cart.item_count }}</span>){% else %}<span id="drawerBagCount" hidden>0</span>{% endif %}</span>
       </div>
-      <button class="lth-drawer__close" type="button" data-close="cartOverlay" aria-label="Close bag">
+      <button class="lth-drawer__close" type="button" data-close="cartOverlay" aria-label="Close cart">
         <svg class="lth-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>
       </button>
     </div>
 
-    <div class="lth-drawer__shipping">
-      <div class="lth-drawer__shipping-row">
-        <span id="shipLabel">{{ section.settings.shipping_label | default: 'Complimentary UK Tracked Delivery' }}</span>
-      </div>
-      <div class="lth-drawer__shipping-track">
-        <div class="lth-drawer__shipping-fill" id="shipBar"></div>
-      </div>
-      <p class="lth-drawer__duo-note" id="duoBanner"></p>
-    </div>
-
-    <div class="lth-drawer__body" id="cartItems"></div>
-
-    <div class="lth-drawer__foot" id="cartFoot">
-      {%- if section.settings.show_order_note -%}
-        <div class="lth-cart-note">
-          <button type="button" class="lth-cart-item__remove lth-cart-note__toggle" id="toggleOrderNoteBtn">
-            {{ section.settings.order_note_toggle | default: '+ Add Atelier tailoring or gift note' }}
-          </button>
-          <div id="orderNoteWrap" class="lth-cart-note__wrap">
-            <textarea class="lth-form-input" rows="2" placeholder="{{ section.settings.order_note_placeholder | default: 'Optional hem note or gift message...' | escape }}"></textarea>
-          </div>
+    {%- if cart.item_count == 0 -%}
+      <div class="lth-drawer__body" id="cartItems">
+        <div class="lth-drawer__empty">
+          <svg class="lth-drawer__empty-icon" viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M2 3.2h2.2l1.6 7.8h8l1.6-5.6H5.1"/>
+            <circle cx="7.2" cy="14.2" r="1.1"/>
+            <circle cx="13.2" cy="14.2" r="1.1"/>
+          </svg>
+          <p class="lth-drawer__empty-copy">{{ section.settings.empty_text | default: 'Your cart is empty.' }}</p>
+          <a href="{{ empty_cta_url }}" class="lth-btn lth-btn--primary" data-close="cartOverlay">
+            <span>{{ section.settings.empty_cta_label | default: 'Continue Shopping' }}</span>
+            <svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
+          </a>
         </div>
-      {%- endif -%}
+      </div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" novalidate class="lth-drawer__form">
+        {%- if section.settings.show_shipping_bar -%}
+          {%- liquid
+            assign threshold_gbp = settings.free_shipping_threshold | default: 50
+            assign threshold_pence = threshold_gbp | times: 100
+            if threshold_pence < 1
+              assign threshold_pence = 5000
+            endif
+            assign remaining = threshold_pence | minus: cart.total_price
+            assign pct = cart.total_price | times: 100 | divided_by: threshold_pence
+            if pct > 100
+              assign pct = 100
+            elsif pct < 0
+              assign pct = 0
+            endif
+          -%}
+          <div class="lth-drawer__shipping">
+            <div class="lth-drawer__shipping-row">
+              {%- if remaining <= 0 -%}
+                <span id="shipLabel">Complimentary UK tracked delivery unlocked</span>
+              {%- else -%}
+                <span id="shipLabel">Add {{ remaining | money }} more for complimentary UK tracked delivery</span>
+              {%- endif -%}
+            </div>
+            <div class="lth-drawer__shipping-track">
+              <div class="lth-drawer__shipping-fill" id="shipBar" style="width: {% if remaining <= 0 %}100{% else %}{{ pct }}{% endif %}%;"></div>
+            </div>
+          </div>
+        {%- endif -%}
 
-      <div class="lth-ledger-row">
-        <span>{{ section.settings.subtotal_label | default: 'Subtotal' }}</span>
-        <span id="cartSubtotal">{{ cart.original_total_price | default: 0 | money }}</span>
-      </div>
-      <div class="lth-ledger-row lth-ledger-row--gold lth-ledger-row--hidden" id="cartDiscountRow">
-        <span>{{ section.settings.duo_deal_label | default: 'Smart Casuals Duo (2 for £80)' }}</span>
-        <span id="cartDiscount">{% if cart.total_discount > 0 %}&minus;{{ cart.total_discount | money }}{% endif %}</span>
-      </div>
-      <div class="lth-ledger-row">
-        <span>{{ section.settings.shipping_row_label | default: 'UK Tracked Royal Mail' }}</span>
-        <span id="cartShippingVal">{{ section.settings.shipping_free_label | default: 'Complimentary' }}</span>
-      </div>
-      <div class="lth-ledger-row lth-ledger-row--total">
-        <span>{{ section.settings.total_label | default: 'Total (UK VAT Included)' }}</span>
-        <span id="cartTotal">{{ cart.total_price | default: 0 | money }}</span>
-      </div>
+        <div class="lth-drawer__body" id="cartItems">
+          {%- for item in cart.items -%}
+            <div class="lth-cart-item">
+              <a href="{{ item.url }}" class="lth-cart-item__thumb">
+                {%- if item.image -%}
+                  <img src="{{ item.image | image_url: width: 240 }}" alt="{{ item.title | escape }}" width="{{ item.image.width | default: 240 }}" height="{{ item.image.height | default: 320 }}" loading="lazy">
+                {%- endif -%}
+              </a>
+              <div class="lth-cart-item__info">
+                <div>
+                  <div class="lth-cart-item__top">
+                    <a href="{{ item.url }}" class="lth-cart-item__name">{{ item.product.title }}</a>
+                    <span class="lth-cart-item__price">{{ item.final_line_price | money }}</span>
+                  </div>
+                  {%- unless item.product.has_only_default_variant -%}
+                    <p class="lth-cart-item__meta">{{ item.variant.title }}</p>
+                  {%- endunless -%}
+                </div>
+                <div class="lth-cart-item__actions">
+                  <span class="lth-cart-item__meta" style="margin-top: 0;">Qty: {{ item.quantity }}</span>
+                  <a href="{{ item.url_to_remove }}" class="lth-cart-item__remove">{{ section.settings.remove_label | default: 'Remove' }}</a>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
 
-      <button class="lth-btn lth-btn--primary lth-btn--full" type="button" id="checkoutBtn">
-        <svg class="lth-icon lth-icon--sm" viewBox="0 0 18 18" aria-hidden="true"><rect x="3.5" y="8" width="11" height="7.5"/><path d="M6 8V5.5a3 3 0 0 1 6 0V8"/></svg>
-        <span>{{ section.settings.checkout_label | default: 'Proceed to Checkout' }}</span>
-        <svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
-      </button>
+        <div class="lth-drawer__foot" id="cartFoot">
+          {%- if section.settings.show_order_note -%}
+            <div class="lth-cart-note">
+              <button type="button" class="lth-cart-item__remove lth-cart-note__toggle" id="toggleOrderNoteBtn">
+                {{ section.settings.order_note_toggle | default: '+ Add Atelier tailoring or gift note' }}
+              </button>
+              <div id="orderNoteWrap" class="lth-cart-note__wrap">
+                <textarea name="note" class="lth-form-input" rows="2" placeholder="{{ section.settings.order_note_placeholder | default: 'Optional hem note or gift message...' | escape }}">{{ cart.note }}</textarea>
+              </div>
+            </div>
+          {%- endif -%}
 
-      {%- if section.settings.show_trust_line -%}
-        <p class="lth-drawer__trust">{{ section.settings.trust_line | default: 'Visa · Mastercard · Amex · Apple Pay · Shop Pay' }}</p>
-      {%- endif -%}
-    </div>
+          <div class="lth-ledger-row">
+            <span>{{ section.settings.subtotal_label | default: 'Subtotal' }}</span>
+            <span id="cartSubtotal">{{ cart.original_total_price | money }}</span>
+          </div>
+          {%- if cart.total_discount > 0 -%}
+            <div class="lth-ledger-row lth-ledger-row--gold" id="cartDiscountRow">
+              <span>{{ section.settings.discounts_label | default: 'Discounts' }}</span>
+              <span id="cartDiscount">&minus;{{ cart.total_discount | money }}</span>
+            </div>
+          {%- endif -%}
+          <div class="lth-ledger-row lth-ledger-row--total">
+            <span>{{ section.settings.total_label | default: 'Total' }}</span>
+            <span id="cartTotal">{{ cart.total_price | money }}</span>
+          </div>
+          <p class="lth-drawer__tax-note">{{ section.settings.shipping_note | default: 'UK VAT included. Shipping calculated at checkout.' }}</p>
+
+          <button class="lth-btn lth-btn--primary lth-btn--full" type="submit" name="checkout" id="checkoutBtn">
+            <svg class="lth-icon lth-icon--sm" viewBox="0 0 18 18" aria-hidden="true"><rect x="3.5" y="8" width="11" height="7.5"/><path d="M6 8V5.5a3 3 0 0 1 6 0V8"/></svg>
+            <span>{{ section.settings.checkout_label | default: 'Proceed to Checkout' }}</span>
+            <svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
+          </button>
+
+          {%- if section.settings.show_payment_icons -%}
+            <div class="lth-drawer__trust">{% render 'lth-payment-icons' %}</div>
+          {%- endif -%}
+        </div>
+      </form>
+    {%- endif -%}
   </div>
 </div>
 
@@ -77,13 +143,38 @@
       "type": "text",
       "id": "title",
       "label": "Drawer Title",
-      "default": "Shopping Bag"
+      "default": "Cart"
+    },
+    {
+      "type": "header",
+      "content": "Empty State"
     },
     {
       "type": "text",
-      "id": "shipping_label",
-      "label": "Delivery Progress Label",
-      "default": "Complimentary UK Tracked Delivery"
+      "id": "empty_text",
+      "label": "Empty State Copy",
+      "default": "Your cart is empty."
+    },
+    {
+      "type": "text",
+      "id": "empty_cta_label",
+      "label": "Empty State CTA Label",
+      "default": "Continue Shopping"
+    },
+    {
+      "type": "url",
+      "id": "empty_cta_url",
+      "label": "Empty State CTA Link"
+    },
+    {
+      "type": "header",
+      "content": "Delivery Progress"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shipping_bar",
+      "label": "Show Free Delivery Progress Bar",
+      "default": true
     },
     {
       "type": "header",
@@ -119,27 +210,27 @@
     },
     {
       "type": "text",
-      "id": "duo_deal_label",
-      "label": "Duo Deal Discount Label",
-      "default": "Smart Casuals Duo (2 for £80)"
-    },
-    {
-      "type": "text",
-      "id": "shipping_row_label",
-      "label": "Shipping Row Label",
-      "default": "UK Tracked Royal Mail"
-    },
-    {
-      "type": "text",
-      "id": "shipping_free_label",
-      "label": "Complimentary Shipping Label",
-      "default": "Complimentary"
+      "id": "discounts_label",
+      "label": "Discounts Label",
+      "default": "Discounts"
     },
     {
       "type": "text",
       "id": "total_label",
       "label": "Total Label",
-      "default": "Total (UK VAT Included)"
+      "default": "Total"
+    },
+    {
+      "type": "text",
+      "id": "shipping_note",
+      "label": "Tax & Shipping Note",
+      "default": "UK VAT included. Shipping calculated at checkout."
+    },
+    {
+      "type": "text",
+      "id": "remove_label",
+      "label": "Remove Link Label",
+      "default": "Remove"
     },
     {
       "type": "text",
@@ -149,19 +240,13 @@
     },
     {
       "type": "header",
-      "content": "Trust Line"
+      "content": "Payment Icons"
     },
     {
       "type": "checkbox",
-      "id": "show_trust_line",
-      "label": "Show Payment Trust Line",
+      "id": "show_payment_icons",
+      "label": "Show Payment Icons",
       "default": true
-    },
-    {
-      "type": "text",
-      "id": "trust_line",
-      "label": "Trust Line Copy",
-      "default": "Visa · Mastercard · Amex · Apple Pay · Shop Pay"
     }
   ]
 }

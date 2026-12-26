@@ -1,6 +1,13 @@
 {%- liquid
   assign limit_count = section.settings.products_to_show | default: 6
-  assign featured_col = collections[section.settings.collection]
+  assign featured_col = section.settings.collection
+  if featured_col == blank
+    assign featured_col = collections.all
+  endif
+  assign rendered_count = 0
+  if featured_col != blank and featured_col.products_count > 0
+    assign rendered_count = featured_col.products_count | at_most: limit_count
+  endif
   assign cta_href = section.settings.cta_link | default: featured_col.url | default: '/collections/all'
 -%}
 <section class="lth-lookbook">
@@ -35,7 +42,7 @@
           </div>
           <div class="lth-lookbook__meta">
             <div>
-              <span class="lth-lookbook__num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }} &middot; {{ product.type | upcase }}</span>
+              <span class="lth-lookbook__num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}{% if product.type != blank %} &middot; {{ product.type | upcase }}{% endif %}</span>
               <h3 class="lth-lookbook__name">{{ product.title }}</h3>
             </div>
             <span class="lth-lookbook__price">{{ product.price | money }}</span>
@@ -47,7 +54,7 @@
 
   <div class="lth-container">
     <div class="lth-lookbook__rail">
-      <span class="lth-lookbook__counter" id="lookbookCounter"><b>01</b><i>/ {% if limit_count < 10 %}0{% endif %}{{ limit_count }}</i></span>
+      <span class="lth-lookbook__counter" id="lookbookCounter">{% if rendered_count > 0 %}<b>01</b><i>/ {% if rendered_count < 10 %}0{% endif %}{{ rendered_count }}</i>{% else %}<b>00</b><i>/ 00</i>{% endif %}</span>
       <div class="lth-lookbook__bar"><div class="lth-lookbook__bar-fill" id="lookbookFill"></div></div>
       <a class="lth-btn lth-btn--secondary lth-lookbook__all" href="{{ cta_href }}"><span>{{ section.settings.cta_label | default: 'View all pieces' }}</span><svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg></a>
     </div>

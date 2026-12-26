@@ -112,13 +112,24 @@
 
     if (!container) return;
 
-    const emptyText = container.dataset.emptyText || 'No saved pieces in your wardrobe list yet.';
+    const emptyText = container.dataset.emptyText || 'Your wishlist is empty.';
+    const emptyCtaLabel = container.dataset.emptyCtaLabel || 'Explore Collection';
+    const emptyUrl = safeUrl(container.dataset.emptyCtaUrl) || '/collections/all';
     const viewLabel = container.dataset.viewLabel || 'View Piece';
     const removeLabel = container.dataset.removeLabel || 'Remove';
 
     if (!items.length) {
-      container.innerHTML =
-        `<p class="t-serif lth-drawer__body--padded" style="text-align:center; color: var(--lth-ink-muted);">${escapeHtml(emptyText)}</p>`;
+      container.innerHTML = `
+      <div class="lth-drawer__empty">
+        <svg class="lth-drawer__empty-icon" viewBox="0 0 18 18" aria-hidden="true">
+          <path d="M9 15.2l-5.1-4.8a3.4 3.4 0 0 1 4.8-4.8L9 5.9l.3-.3a3.4 3.4 0 0 1 4.8 4.8L9 15.2z"/>
+        </svg>
+        <p class="lth-drawer__empty-copy">${escapeHtml(emptyText)}</p>
+        <a href="${escapeHtml(emptyUrl)}" class="lth-btn lth-btn--primary" data-close="wishlistOverlay">
+          <span>${escapeHtml(emptyCtaLabel)}</span>
+          <svg class="lth-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>`;
       return;
     }
 
@@ -423,10 +434,8 @@
     });
 
     bindClick('#checkoutBtn', () => {
-      closeOverlay('cartOverlay');
-      if (window.Shopify && window.Shopify.routes) {
-        window.location.href = '/checkout';
-      } else {
+      if (window.__LTH_PREVIEW_MODE__) {
+        closeOverlay('cartOverlay');
         showToast('Routing to encrypted Shopify Checkout');
       }
     });

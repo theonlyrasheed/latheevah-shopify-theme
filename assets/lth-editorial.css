@@ -112,7 +112,8 @@
 
 .lth-about__triptych img {
   width: 100%;
-  aspect-ratio: 3 / 4.4;
+  height: auto;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: center 20%;
 }
@@ -126,6 +127,7 @@
 
 .lth-about__moments-main img {
   width: 100%;
+  height: auto;
   aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: center 15%;
@@ -145,6 +147,7 @@
 
 .lth-about__insets img {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
 }
@@ -166,6 +169,7 @@
 
 .lth-about__mosaic img {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   display: block;

@@ -45,6 +45,10 @@ img, svg {
   max-width: 100%;
 }
 
+img {
+  height: auto;
+}
+
 button, input, select, textarea {
   font: inherit;
   color: inherit;
